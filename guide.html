@@ -25,6 +25,16 @@
 .guida-articolo p,.guida-articolo li{line-height:1.65}
 .guida-articolo ol,.guida-articolo ul{margin:10px 0 10px 22px}
 .firma{margin-top:36px;color:#555;font-style:italic}
+.cerca-soluzione{padding-top:36px;padding-bottom:6px}
+.cerca-box{display:flex;gap:8px;max-width:640px;margin:14px 0 6px}
+.cerca-box input{flex:1;padding:14px 18px;font-size:1.05rem;border:2px solid #0b3d91;border-radius:999px;outline:none}
+.cerca-box button{background:#0b3d91;color:#fff;border:none;border-radius:999px;width:52px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cerca-box button:hover{background:#1256c4}
+.cerca-risultati{max-width:640px}
+.cerca-risultati a,.cerca-risultati span{display:block;padding:10px 14px;border:1px solid #e0e0e0;border-radius:10px;margin-top:8px;text-decoration:none;color:#0b3d91;font-weight:600;background:#fff}
+.cerca-risultati a:hover{border-color:#0b3d91}
+.cerca-risultati span{color:#777;font-weight:400}
+.cerca-risultati .nessuno{border:none;background:none;color:#555;font-weight:400;padding:10px 2px}
 </style>
 </head>
 <body>
@@ -49,6 +59,18 @@
   <div class="container">
     <h1>Guide e soluzioni</h1>
     <p class="hero-lead">Risposte pratiche, spiegate semplici, ai problemi di ogni giorno di chi ha un negozio, un'attività o una professione: farsi trovare su Google, usare bene i social, avere un sito che lavora per te. Nuove guide ogni giorno.</p>
+  </div>
+</section>
+
+<section class="section cerca-soluzione">
+  <div class="container">
+    <h2>Cerca la tua soluzione</h2>
+    <p class="section-lead">Scrivi cosa stai cercando: ti mostriamo subito la guida giusta.</p>
+    <form id="cerca-form" class="cerca-box" action="guide.html" method="get">
+      <input type="search" id="cerca-input" name="q" placeholder="Es. recensioni, password dimenticata, quanto costa un sito…" aria-label="Cerca la tua soluzione">
+      <button type="submit" aria-label="Cerca"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"></circle><line x1="16" y1="16" x2="21.5" y2="21.5"></line></svg></button>
+    </form>
+    <div id="cerca-risultati" class="cerca-risultati"></div>
   </div>
 </section>
 
@@ -150,6 +172,59 @@
 </footer>
 
 <script type="module" src="auth.js"></script>
+<script>
+(function(){
+  var chicche = [
+    {t:"Sito vetrina: cos'è, per chi è, cosa include e quanto costa", u:"sito-vetrina.html", k:"sito vetrina prezzo costo negozio"},
+    {t:"Negozio online (e-commerce): vendere su internet", u:"e-commerce.html", k:"ecommerce vendere online negozio shop"},
+    {t:"Sito per ristoranti e pizzerie: menù, prenotazioni e ordini", u:"sito-ristorante.html", k:"ristorante pizzeria menu prenotazioni ordini"},
+    {t:"Sito per hotel, B&B e case vacanza: più prenotazioni dirette", u:"sito-hotel-bb.html", k:"hotel bb bed breakfast case vacanza prenotazioni booking"},
+    {t:"Sito per professionisti e artigiani: farsi scegliere dai clienti", u:"sito-professionisti.html", k:"professionisti artigiani avvocato idraulico elettricista"},
+    {t:"Portfolio per fotografi e creativi: mostrare i propri lavori", u:"portfolio.html", k:"portfolio fotografo lavori foto creativi"},
+    {t:"Blog e sito di contenuti: attirare clienti con gli articoli", u:"blog.html", k:"blog articoli contenuti scrivere"},
+    {t:"Landing page per promozioni: una pagina che vende un'offerta", u:"landing-page.html", k:"landing page promozione offerta campagna"}
+  ];
+  var dati = chicche.slice();
+  document.querySelectorAll('.guide-list li').forEach(function(li){
+    var a = li.querySelector('a');
+    var titolo = li.textContent.replace('(in arrivo)','').trim();
+    dati.push({t: titolo, u: a ? a.getAttribute('href') : null, k: ""});
+  });
+  function norm(s){ return (s||"").toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  var input = document.getElementById('cerca-input');
+  var box = document.getElementById('cerca-risultati');
+  var form = document.getElementById('cerca-form');
+  function cerca(){
+    var q = norm(input.value).trim();
+    box.innerHTML = "";
+    if(q.length < 2){ return; }
+    var parole = q.split(/\s+/);
+    var trovati = dati.filter(function(d){
+      var testo = norm(d.t + " " + (d.k||""));
+      return parole.every(function(p){ return testo.indexOf(p) !== -1; });
+    }).slice(0, 10);
+    if(trovati.length === 0){
+      box.innerHTML = '<span class="nessuno">Per questa ricerca non c\'è ancora una guida pronta. Scrivici a <a href="mailto:contatti@vetrina2027.it">contatti@vetrina2027.it</a>: la prepariamo noi.</span>';
+      return;
+    }
+    trovati.forEach(function(d){
+      if(d.u){
+        var a = document.createElement('a');
+        a.href = d.u; a.textContent = d.t;
+        box.appendChild(a);
+      } else {
+        var s = document.createElement('span');
+        s.textContent = d.t + " (in arrivo)";
+        box.appendChild(s);
+      }
+    });
+  }
+  input.addEventListener('input', cerca);
+  form.addEventListener('submit', function(e){ e.preventDefault(); cerca(); });
+  var q0 = new URLSearchParams(location.search).get('q');
+  if(q0){ input.value = q0; cerca(); }
+})();
+</script>
 
 <!-- RETE VETRINA -->
 <div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
