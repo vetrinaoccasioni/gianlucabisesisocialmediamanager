@@ -25,12 +25,9 @@
 <body>
 
 <header class="site-header">
-  <img src="logo.webp" alt="Logo Gianluca Bisesi Social Media Manager" style="display:block;margin:10px auto;max-width:200px;height:auto">
+  <a href="index.html"><img src="logo-wide.webp" alt="Logo Gianluca Bisesi — Social Media Manager" style="display:block;margin:10px auto;max-width:380px;width:100%;height:auto"></a>
   <div class="container header-inner">
-    <div class="brand">
-      <span class="brand-name">Gianluca Bisesi</span>
-      <span class="brand-sub">Social Media Manager</span>
-    </div>
+    <div class="brand"><a class="brand-link" href="index.html"><span class="brand-name">Gianluca Bisesi</span><span class="brand-sub">Social Media Manager</span></a></div>
     <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="guide.html">Guide e soluzioni</a>
@@ -125,10 +122,54 @@
   </div>
 </section>
 
+<section class="cf-sezione">
+  <style>
+  .cf-sezione{background:#f2f7fb;padding:56px 20px}
+  .cf-box{max-width:720px;margin:0 auto}
+  .cf-box h2{text-align:center;color:#0b2e4f;margin:0 0 10px}
+  .cf-box .cf-lead{text-align:center;color:#5a6b7a;margin:0 0 24px;line-height:1.6}
+  .cf-form{background:#fff;border:1px solid #dce6ef;border-radius:16px;padding:26px;box-shadow:0 4px 18px rgba(11,46,79,.07)}
+  .cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cf-form label{display:block;font-weight:600;color:#0b2e4f;margin:0 0 6px;font-size:.95rem}
+  .cf-form input[type=text],.cf-form input[type=email],.cf-form input[type=tel],.cf-form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #c9d6e2;border-radius:10px;font:inherit;background:#fbfdff}
+  .cf-form textarea{min-height:120px;resize:vertical}
+  .cf-campo{margin-bottom:14px}
+  .cf-consenso{display:flex;gap:10px;align-items:flex-start;background:#fff8ec;border:1px solid #f0dcb4;border-radius:10px;padding:12px 14px;margin:4px 0 18px}
+  .cf-consenso input{margin-top:4px;transform:scale(1.2)}
+  .cf-consenso label{font-weight:400;font-size:.92rem;color:#444;margin:0;line-height:1.5}
+  .cf-btn{display:block;width:100%;background:#f5a300;color:#141414;font-weight:700;border:0;border-radius:999px;padding:15px 22px;font-size:1.05rem;cursor:pointer}
+  .cf-btn:hover{background:#e09500}
+  @media(max-width:640px){.cf-grid{grid-template-columns:1fr}}
+  </style>
+  <div class="cf-box">
+    <h2>Richiedi un preventivo gratuito</h2>
+    <p class="cf-lead">Compila il modulo: la richiesta arriva direttamente nella nostra casella email e ti ricontattiamo noi. Raccontaci cosa vuoi realizzare.</p>
+    <form class="cf-form" action="https://formsubmit.co/contatti@vetrina2027.it" method="POST">
+      <input type="hidden" name="_subject" value="Nuova richiesta dal sito gianlucabisesisocialmediamanager.space">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://vetrinaoccasioni.github.io/gianlucabisesisocialmediamanager/grazie.html">
+      <input type="text" name="_honey" style="display:none">
+      <div class="cf-grid">
+        <div class="cf-campo"><label for="cf-nome">Nome *</label><input type="text" id="cf-nome" name="Nome" required autocomplete="given-name"></div>
+        <div class="cf-campo"><label for="cf-cognome">Cognome *</label><input type="text" id="cf-cognome" name="Cognome" required autocomplete="family-name"></div>
+        <div class="cf-campo"><label for="cf-email">Email *</label><input type="email" id="cf-email" name="Email" required autocomplete="email"></div>
+        <div class="cf-campo"><label for="cf-cell">Cellulare</label><input type="tel" id="cf-cell" name="Cellulare" autocomplete="tel"></div>
+      </div>
+      <div class="cf-campo"><label for="cf-msg">Cosa vuoi realizzare?</label><textarea id="cf-msg" name="Cosa_vuole_realizzare" placeholder="Esempio: un sito vetrina per il mio negozio, la gestione della pagina Facebook, una campagna email per i miei clienti..."></textarea></div>
+      <div class="cf-consenso">
+        <input type="checkbox" id="cf-cons" name="Autorizzazione_email" value="Sì, autorizzo" required>
+        <label for="cf-cons">Autorizzo Gianluca Bisesi a ricontattarmi e a inviarmi email informative e promozionali sui suoi servizi. Ho letto l'<a href="privacy.html">informativa privacy</a>. *</label>
+      </div>
+      <button type="submit" class="cf-btn">Invia la richiesta</button>
+    </form>
+  </div>
+</section>
+
 <footer class="site-footer">
   <div class="container footer-inner">
     <p><strong>Gianluca Bisesi</strong> — Siti Web &amp; Social Media Manager · Termini Imerese (PA) · servizi online in tutta Italia</p>
     <p>Email: <a href="mailto:contatti@vetrina2027.it">contatti@vetrina2027.it</a> · <a href="privacy.html">Privacy e cookie</a></p>
+    <p style="margin:14px 0 2px"><a href="mailto:contatti@vetrina2027.it" style="display:inline-block;background:#f5a300;color:#141414;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;margin:4px">Scrivimi via email</a> <a href="https://wa.me/393755640668?text=Buongiorno%2C%20vorrei%20informazioni%20sui%20vostri%20servizi" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#ffffff;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;margin:4px">Contattami su WhatsApp</a></p>
   </div>
 </footer>
 
