@@ -8,6 +8,8 @@
 <meta name="description" content="Registrati gratis o accedi all'area clienti di Siti Web & Social Media Manager di Gianluca Bisesi: lo stesso account della Vetrina Occasioni Termini Imerese.">
 <link rel="stylesheet" href="style.css">
 <script src="firebase-config.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f4e79">
 </head>
 <body>
 
@@ -142,5 +144,13 @@
 <a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
 <a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
 </div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

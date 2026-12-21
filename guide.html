@@ -36,6 +36,8 @@
 .cerca-risultati span{color:#777;font-weight:400}
 .cerca-risultati .nessuno{border:none;background:none;color:#555;font-weight:400;padding:10px 2px}
 </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f4e79">
 </head>
 <body>
 
@@ -366,5 +368,13 @@
 <a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
 <a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
 </div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

@@ -14,6 +14,8 @@
   <meta property="og:url" content="https://gianlucabisesisocialmediamanager.space/">
   <meta property="og:image" content="https://gianlucabisesisocialmediamanager.space/logo.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f4e79">
 </head>
 <body>
 
@@ -255,7 +257,13 @@
   </div>
 </section>
 
-<section style="padding:34px 0 6px">   <div class="container" style="text-align:center">     <img src="img/dietro-ogni-sito-codice.webp" alt="Dietro ogni sito, ore e ore di codice: il lavoro del programmatore" style="width:100%;max-width:520px;height:auto;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.18)">   </div> </section>  <footer class="site-footer">
+<section style="padding:34px 0 6px">
+  <div class="container" style="text-align:center">
+    <img src="img/dietro-ogni-sito-codice.webp" alt="Dietro ogni sito, ore e ore di codice: il lavoro del programmatore" style="width:100%;max-width:520px;height:auto;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.18)">
+  </div>
+</section>
+
+<footer class="site-footer">
   <div class="container footer-inner">
     <p><strong>Siti Web &amp; Social Media Manager</strong> — Gianluca Bisesi, Termini Imerese (PA), servizi online in tutta Italia.</p>
     <p><a href="privacy.html">Privacy e cookie</a></p>
@@ -275,5 +283,13 @@
 <a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
 <a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
 </div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
