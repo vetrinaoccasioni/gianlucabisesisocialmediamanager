@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTTPS e lucchetto verde: cosa sono e perché Google li pretende | Guide e soluzioni — Gianluca Bisesi</title>
+<meta name="description" content="Cosa significa il lucchetto accanto all'indirizzo del sito, cosa cambia tra HTTP e HTTPS, perché i browser segnalano «Non sicuro» e come attivare il certificato sul tuo sito.">
+<link rel="stylesheet" href="style.css">
+<script src="firebase-config.js"></script>
+  <link rel="icon" type="image/webp" href="logo.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HTTPS e lucchetto verde: cosa sono e perché Google li pretende | Guide e soluzioni — Gianluca Bisesi">
+  <meta property="og:description" content="Cosa significa il lucchetto accanto all'indirizzo del sito, cosa cambia tra HTTP e HTTPS, perché i browser segnalano «Non sicuro» e come attivare il certificato sul tuo sito.">
+  <meta property="og:url" content="https://gianlucabisesisocialmediamanager.space/https-lucchetto-verde.html">
+  <meta property="og:image" content="https://gianlucabisesisocialmediamanager.space/logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+<style>
+.guida-articolo{max-width:820px}
+.guida-articolo h2{margin-top:34px}
+.guida-articolo p,.guida-articolo li{line-height:1.65}
+.guida-articolo ol,.guida-articolo ul{margin:10px 0 10px 22px}
+.firma{margin-top:36px;color:#555;font-style:italic}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <img src="logo.webp" alt="Logo Gianluca Bisesi Social Media Manager" style="display:block;margin:10px auto;max-width:200px;height:auto">
+  <div class="container header-inner">
+    <div class="brand">
+      <span class="brand-name">Gianluca Bisesi</span>
+      <span class="brand-sub">Social Media Manager</span>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="guide.html">Guide e soluzioni</a>
+      <a href="index.html#contatti">Contatti</a>
+      <a href="account.html" id="auth-link">Accedi</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container guida-articolo">
+    <p><a href="guide.html">&larr; Tutte le guide</a></p>
+    <h1>HTTPS e lucchetto verde: cosa sono e perché Google li pretende</h1>
+    <p>Accanto all'indirizzo di un sito, nel browser, può comparire un lucchetto oppure la scritta «Non sicuro». Non è un dettaglio da tecnici: è la prima cosa che molti visitatori notano, e influenza sia la loro fiducia sia il modo in cui Google tratta il tuo sito. In questa guida spieghiamo in parole semplici cosa sono HTTP e HTTPS, cosa fa il certificato e come verificare che il tuo sito sia a posto.</p>
+
+    <div class="chicche-gallery">
+      <img src="img/blog-1.jpg" alt="Pagine del sito protette e curate">
+      <img src="img/social-2.jpg" alt="Comunicazione online dell'attività fatta con cura">
+      <img src="img/vetrina-1.jpg" alt="Sito vetrina sicuro con lucchetto nel browser">
+    </div>
+
+    <h2>Passo 1 — HTTP e HTTPS: la differenza in una frase</h2>
+    <p>HTTP è il modo in cui il browser e il sito si scambiano le pagine. <strong>HTTPS</strong> è la stessa cosa, ma con la comunicazione <strong>protetta e cifrata</strong>: quello che passa tra il visitatore e il sito (per esempio i dati scritti in un modulo di contatto) non può essere letto da altri lungo la strada. La «S» finale fa tutta la differenza, e il lucchetto nel browser la segnala.</p>
+
+    <h2>Passo 2 — Il certificato: il «documento d'identità» del sito</h2>
+    <p>Per attivare HTTPS serve un <strong>certificato</strong> (si chiama certificato SSL/TLS) collegato al tuo dominio. È una sorta di attestato digitale che conferma che il sito è davvero quello del proprietario del dominio e abilita la cifratura. Oggi molti fornitori di hosting lo includono gratuitamente (il più diffuso è quello di Let's Encrypt) e lo rinnovano in automatico: per un sito vetrina non c'è motivo di restare senza.</p>
+
+    <h2>Passo 3 — Perché i browser segnalano «Non sicuro»</h2>
+    <p>I principali browser, Chrome in testa, segnalano in modo evidente i siti ancora in HTTP, soprattutto quando contengono moduli o campi da compilare. Per il visitatore il messaggio è chiaro e allarmante: «qui non lasciare dati». Anche se il tuo sito è onesto e innocuo, quella scritta fa scappare le persone e rovina in un secondo l'immagine professionale costruita con il resto del sito.</p>
+
+    <h2>Passo 4 — Perché Google lo pretende</h2>
+    <ol>
+      <li><strong>È un segnale di posizionamento</strong>: a parità di altri fattori, Google favorisce i siti in HTTPS.</li>
+      <li><strong>Protegge gli utenti</strong>: Google spinge il web verso connessioni sicure e penalizza chi resta indietro.</li>
+      <li><strong>Alcune funzioni moderne richiedono HTTPS</strong>: senza, certe caratteristiche dei browser restano bloccate.</li>
+      <li><strong>I dati delle visite sono più affidabili</strong>: con HTTPS si capisce meglio da dove arrivano i visitatori.</li>
+    </ol>
+
+    <h2>Passo 5 — Come controllare il tuo sito in un minuto</h2>
+    <ol>
+      <li>Apri il tuo sito e guarda a sinistra dell'indirizzo: deve esserci il <strong>lucchetto</strong> e l'indirizzo deve iniziare con <strong>https://</strong>.</li>
+      <li>Prova anche a scrivere l'indirizzo con http:// (senza la «s»): il sito deve reindirizzare da solo alla versione sicura.</li>
+      <li>Visita più pagine, non solo la prima: a volte una singola pagina con elementi vecchi mostra avvisi di «contenuto misto».</li>
+      <li>Se vedi «Non sicuro», contatta chi ti segue il sito o il tuo fornitore di hosting: l'attivazione del certificato, oggi, è un'operazione di routine.</li>
+    </ol>
+
+    <h2>Passo 6 — Dopo l'attivazione: due verifiche importanti</h2>
+    <p>Quando un sito passa da HTTP a HTTPS, bisogna controllare che tutti gli indirizzi interni, i collegamenti sui social e sulla scheda Google puntino alla versione con la «s», e che il vecchio indirizzo reindirizzi a quello nuovo in modo permanente. Sono i dettagli che evitano di disperdere il lavoro fatto su Google negli anni precedenti.</p>
+
+    <h2>Gli errori da evitare</h2>
+    <ul>
+      <li><strong>Rimandare perché «il mio sito non raccoglie dati»</strong>: raccogli comunque le visite e spesso hai un modulo di contatto; e l'avviso «Non sicuro» fa danni a prescindere.</li>
+      <li><strong>Certificato scaduto</strong>: se il rinnovo non è automatico, alla scadenza il browser blocca il sito con un avviso ancora più allarmante; verifica che si rinnovi da solo.</li>
+      <li><strong>Contenuti misti</strong>: pagina in HTTPS ma foto o elementi caricati in HTTP fanno sparire il lucchetto.</li>
+      <li><strong>Collegamenti vecchi in giro</strong>: biglietti, social e schede con il vecchio indirizzo http vanno aggiornati alla versione sicura.</li>
+    </ul>
+
+    <h2>Domande frequenti</h2>
+    <h3>Il lucchetto significa che il sito è affidabile?</h3>
+    <p>Significa che la connessione è cifrata e che il sito corrisponde al dominio: non è una garanzia sulla serietà dell'azienda. Anche un sito truffaldino può avere il lucchetto. Per te, però, non averlo è un segnale negativo certo agli occhi di clienti e di Google.</p>
+    <h3>Il certificato si paga?</h3>
+    <p>Esistono certificati a pagamento con garanzie aggiuntive, pensati per grandi aziende e negozi online importanti. Per la maggior parte dei siti di attività locali, il certificato gratuito incluso nell'hosting è più che sufficiente.</p>
+    <h3>Passare a HTTPS può far sparire il sito da Google?</h3>
+    <p>Se il passaggio è fatto bene, con i reindirizzamenti permanenti dal vecchio al nuovo indirizzo, il posizionamento si conserva. I problemi nascono solo dai passaggi fatti a metà, senza reindirizzamenti.</p>
+
+    <div class="promo-banner">
+      <h3>Vuoi che lo facciamo noi?</h3>
+      <p>Creiamo il tuo sito vetrina a <strong>99€ una tantum</strong> con 3 email personalizzate incluse, lo colleghiamo alla scheda Google e ai social e lo segnaliamo ai motori di ricerca. Gestione social a 99€/mese, pacchetto completo a 150€/mese. Scrivici a <a href="mailto:contatti@vetrina2027.it">contatti@vetrina2027.it</a>.</p>
+      <p style="margin-top:12px"><a class="btn btn-whatsapp" href="https://wa.me/393755640668?text=Buongiorno%2C%20vorrei%20informazioni%20sui%20vostri%20servizi" target="_blank" rel="noopener">Scrivimi su WhatsApp</a></p>
+      <a class="btn btn-primary" href="index.html#contatti">Chiedi un preventivo gratuito</a>
+    </div>
+
+    <p class="firma">Guida di Gianluca Bisesi — Siti Web &amp; Social Media Manager, Termini Imerese.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>Gianluca Bisesi</strong> — Siti Web &amp; Social Media Manager · Termini Imerese (PA) · servizi online in tutta Italia</p>
+    <p>Email: <a href="mailto:contatti@vetrina2027.it">contatti@vetrina2027.it</a> · <a href="privacy.html">Privacy e cookie</a></p>
+  </div>
+</footer>
+
+<script type="module" src="auth.js"></script>
+
+<!-- RETE VETRINA -->
+<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<strong>La nostra rete</strong><br>
+<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
+<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
+<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
+<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
+<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+</div>
+</body>
+</html>
