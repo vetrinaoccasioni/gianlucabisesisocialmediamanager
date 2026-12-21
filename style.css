@@ -204,9 +204,9 @@ h3{font-size:1.15rem;margin-bottom:8px}
 @media (max-width:860px){.chicca-cols{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}}
 
 /* Header compatto e non bloccato (richiesta Gianluca 2026-12-21) */
-.site-header>img{max-width:150px !important;margin:8px auto 0 !important}
+.site-header>img{max-width:340px !important;margin:8px auto 0 !important}
 @media (max-width:640px){
-  .site-header>img{max-width:100px !important;margin:6px auto 0 !important}
+  .site-header>img{max-width:250px !important;margin:6px auto 0 !important}
   .header-inner{padding-top:6px;padding-bottom:9px;justify-content:center;text-align:center;gap:8px}
   .brand{align-items:center}
   .brand-name{font-size:1rem}
@@ -214,3 +214,16 @@ h3{font-size:1.15rem;margin-bottom:8px}
   .main-nav{justify-content:center;gap:11px}
   .main-nav a{font-size:.88rem}
 }
+
+/* Pulsante WhatsApp (richiesta Gianluca 2026-12-21) */
+.btn-whatsapp{background:#25d366;color:#06300f;font-weight:700}
+.btn-whatsapp:hover{background:#1eb856}
+
+/* Sfondi a tema dei riquadri offerte (richiesta Gianluca 2026-12-21) */
+.offer-bg-sito{background-image:linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.95)),url('img/offerta-sito.webp');background-size:cover;background-position:center}
+.offer-bg-social{background-image:linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.95)),url('img/offerta-social.webp');background-size:cover;background-position:center}
+.offer-bg-completo{background-image:linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.95)),url('img/offerta-completo.webp');background-size:cover;background-position:center}
+
+/* Nome e logo in testata collegati alla home (richiesta Gianluca 2026-12-21) */
+.brand-link{color:inherit;text-decoration:none;display:block}
+.brand-link:hover{text-decoration:none}
