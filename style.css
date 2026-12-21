@@ -255,3 +255,7 @@ h3{font-size:1.15rem;margin-bottom:8px}
 .nl-benefici li{margin-bottom:12px;padding-left:30px;position:relative;line-height:1.55}
 .nl-benefici li::before{content:'\2713';position:absolute;left:0;top:0;color:#ffb400;font-weight:800;font-size:1.1rem}
 .nl-benefici strong{color:#ffffff}
+
+/* Bottoni nel banner promo: staccati e centrati, uno sotto l'altro */
+.promo-banner a.btn{display:block;max-width:340px;margin:14px auto 0}
+.promo-banner a.btn:first-of-type{margin-top:20px}
