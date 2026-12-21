@@ -133,7 +133,7 @@ h3{font-size:1.15rem;margin-bottom:8px}
 
 /* Contacts */
 .contact-mail{text-align:center;font-size:1.15rem;margin:18px 0 22px}
-.social-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.social-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 
 /* Privacy page */
 .narrow h1{font-size:2rem;margin-bottom:20px;color:var(--blue-dark)}
