@@ -1,4 +1,5 @@
 /* Siti Web & Social Media Manager — stile clone vetrina (GitHub Pages) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap');
 :root{
   --blue-dark:#0d2b4c;
   --blue:#14508c;
@@ -230,3 +231,25 @@ h3{font-size:1.15rem;margin-bottom:8px}
 
 /* Titoli delle schede servizi centrati (richiesta Gianluca 2026-12-21) */
 .service-card h3{text-align:center}
+
+/* Nome in testata: carattere personale, piu grande, con la scritta sotto (richiesta Gianluca 2026-12-21) */
+.brand-name{display:block;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:1.9rem;font-weight:800;line-height:1.15;color:#ffffff;letter-spacing:.3px}
+.brand-sub{display:block;font-size:.82rem;letter-spacing:3px;text-transform:uppercase;color:#ffb400;margin-top:3px}
+@media(max-width:640px){.brand-name{font-size:1.45rem}.brand-sub{font-size:.7rem;letter-spacing:2px}}
+
+/* Sezione Perche' scegliermi con sfondo a tema HTML (richiesta Gianluca 2026-12-21) */
+.perche-dark{background:#0d2b4c url('img/sfondo-html.webp') center/cover no-repeat}
+.perche-dark h2{color:#ffffff}
+.perche-dark .section-lead{color:#d3e4f5}
+/* Riquadro offerta in evidenza: caratteri piu grandi (richiesta Gianluca 2026-12-21) */
+.promo-banner h3{font-size:1.65rem}
+.promo-banner p{font-size:1.22rem}
+
+/* Sezione newsletter con sfondo a tema email e motivi per iscriversi (richiesta Gianluca 2026-12-21) */
+.newsletter-dark{background:#0d2b4c url('img/sfondo-newsletter.webp') center/cover no-repeat}
+.newsletter-dark h2{color:#ffffff}
+.newsletter-dark .section-lead{color:#d3e4f5}
+.nl-benefici{list-style:none;margin:22px auto 26px;max-width:760px;text-align:left;color:#e8f1fa}
+.nl-benefici li{margin-bottom:12px;padding-left:30px;position:relative;line-height:1.55}
+.nl-benefici li::before{content:'\2713';position:absolute;left:0;top:0;color:#ffb400;font-weight:800;font-size:1.1rem}
+.nl-benefici strong{color:#ffffff}
