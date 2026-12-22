@@ -259,3 +259,7 @@ h3{font-size:1.15rem;margin-bottom:8px}
 /* Bottoni nel banner promo: staccati e centrati, uno sotto l'altro */
 .promo-banner a.btn{display:block;max-width:340px;margin:14px auto 0}
 .promo-banner a.btn:first-of-type{margin-top:20px}
+
+/* Sfondi schede app (richiesta Gianluca 2026-12-22) */
+.offer-bg-appvetrina{background-image:linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.95)),url('img/offerta-app-vetrina.webp');background-size:cover;background-position:center}
+.offer-bg-appmisura{background-image:linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.95)),url('img/offerta-app-misura.webp');background-size:cover;background-position:center}
