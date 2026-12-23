@@ -7,7 +7,9 @@
 <meta name="description" content="Recensione negativa su Google? Ecco come rispondere senza peggiorare le cose: tempi, tono, cosa scrivere e cosa non scrivere mai. E come valorizzare quelle positive.">
 <link rel="stylesheet" href="style.css">
 <script src="firebase-config.js"></script>
-  <link rel="icon" type="image/webp" href="logo.webp">
+  <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Come rispondere alle recensioni negative (e a quelle positive) senza fare danni | Guide e soluzioni — Gianluca Bisesi">
   <meta property="og:description" content="Recensione negativa su Google? Ecco come rispondere senza peggiorare le cose: tempi, tono, cosa scrivere e cosa non scrivere mai. E come valorizzare quelle positive.">
@@ -21,6 +23,8 @@
 .guida-articolo ol,.guida-articolo ul{margin:10px 0 10px 22px}
 .firma{margin-top:36px;color:#555;font-style:italic}
 </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f4e79">
 </head>
 <body>
 
@@ -68,6 +72,10 @@
       <li><strong>Sposta la conversazione in privato.</strong> Chiudi invitando a chiarire di persona o per telefono: «Ci faccia sapere quando può passare, ne parliamo volentieri». La discussione pubblica finisce lì.</li>
       <li><strong>Rileggi prima di pubblicare.</strong> Controlla che non ci siano ironia, accuse, errori di battitura o maiuscole «urlate».</li>
     </ol>
+
+    <figure style="margin:22px auto;text-align:center"><img src="img/blog-1.jpg" alt="Come rispondere alle recensioni negative (e a quelle positive) senza fare danni" style="max-width:640px;width:100%;height:auto;border-radius:12px"><figcaption style="font-size:14px;color:#555;margin-top:8px">Un passaggio della guida in pratica: come rispondere alle recensioni negative (e a quelle positive) senza fare danni</figcaption></figure>
+    <p style="background:#fff8ec;border:1px solid #f0dcb4;border-radius:10px;padding:12px 14px"><em>Se hai difficoltà <a href="https://gianlucabisesisocialmediamanager.space/">contattaci</a> e lo facciamo noi per te.</em></p>
+
 
     <h2>Tre esempi di risposta che funzionano</h2>
     <p><strong>Per un'attesa o un disservizio:</strong> «Grazie per la segnalazione e ci dispiace per l'attesa. Stiamo organizzando meglio gli appuntamenti per evitare che si ripeta. Se le va, ne parliamo di persona alla prossima occasione.»</p>
@@ -123,7 +131,7 @@
 .gb-cta .serv{background:rgba(255,255,255,.7);border:2px solid #f39c12;border-radius:12px;padding:10px 14px}
 .gb-cta .serv .t{font-weight:800;color:#e67e00;text-align:center;font-size:14px;letter-spacing:.5px;margin-bottom:6px}
 .gb-cta .serv ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.65;text-align:left}
-.gb-cta .serv li::before{content:"\2714  ";color:#1e8449;font-weight:800}
+.gb-cta .serv li::before{content:"¹4  ";color:#1e8449;font-weight:800}
 .gb-cta .lamp{display:block;text-align:center;font-weight:800;color:#c0392b;font-size:16px;animation:gblp 1.1s steps(2,start) infinite}
 .gb-cta .lamp2{display:block;text-align:center;font-weight:800;color:#1e7d32;font-size:15px;animation:gblp 1.4s steps(2,start) infinite}
 @keyframes gblp{50%{opacity:.2}}
@@ -153,7 +161,7 @@
       </ul></div>
       <span class="lamp">OFFERTA EMAIL MARKETING: 5.000 invii al mese + gestione newsletter a 30&euro;/mese &mdash; valida fino al 31/12/2026</span>
       <span class="lamp2">PROMO APP: la tua app vetrina a 249&euro; una tantum</span>
-      <div class="bottoni"><a class="b1" href="https://wa.me/393791607767" target="_blank" rel="noopener">Scrivimi su WhatsApp</a><a class="b2" href="index.html#contatti">Chiedi un preventivo gratuito</a></div>
+      <div class="bottoni"><a class="b1" href="https://wa.me/393791607767" target="_blank" rel="noopener">Scrivimi su WhatsApp</a><a class="b2" href="/contatti.html">Chiedi un preventivo gratuito</a></div>
     </div>
   </div>
 </section>
@@ -226,5 +234,14 @@
 <a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
 <a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
 </div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+<script data-goatcounter="https://gianlucabisesi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
