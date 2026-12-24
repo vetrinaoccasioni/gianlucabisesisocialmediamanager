@@ -263,3 +263,7 @@ h3{font-size:1.15rem;margin-bottom:8px}
 /* Sfondi schede app (richiesta Gianluca 2026-12-22) */
 .offer-bg-appvetrina{background-image:linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.95)),url('img/offerta-app-vetrina.webp');background-size:cover;background-position:center}
 .offer-bg-appmisura{background-image:linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.95)),url('img/offerta-app-misura.webp');background-size:cover;background-position:center}
+
+/* Cornice dorata lampeggiante sul logo (richiesta di Gianluca, 24/12/2026 — solo sito principale) */
+@keyframes gbGoldFrame{0%,100%{box-shadow:0 0 0 3px #b8860b,0 0 10px 2px rgba(245,166,35,.45)}50%{box-shadow:0 0 0 3px #ffd968,0 0 26px 10px rgba(245,166,35,.95)}}
+img[src="logo-wide.webp"]{border-radius:10px;animation:gbGoldFrame 1.2s ease-in-out infinite}
