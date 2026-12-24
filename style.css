@@ -267,3 +267,19 @@ h3{font-size:1.15rem;margin-bottom:8px}
 /* Cornice dorata lampeggiante sul logo (richiesta di Gianluca, 24/12/2026 — solo sito principale) */
 @keyframes gbGoldFrame{0%,100%{box-shadow:0 0 0 3px #b8860b,0 0 10px 2px rgba(245,166,35,.45)}50%{box-shadow:0 0 0 3px #ffd968,0 0 26px 10px rgba(245,166,35,.95)}}
 img[src="logo-wide.webp"]{border-radius:10px;animation:gbGoldFrame 1.2s ease-in-out infinite}
+
+/* Brand centrato in testata (richiesta di Gianluca, 24/12/2026) */
+.header-inner{flex-direction:column;justify-content:center;align-items:center}
+.brand,.brand-link{text-align:center;align-items:center}
+.main-nav{justify-content:center}
+
+/* CENTRATURA GENERALE — regola di Gianluca del 24/12/2026: tutto centrato su tutti i siti, visione ottimale anche su smartphone */
+h1,h2,h3,h4{text-align:center}
+.header-inner{flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.brand{justify-content:center;text-align:center;align-items:center}
+.brand-link{text-align:center}
+.main-nav{justify-content:center;text-align:center}
+section p,.section-lead,.lead{text-align:center}
+.promo-banner{text-align:center}
+.site-footer,.footer-inner{text-align:center}
+ul,ol{list-style-position:inside}
