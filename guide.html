@@ -40,6 +40,15 @@
 </style>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#1f4e79">
+<style>
+/* Chat Falco accanto alla lente — regola 25/12/2026 */
+.cf-slot{display:inline-flex;align-items:center}
+.cf-slot .cf-blocco{margin:0;padding:0;text-align:left}
+.cf-slot .cf-bottone{font-size:14px;padding:11px 18px;white-space:nowrap;width:auto;height:auto;background:#1f9d55;color:#fff;flex:none}
+.cf-slot .cf-nota{display:none}
+#cerca-form{max-width:920px;flex-wrap:wrap;align-items:center}
+@media (max-width:700px){.cf-slot{flex:1 1 100%;justify-content:center;margin-top:4px}}
+</style>
 </head>
 <body>
 
@@ -76,7 +85,7 @@
     <form id="cerca-form" class="cerca-box" action="guide.html" method="get">
       <input type="search" id="cerca-input" name="q" placeholder="Es. recensioni, password dimenticata, quanto costa un sito…" aria-label="Cerca la tua soluzione">
       <button type="submit" aria-label="Cerca"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"></circle><line x1="16" y1="16" x2="21.5" y2="21.5"></line></svg></button>
-    </form>
+    <span class="cf-slot" id="cf-slot"></span></form>
     <div id="cerca-risultati" class="cerca-risultati"></div>
   </div>
 </section>
@@ -85,6 +94,8 @@
   <div class="container">
     <h2>Farsi trovare su Google e online</h2>
     <ul class="guide-list">
+      <li><a href="web-radio-come-ascoltarla-gratis.html">Web Radio di Gianluca Bisesi: come ascoltarla gratis, palinsesto e app</a></li>
+      <li><a href="web-tv-come-guardarla-gratis.html">Web TV di Gianluca Bisesi: come guardarla gratis, palinsesto e app</a></li>
       <li><a href="farsi-trovare-su-google-citta.html">Come farsi trovare su Google nella propria città: guida completa per negozi e attività locali</a></li>
       <li><a href="google-business-profile-guida.html">Google Business Profile: come crearlo e compilarlo bene, passo passo</a></li>
       <li><a href="rispondere-recensioni-negative.html">Come rispondere alle recensioni negative (e a quelle positive) senza fare danni</a></li>
@@ -688,5 +699,10 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <script data-goatcounter="https://gianlucabisesi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Chat Falco: sposta il pulsante accanto alla lente — regola 25/12/2026 */
+(function(){var slot=document.getElementById('cf-slot');if(!slot)return;var n=0;var t=setInterval(function(){var b=document.querySelector('.cf-blocco');if(b){slot.appendChild(b);clearInterval(t);}else if(++n>40){clearInterval(t);}},200);})();
+</script>
+<script src="chat-falco.js" defer></script>
 </body>
 </html>
