@@ -47,8 +47,8 @@
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ writes: [{ transform: { document: docPath, fieldTransforms: [
-      { fieldPath: "totale", transform: { increment: { integerValue: "1" } } },
-      { fieldPath: campoOggi, transform: { increment: { integerValue: "1" } } }
+      { fieldPath: "totale", increment: { integerValue: "1" } },
+      { fieldPath: campoOggi, increment: { integerValue: "1" } }
     ] } }] })
   }).then(function () { leggi(); }).catch(function () { leggi(); });
 })();
