@@ -125,16 +125,34 @@
  ]
 }
 </script>
+<style>
+/* Ritocchi richiesti da Gianluca il 25/12/2026: testata piu grande, titolo servizi sopra tutti gli slot, box facciamo-noi pieno, effetto pulsante Accademia */
+.site-header .brand-name{font-size:2.1rem!important}
+.site-header .brand-sub{font-size:1.05rem!important;letter-spacing:2.5px!important}
+.gb-titolo-servizi{font-family:'Poppins',sans-serif;font-weight:900;font-size:2.7rem;color:#0a2547;text-align:center;margin:38px 0 4px}
+.gb-titolo-servizi::after{content:'';display:block;width:120px;height:5px;background:#f5c542;border-radius:99px;margin:10px auto 0}
+.gb-cta .foto{flex:0 0 330px}
+.gb-cta .foto img.pr{width:330px}
+.gb-cta .foto .nome{font-size:19px}
+.gb-cta .foto .ruolo{font-size:13.5px}
+.gb-cta .gb-fiducia{margin-top:10px;background:rgba(255,255,255,.78);border:2px solid #f39c12;border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.95;text-align:left}
+.gb-acc-btn{position:relative;overflow:hidden;animation:gbAccPulse 2.2s ease-in-out infinite;transition:transform .25s ease}
+@keyframes gbAccPulse{0%,100%{transform:scale(1);box-shadow:0 8px 18px rgba(0,0,0,.3)}50%{transform:scale(1.05);box-shadow:0 12px 28px rgba(245,197,66,.6)}}
+.gb-acc-btn::after{content:'';position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:gbAccShine 2.8s ease-in-out infinite}
+@keyframes gbAccShine{0%{left:-80%}55%,100%{left:135%}}
+.gb-acc-btn:hover{transform:scale(1.08)}
+@media(max-width:640px){.gb-titolo-servizi{font-size:2rem}.site-header .brand-name{font-size:1.6rem!important}}
+</style>
 </head>
 <body>
 
 <header class="site-header">
-  <a href="index.html"><img src="logo-wide.webp" alt="Logo Gianluca Bisesi — Social Media Manager" style="display:block;margin:10px auto;max-width:380px;width:100%;height:auto"></a>
+  <a href="index.html"><img src="logo-wide.webp" alt="Logo Gianluca Bisesi — Social Media Manager" style="display:block;margin:10px auto;max-width:640px;width:100%;height:auto"></a>
   <div class="social-header" style="text-align:center;padding:4px 0 10px">
-    <a href="https://www.facebook.com/profile.php?id=61597516328888" target="_blank" rel="noopener" aria-label="Pagina Facebook"><img src="img/social-facebook.webp" alt="Facebook" style="height:26px;width:26px;object-fit:cover;border-radius:9px;background:#fff;padding:2px;margin:0 4px;vertical-align:middle"></a>
-    <a href="https://www.instagram.com/sitiweb.socialmanager/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/social-instagram.webp" alt="Instagram" style="height:26px;width:26px;object-fit:cover;border-radius:9px;background:#fff;padding:2px;margin:0 4px;vertical-align:middle"></a>
-    <a href="https://www.tiktok.com/@gianlucabisesi1" target="_blank" rel="noopener" aria-label="TikTok"><img src="img/social-tiktok.webp" alt="TikTok" style="height:26px;width:26px;object-fit:cover;border-radius:9px;background:#fff;padding:2px;margin:0 4px;vertical-align:middle"></a>
-    <a href="https://www.youtube.com/@SitiWebSocialMediaManager" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/social-youtube.webp" alt="YouTube" style="height:26px;width:auto;border-radius:9px;background:#fff;padding:2px 6px;margin:0 4px;vertical-align:middle"></a>
+    <a href="https://www.facebook.com/profile.php?id=61597516328888" target="_blank" rel="noopener" aria-label="Pagina Facebook"><img src="img/social-facebook.webp" alt="Facebook" style="height:38px;width:38px;object-fit:cover;border-radius:9px;background:#fff;padding:2px;margin:0 4px;vertical-align:middle"></a>
+    <a href="https://www.instagram.com/sitiweb.socialmanager/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/social-instagram.webp" alt="Instagram" style="height:38px;width:38px;object-fit:cover;border-radius:9px;background:#fff;padding:2px;margin:0 4px;vertical-align:middle"></a>
+    <a href="https://www.tiktok.com/@gianlucabisesi1" target="_blank" rel="noopener" aria-label="TikTok"><img src="img/social-tiktok.webp" alt="TikTok" style="height:38px;width:38px;object-fit:cover;border-radius:9px;background:#fff;padding:2px;margin:0 4px;vertical-align:middle"></a>
+    <a href="https://www.youtube.com/@SitiWebSocialMediaManager" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/social-youtube.webp" alt="YouTube" style="height:38px;width:auto;border-radius:9px;background:#fff;padding:2px 6px;margin:0 4px;vertical-align:middle"></a>
   </div>
     <div class="container header-inner">
     <div class="brand"><a class="brand-link" href="index.html"><span class="brand-name">Gianluca Bisesi</span><span class="brand-sub">Social Media Manager</span></a></div>
@@ -303,6 +321,7 @@
   </div>
 </section>
 
+<h2 class="gb-titolo-servizi">I servizi</h2>
 <section class="highlights">
   <div class="container highlights-grid">
     <div class="highlight-card">
@@ -325,7 +344,6 @@
 
 <section id="servizi" class="section">
   <div class="container">
-    <h2>I servizi</h2>
     <div class="services-grid">
       <article class="service-card">
         <img class="card-img" src="img/servizio-siti-vetrina.jpg" alt="Sito vetrina con i prodotti dell'attività" loading="lazy">
@@ -589,6 +607,7 @@
       <img class="pr" src="/foto-ufficio-gianluca.jpg" alt="Gianluca Bisesi alla scrivania, con i siti realizzati sulla bacheca">
       <div class="nome">Gianluca Bisesi</div>
       <div class="ruolo">Webmaster &amp; Social Media Manager</div>
+      <div class="gb-fiducia">📍 <b>Termini Imerese (PA)</b> — servizi online in tutta Italia<br>✅ Preventivo sempre gratuito<br>✅ Risposta in giornata<br>✅ Prezzi chiari, IVA inclusa</div>
     </div>
     <div class="corpo">
       <h3>Vuoi che lo facciamo noi?</h3>
