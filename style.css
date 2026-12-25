@@ -41,7 +41,7 @@ h3{font-size:1.15rem;margin-bottom:8px}
 .brand-name{font-weight:700;font-size:1.15rem;letter-spacing:.2px}
 .brand-sub{font-size:.85rem;color:#bcd7f0}
 .main-nav{display:flex;gap:18px;flex-wrap:wrap}
-.main-nav a{color:#eaf4fd;text-decoration:none;font-weight:600;font-size:.95rem}
+.main-nav a{color:#eaf4fd;text-decoration:none;font-weight:700;font-size:1.13rem}
 .main-nav a:hover{color:var(--accent)}
 
 /* Hero */
