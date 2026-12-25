@@ -39,10 +39,6 @@ window.LOCANDINE = [
   { src: 'img/locandine/satispay.jpg',               alt: 'Locandina Satispay: 5 euro di benvenuto per te' },
   { src: 'img/locandine/revolut.jpg',                alt: 'Locandina Revolut: unisciti a milioni di utenti' },
   { src: 'img/locandine/revolut-business.jpg',       alt: 'Locandina Revolut Business: il conto business semplice e veloce' },
-  { src: 'img/locandine/radio-vetrina.jpg',          alt: 'Web Radio di Gianluca Bisesi: musica, guide utili e Termini Imerese in onda, 24 ore su 24' },
-  { src: 'img/locandine/web-tv.jpg',                 alt: 'Web TV di Gianluca Bisesi: guide, servizi e Termini Imerese in video, 24 ore su 24' },
-  { file: 'img/locandine/app-radio.jpg', alt: 'App Radio di Bisesi Gianluca: la Web Radio in onda 24 ore su 24, musica libera, guide in audio, meteo e TG nazionale' },
-  { file: 'img/locandine/app-web-tv.jpg', alt: 'App Web TV di Bisesi Gianluca: i video in rotazione continua, guide, servizi e Termini Imerese in video' }
 
 ];
 
