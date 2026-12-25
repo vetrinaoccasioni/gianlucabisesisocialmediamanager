@@ -38,7 +38,9 @@ window.LOCANDINE = [
   { src: 'img/locandine/app-risolvi.jpg',            alt: 'Locandina App Risolvi Algebra e Geometria di Bisesi Gianluca' },
   { src: 'img/locandine/satispay.jpg',               alt: 'Locandina Satispay: 5 euro di benvenuto per te' },
   { src: 'img/locandine/revolut.jpg',                alt: 'Locandina Revolut: unisciti a milioni di utenti' },
-  { src: 'img/locandine/revolut-business.jpg',       alt: 'Locandina Revolut Business: il conto business semplice e veloce' }
+  { src: 'img/locandine/revolut-business.jpg',       alt: 'Locandina Revolut Business: il conto business semplice e veloce' },
+  { src: 'img/locandine/radio-vetrina.jpg',          alt: 'Radio Vetrina: la web radio di Bisesi Gianluca, musica guide e Termini Imerese 24 ore su 24' },
+  { src: 'img/locandine/web-tv.jpg',                 alt: 'Web TV Bisesi: guide, servizi e Termini Imerese in video 24 ore su 24' }
 ];
 
 /* --- Motore della galleria: costruisce la striscia a scorrimento continuo
