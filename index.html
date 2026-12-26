@@ -157,11 +157,28 @@
   </div>
     <div class="container header-inner">
     <div class="brand"><a class="brand-link" href="index.html"><span class="brand-name">Gianluca Bisesi</span><span class="brand-sub">Social Media Manager</span><span class="brand-sub2">Programmatore · Esperto di linguaggi di programmazione · Webmaster</span></a></div>
-    <nav class="main-nav">
-      <a href="#servizi">Servizi</a>
-      <a href="#offerte">Offerte</a>
+    <style>
+/* Menu principale: voci lampeggianti ognuna col suo colore (Gianluca 26/12/2026) */
+.main-nav a.nvc{font-weight:800;animation:nvcBlink 1.7s ease-in-out infinite}
+.main-nav a.nvc1{color:#4fc3f7;animation-delay:0s}
+.main-nav a.nvc2{color:#ffb74d;animation-delay:.14s}
+.main-nav a.nvc3{color:#ce93d8;animation-delay:.28s}
+.main-nav a.nvc4{color:#81c784;animation-delay:.42s}
+.main-nav a.nvc5{color:#4dd0e1;animation-delay:.56s}
+.main-nav a.nvc6{color:#f48fb1;animation-delay:.7s}
+.main-nav a.nvc7{color:#ffd54f;animation-delay:.84s}
+.main-nav a.nvc8{color:#ff8a65;animation-delay:.98s}
+.main-nav a.nvc9{color:#90caf9;animation-delay:1.12s}
+.main-nav a.nvc10{color:#aed581;animation-delay:1.26s}
+.main-nav a.nvc11{color:#e57373;animation-delay:1.4s}
+.main-nav a.nvc12{color:#fff176;animation-delay:1.54s}
+@keyframes nvcBlink{0%,100%{opacity:1;text-shadow:0 0 14px currentColor}50%{opacity:.4;text-shadow:none}}
+</style>
+<nav class="main-nav">
+      <a class="nvc nvc1" href="#servizi">Servizi</a>
+      <a class="nvc nvc2" href="#offerte">Offerte</a>
       <div class="nav-dropdown">
-        <a href="#" class="dropdown-toggle">Le nostre chicche &#9662;</a>
+        <a href="#" class="dropdown-toggle nvc nvc3">Le nostre chicche &#9662;</a>
         <div class="dropdown-panel">
           <a href="sito-vetrina.html">Sito vetrina</a>
           <a href="gestione-social.html">Gestione pagine social</a>
@@ -179,14 +196,14 @@
           <a href="vetrina-duo.html" class="gb-duo-link">Vetrina Duo</a>
           <a href="https://vetrinaoccasioni.site/accademia/" target="_blank" rel="noopener" class="gb-acc-link">La mia Accademia</a>
         </div>
-      </div> <a href="prototipi.html">Prototipi</a> <a href="la-tua-piattaforma.html">La Tua Piattaforma</a>
-          <a href="recensioni.html">Recensioni</a>
-          <a href="vetrina-duo.html" class="gb-duo-link">Vetrina Duo</a>
-          <a href="https://vetrinaoccasioni.site/accademia/" target="_blank" rel="noopener" class="gb-acc-link">La mia Accademia</a>
-      <a href="#come-lavoriamo">Come lavoriamo</a>
-      <a href="blog.html">Blog</a>
-      <a href="#contatti">Contatti</a>
-      <a href="account.html" id="auth-link">Accedi</a>
+      </div> <a class="nvc nvc4" href="prototipi.html">Prototipi</a> <a class="nvc nvc5" href="la-tua-piattaforma.html">La Tua Piattaforma</a>
+          <a class="nvc nvc6" href="recensioni.html">Recensioni</a>
+          <a href="vetrina-duo.html" class="gb-duo-link nvc nvc7">Vetrina Duo</a>
+          <a href="https://vetrinaoccasioni.site/accademia/" target="_blank" rel="noopener" class="gb-acc-link nvc nvc8">La mia Accademia</a>
+      <a class="nvc nvc9" href="#come-lavoriamo">Come lavoriamo</a>
+      <a class="nvc nvc10" href="blog.html">Blog</a>
+      <a class="nvc nvc11" href="#contatti">Contatti</a>
+      <a class="nvc nvc12" href="account.html" id="auth-link">Accedi</a>
     </nav>
   </div>
 </header>
