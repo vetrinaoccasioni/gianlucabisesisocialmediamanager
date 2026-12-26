@@ -37,10 +37,10 @@
     }
     var parlaPrezzi = /prezz|cost|quanto|tariff|spendo|spesa/.test(t);
     if (parlaPrezzi && /social|facebook|instagram|pagina|post\b/.test(t)) {
-      return "La gestione social (Facebook e Instagram) costa 99€/mese. Col sito vetrina insieme, il pacchetto completo è 150€/mese IVA inclusa, e il sito da solo costa 99€ una tantum con 3 email incluse.";
+      return "La gestione social (Facebook e Instagram) costa 99€/mese. Col sito vetrina insieme, il pacchetto completo è 150€/mese IVA inclusa, e il sito da solo costa 99€ per sempre con 3 email incluse.";
     }
     if (parlaPrezzi) {
-      return "Il sito vetrina costa 99€ una tantum, con 3 email personalizzate incluse. Se vuoi anche Facebook e Instagram gestiti da noi, il pacchetto completo è 150€/mese IVA inclusa. Vuoi un preventivo gratuito su misura? Lasciami il tuo numero e ti richiama Gianluca.";
+      return "Il sito vetrina costa 99€ per sempre, con 3 email personalizzate incluse. Se vuoi anche Facebook e Instagram gestiti da noi, il pacchetto completo è 150€/mese IVA inclusa. Vuoi un preventivo gratuito su misura? Lasciami il tuo numero e ti richiama Gianluca.";
     }
     if (/cosa fate|che fate|servizi|di cosa vi occupate|vi occupate/.test(t)) {
       return "Realizziamo siti vetrina per attività locali, gestiamo Facebook e Instagram, creiamo app su misura e curiamo l'email marketing. Il preventivo è gratuito: dimmi pure cosa ti serve e ti dico subito la strada più semplice.";
