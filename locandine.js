@@ -22,7 +22,7 @@ window.LOCANDINE = [
   { src: 'img/locandine/sito-professionisti.jpg',    alt: 'Locandina Sito per Professionisti: studi e consulenti online' },
   { src: 'img/locandine/sito-ristorante.jpg',        alt: 'Locandina Sito per Ristoranti: menu e prenotazioni online' },
   { src: 'img/locandine/blog.jpg',                   alt: 'Locandina Blog: articoli che ti fanno trovare su Google' },
-  { src: 'img/locandine/offerta-sito.jpg',           alt: 'Offerta Sito Web: il tuo sito vetrina a 99 euro una tantum' },
+  { src: 'img/locandine/offerta-sito.jpg',           alt: 'Offerta Sito Web: il tuo sito vetrina a 99 euro per sempre' },
   { src: 'img/locandine/offerta-social.jpg',         alt: 'Offerta Gestione Social a 99 euro al mese' },
   { src: 'img/locandine/offerta-completo.jpg',       alt: 'Offerta Pacchetto Completo sito e social a 150 euro al mese' },
   { src: 'img/locandine/offerta-app-vetrina.jpg',    alt: 'Offerta App Vetrina per la tua attività' },
