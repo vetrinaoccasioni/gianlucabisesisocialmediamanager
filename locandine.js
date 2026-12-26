@@ -39,6 +39,14 @@ window.LOCANDINE = [
   { src: 'img/locandine/satispay.jpg',               alt: 'Locandina Satispay: 5 euro di benvenuto per te' },
   { src: 'img/locandine/revolut.jpg',                alt: 'Locandina Revolut: unisciti a milioni di utenti' },
   { src: 'img/locandine/revolut-business.jpg',       alt: 'Locandina Revolut Business: il conto business semplice e veloce' },
+   { src: 'img/locandine/prototipo-commercio.jpg', alt: 'Prototipo locandina Commercio', caption: 'Commercio' },
+   { src: 'img/locandine/prototipo-bellezza.jpg', alt: 'Prototipo locandina Bellezza e benessere', caption: 'Bellezza e benessere' },
+   { src: 'img/locandine/prototipo-salute.jpg', alt: 'Prototipo locandina Salute privata', caption: 'Salute privata' },
+   { src: 'img/locandine/prototipo-casa-artigiani.jpg', alt: 'Prototipo locandina Casa e artigiani', caption: 'Casa e artigiani' },
+   { src: 'img/locandine/prototipo-auto.jpg', alt: 'Prototipo locandina Auto', caption: 'Auto' },
+   { src: 'img/locandine/prototipo-eventi.jpg', alt: 'Prototipo locandina Eventi', caption: 'Eventi' },
+   { src: 'img/locandine/prototipo-immobiliare.jpg', alt: 'Prototipo locandina Immobiliare e professionisti', caption: 'Immobiliare e professionisti' },
+   { src: 'img/locandine/prototipo-animali.jpg', alt: 'Prototipo locandina Animali', caption: 'Animali' },
 
 ];
 
