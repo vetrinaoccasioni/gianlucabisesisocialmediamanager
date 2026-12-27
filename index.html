@@ -406,30 +406,31 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
 <!-- BLOCCO «LE NOSTRE OFFERTE» V2 — carte con immagine che si ingrandisce al passaggio, riflesso luminoso, prezzi grandi colorati, carta «Più scelto» con bordo dorato animato e distintivo pulsante, comparsa in sequenza allo scorrimento. Testi, prezzi e immagini invariati. Prefisso gbo-. -->
 <style>
 .gbo-wrap,.gbo-wrap *{box-sizing:border-box}
-.gbo-wrap{position:relative;overflow:hidden;background:linear-gradient(180deg,#f4f8ff,#fdf6e9);padding:64px 20px}
+/* Compatta (Gianluca 27/12/2026: «compatta questi spazi»): sezione offerte con spazi ridotti — meno aria sopra/sotto, carte più basse e testi più stretti, contenuti invariati. */
+.gbo-wrap{position:relative;overflow:hidden;background:linear-gradient(180deg,#f4f8ff,#fdf6e9);padding:34px 20px}
 .gbo-wrap::before{content:"";position:absolute;inset:-30%;background:radial-gradient(34% 44% at 12% 18%,rgba(46,134,193,.13),transparent 65%),radial-gradient(36% 46% at 88% 24%,rgba(245,197,66,.16),transparent 65%),radial-gradient(40% 50% at 50% 95%,rgba(124,58,237,.08),transparent 65%);animation:gboAurora 16s ease-in-out infinite alternate;pointer-events:none}
 @keyframes gboAurora{from{transform:rotate(0deg) scale(1)}to{transform:rotate(-5deg) scale(1.12)}}
 .gbo-inner{position:relative;max-width:1120px;margin:0 auto}
-.gbo-title{text-align:center;font-size:clamp(30px,4.6vw,44px);margin:0 0 6px;font-weight:800;color:#0b2e4f}
+.gbo-title{text-align:center;font-size:clamp(26px,3.8vw,34px);margin:0 0 4px;font-weight:800;color:#0b2e4f}
 .gbo-title em{font-style:normal;background:linear-gradient(100deg,#b8860b 10%,#f5c542 38%,#b8860b 60%,#f5c542 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gboShine 5s linear infinite}
 @keyframes gboShine{from{background-position:120% 0}to{background-position:-120% 0}}
-.gbo-bar{width:84px;height:4px;border-radius:4px;margin:10px auto 34px;background:linear-gradient(90deg,transparent,#f5c542,transparent);animation:gboPulse 2.6s ease-in-out infinite}
+.gbo-bar{width:84px;height:4px;border-radius:4px;margin:8px auto 18px;background:linear-gradient(90deg,transparent,#f5c542,transparent);animation:gboPulse 2.6s ease-in-out infinite}
 @keyframes gboPulse{0%,100%{transform:scaleX(.72);opacity:.75}50%{transform:scaleX(1);opacity:1}}
-.gbo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.gbo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 .gbo-card{position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(11,46,79,.10);transition:transform .35s ease,box-shadow .35s ease;display:flex;flex-direction:column;min-width:0}
 .gbo-card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(11,46,79,.18)}
 .gbo-card::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .7s ease;pointer-events:none;z-index:3}
 .gbo-card:hover::after{left:140%}
 .gbo-img{overflow:hidden;line-height:0}
-.gbo-img img{width:100%;height:auto;display:block;transition:transform .6s ease}
+.gbo-img img{width:100%;height:190px;object-fit:cover;object-position:top center;display:block;transition:transform .6s ease}
 .gbo-card:hover .gbo-img img{transform:scale(1.06)}
-.gbo-body{padding:20px 22px 24px;text-align:center;flex:1}
+.gbo-body{padding:12px 16px 14px;text-align:center;flex:1}
 .gbo-sito .gbo-body{background:#dbeafe}.gbo-social .gbo-body{background:#ede9fe}.gbo-completo .gbo-body{background:#ffedd5}.gbo-appvetrina .gbo-body{background:#dcfce7}.gbo-appmisura .gbo-body{background:#ffe4e6}.gbo-email .gbo-body{background:#cffafe}
-.gbo-price{font-size:clamp(38px,4.4vw,48px);font-weight:900;line-height:1;margin:2px 0 8px}
+.gbo-price{font-size:clamp(30px,3.6vw,36px);font-weight:900;line-height:1;margin:0 0 4px}
 .gbo-per{font-size:17px;font-weight:700;color:#5b6b7c}
 .gbo-sito .gbo-price{color:#2563eb}.gbo-social .gbo-price{color:#7c3aed}.gbo-completo .gbo-price{color:#ea580c}.gbo-appvetrina .gbo-price{color:#16a34a}.gbo-appmisura .gbo-price{color:#dc2626}.gbo-email .gbo-price{color:#0891b2}
-.gbo-card h3{margin:0 0 8px;font-size:19px;color:#0b2e4f}
-.gbo-card p{margin:0;font-size:15px;line-height:1.6;color:#42586c}
+.gbo-card h3{margin:0 0 4px;font-size:17px;color:#0b2e4f}
+.gbo-card p{margin:0;font-size:14px;line-height:1.45;color:#42586c}
 .gbo-featured{box-shadow:0 16px 38px rgba(245,163,0,.35)}
 .gbo-featured::before{content:"";position:absolute;inset:0;border-radius:20px;padding:3px;background:conic-gradient(from var(--gbo-a,0deg),#f5c542 0 16%,transparent 34% 58%,#f5c542 80%,transparent 97%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gboSpin 4.5s linear infinite;z-index:2;pointer-events:none}
 @property --gbo-a{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -440,7 +441,7 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
 .gbo-anim .gbo-grid .gbo-card:nth-child(2){transition-delay:.1s}.gbo-anim .gbo-grid .gbo-card:nth-child(3){transition-delay:.2s}.gbo-anim .gbo-grid .gbo-card:nth-child(4){transition-delay:.3s}.gbo-anim .gbo-grid .gbo-card:nth-child(5){transition-delay:.4s}.gbo-anim .gbo-grid .gbo-card:nth-child(6){transition-delay:.5s}
 .gbo-anim.gbo-in .gbo-rev{opacity:1;transform:none}
 @media(max-width:920px){.gbo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.gbo-grid{grid-template-columns:1fr}.gbo-wrap{padding:46px 14px}}
+@media(max-width:600px){.gbo-grid{grid-template-columns:1fr}.gbo-wrap{padding:26px 12px}.gbo-img img{height:170px}}
 </style>
 <section class="gbo-wrap" id="offerte" aria-label="Le nostre offerte">
   <div class="gbo-inner">
@@ -926,7 +927,7 @@ if ("serviceWorker" in navigator) {
 <a class="bp-pill bp-revolut" href="https://revolut.com/referral/?referral-code=bisesig!DEC1-26-AR&geo-redirect" target="_blank" rel="noopener sponsored"><span class="bp-chip bp-chip-wide"><img class="bp-logo" src="https://gianlucabisesisocialmediamanager.space/img/banche/revolut.svg" alt="Revolut"></span><span>Non hai ancora Revolut? Unisciti a <b>oltre 80 milioni di utenti</b> &nbsp;<span class="bp-cta">Scarica ora</span></span></a>
 
 <a class="bp-pill bp-revbiz" href="https://business.revolut.com/signup?promo=C2B-DEC2-26-AR-H1&ext=bisesig&context=C2B_REFERRAL" target="_blank" rel="noopener sponsored"><span class="bp-chip bp-chip-wide"><img class="bp-logo" src="https://gianlucabisesisocialmediamanager.space/img/banche/revolut.svg" alt="Revolut"></span><span>Hai un'azienda? <b>Revolut Business</b>, il conto business semplice e veloce &nbsp;<span class="bp-cta">Apri il conto</span></span></a>
-<a class="bp-pill bp-paypal" href="https://gianlucabisesisocialmediamanager.space/index.html#paga-paypal" target="_blank" rel="noopener"><span class="bp-chip"><img class="bp-logo" src="https://gianlucabisesisocialmediamanager.space/img/banche/paypal.svg" alt="PayPal"></span><span>Paghi con <b>PayPal</b> &nbsp;<span class="bp-cta">Paga ora</span></span></a>
+<a class="bp-pill bp-paypal" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=Giuliame1975%40libero.it&item_name=Sito%20web%20vetrina%20-%20Siti%20Web%20%26%20Social%20Media%20Manager&amount=99.00&currency_code=EUR&lc=IT" target="_blank" rel="noopener"><span class="bp-chip"><img class="bp-logo" src="https://gianlucabisesisocialmediamanager.space/img/banche/paypal.svg" alt="PayPal"></span><span>Paghi con <b>PayPal</b> &nbsp;<span class="bp-cta">Paga ora</span></span></a>
 <a class="bp-pill bp-stripe" href="#" onclick="document.getElementById('bpPop').classList.add('open');return false;"><span class="bp-chip"><img class="bp-logo" src="https://gianlucabisesisocialmediamanager.space/img/banche/stripe.svg" alt="Stripe"></span><span>Paghi a rate con <b>Stripe</b> &nbsp;<span class="bp-cta">In attivazione</span></span></a>
 <a class="bp-pill bp-edison" href="https://aklam.io/yv1GC9uJ" target="_blank" rel="noopener sponsored"><span class="bp-chip bp-chip-wide"><img class="bp-logo" src="https://gianlucabisesisocialmediamanager.space/img/banche/edison.svg" alt="Edison"></span><span>Passi a <b>Edison</b>? Luce e gas con <b>bonus di benvenuto</b> &nbsp;<span class="bp-cta">Scopri l'offerta</span></span></a>
 
