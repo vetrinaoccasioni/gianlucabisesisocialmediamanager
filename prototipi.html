@@ -14,6 +14,10 @@
 <meta property="og:title" content="I nostri prototipi di sito | Gianluca Bisesi Social Media Manager">
 <meta property="og:description" content="57 siti di esempio, uno per ogni attività: apri quello del tuo settore e guarda come potrebbe essere il tuo sito. Sito vetrina a 99€ per sempre.">
 <meta property="og:url" content="https://gianlucabisesisocialmediamanager.space/prototipi.html">
+<meta property="og:image" content="https://gianlucabisesisocialmediamanager.space/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="theme-color" content="#1f4e79">
 <style>@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&family=Nunito:wght@400;700;800&display=swap');</style>
 <style>
@@ -41,6 +45,12 @@
  
 .proto-nota{max-width:860px;margin:26px auto 0;text-align:center;background:#fff7e6;border:2px dashed #f59e0b;border-radius:14px;padding:18px 20px;color:#33475b;line-height:1.6}
 @media(max-width:640px){.proto-intro h1{font-size:1.9rem}.proto-grid{grid-template-columns:1fr}}
+</style>
+
+<style id="protezione-copia">
+/* Protezione contenuti dalla copia (deterrente) */
+html,body{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+img{-webkit-user-drag:none!important;user-drag:none!important}
 </style>
 </head>
 <body>
@@ -102,6 +112,29 @@
 </section>
 <section class="section" id="prototipi" style="padding-top:0">
 <div class="container">
+<style id="cerca-proto-style">
+#cerca-proto{background:linear-gradient(135deg,#0b1e3a,#12305e);border:2px solid #d4af37;border-radius:18px;padding:22px 20px;margin:0 0 26px;text-align:center;box-shadow:0 8px 28px rgba(11,30,58,.35)}
+#cerca-proto h2{color:#f5c542;margin:0 0 6px;font-size:1.45rem}
+#cerca-proto p.cp-sub{color:#dbe6f5;margin:0 0 14px}
+.cp-box{position:relative;max-width:640px;margin:0 auto}
+#cp-input{width:100%;box-sizing:border-box;padding:14px 18px 14px 46px;font-size:1.05rem;border-radius:999px;border:2px solid #d4af37;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%230b1e3a' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cline x1='16' y1='16' x2='21.5' y2='21.5'/%3E%3C/svg%3E") no-repeat 16px center;color:#0b1e3a}
+#cp-suggerimenti{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:2px solid #d4af37;border-radius:14px;overflow:hidden;z-index:60;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.cp-sug{display:block;width:100%;padding:11px 16px;background:#fff;border:0;border-bottom:1px solid #eef1f5;font-size:1rem;color:#0b1e3a;cursor:pointer;text-align:left}
+.cp-sug:last-child{border-bottom:0}
+.cp-sug:hover{background:#fdf3d7}
+#cp-select{display:block;width:100%;max-width:640px;margin:14px auto 0;padding:13px 16px;font-size:1.02rem;border-radius:999px;border:2px solid #d4af37;background:#fff;color:#0b1e3a;cursor:pointer}
+#cp-noresult{display:none;color:#ffd970;margin:12px 0 0}
+</style>
+<div id="cerca-proto">
+<h2>🔍 Cerca il prototipo per la tua attività</h2>
+<p class="cp-sub">Scrivi cosa cerchi: i risultati escono man mano, come suggerimenti. Oppure scegli dall'elenco.</p>
+<div class="cp-box">
+<input id="cp-input" type="text" placeholder="Scrivi cosa cerchi: dentista, hotel, parrucchiere…" autocomplete="off">
+<div id="cp-suggerimenti"></div>
+</div>
+<select id="cp-select"><option value="">⬇️ Oppure scegli un prototipo dall'elenco, uno per uno…</option></select>
+<p id="cp-noresult">Nessun prototipo trovato con questa parola: prova con un'altra, oppure guarda l'elenco completo qui sotto.</p>
+</div>
 <div class="proto-cat">
 <h2>🛍️ <span>Commercio</span></h2>
 <p>Il tuo negozio online, chiaro e facile da contattare.</p>
@@ -320,5 +353,40 @@
 <script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }</script>
 <script data-goatcounter="https://gianlucabisesi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="chat-falco.js" defer></script>
+
+<script id="protezione-copia-js">
+/* Protezione contenuti dalla copia (deterrente): tasto destro, selezione, trascinamento, scorciatoie */
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+document.addEventListener('copy', function(e){ e.preventDefault(); });
+document.addEventListener('cut', function(e){ e.preventDefault(); });
+document.addEventListener('keydown', function(e){
+  if((e.ctrlKey || e.metaKey) && ['c','x','u','s','p','a'].includes(e.key.toLowerCase())){ e.preventDefault(); }
+  if(e.key === 'F12'){ e.preventDefault(); }
+});
+</script>
+<script id="cerca-proto-js">
+(function(){
+ var cards=[].slice.call(document.querySelectorAll('.proto-card'));
+ var dati=cards.map(function(c){var h=c.querySelector('h3');var n=c.querySelector('.proto-name');var a=c.querySelector('.proto-btn');return{cat:h?h.textContent.trim():'',nome:n?n.textContent.trim():'',url:a?a.href:'',card:c};});
+ var sel=document.getElementById('cp-select');
+ dati.forEach(function(d,i){var o=document.createElement('option');o.value=i;o.textContent=d.cat+' — '+d.nome;sel.appendChild(o);});
+ sel.addEventListener('change',function(){if(sel.value!==''){window.open(dati[+sel.value].url,'_blank');sel.value='';}});
+ var inp=document.getElementById('cp-input'),sug=document.getElementById('cp-suggerimenti'),nor=document.getElementById('cp-noresult');
+ function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+ inp.addEventListener('input',function(){
+  var q=norm(inp.value.trim());sug.innerHTML='';var vis=0;
+  dati.forEach(function(d){var ok=!q||norm(d.cat+' '+d.nome).indexOf(q)>-1;d.card.style.display=ok?'':'none';if(ok)vis++;});
+  document.querySelectorAll('.proto-cat').forEach(function(cat){var any=[].some.call(cat.querySelectorAll('.proto-card'),function(c){return c.style.display!=='none';});cat.style.display=any?'':'none';});
+  nor.style.display=(q&&vis===0)?'block':'none';
+  if(q){
+   var trov=dati.filter(function(d){return norm(d.cat+' '+d.nome).indexOf(q)>-1;}).slice(0,8);
+   trov.forEach(function(d){var b=document.createElement('button');b.type='button';b.className='cp-sug';b.textContent=d.cat+' — '+d.nome;b.addEventListener('click',function(){window.open(d.url,'_blank');});sug.appendChild(b);});
+   sug.style.display=trov.length?'block':'none';
+  } else {sug.style.display='none';}
+ });
+ document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#cerca-proto')){sug.style.display='none';}});
+})();
+</script>
 </body>
 </html>
