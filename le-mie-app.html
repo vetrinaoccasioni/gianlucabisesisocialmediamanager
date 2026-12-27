@@ -64,11 +64,36 @@
   <div class="container">
     <h1>LE MIE APP GRATUITE</h1>
     <p class="hero-lead">Oggi il telefono è sempre in tasca: è lì che guardiamo gli orari, paghiamo, lavoriamo e ci spostiamo. Un’app mette le cose importanti a un tocco di distanza, senza carta, senza file sparsi e senza dover accendere il computer: fatture, clienti, chilometri e giornate di lavoro restano sotto controllo ovunque tu sia. Queste sono le mie app, create da me e gratuite per tutti: provale subito.</p>
-    <div class="hero-actions">
-      <a class="btn" href="#scarica-app" style="background:#f5a623;color:#14243e;font-weight:800;font-size:1.1rem;padding:15px 30px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)">📲 SCARICA L&rsquo;APP</a>
+    <div class="hero-actions" style="flex-wrap:wrap;gap:12px;justify-content:center">
+      <label for="scegli-app" style="font-weight:700;width:100%;text-align:center">⚡ Scegli subito l&rsquo;app che vuoi:</label>
+      <select id="scegli-app" onchange="if(this.value)location.href='scarica-app.html?app='+this.value" style="font-size:1.05rem;font-weight:700;color:#14243e;background:#fff;border:3px solid #f5a623;border-radius:999px;padding:13px 20px;max-width:min(92vw,430px);width:100%;cursor:pointer">
+          <option value="">— Tocca qui e scegli l&rsquo;app —</option>
+          <option value="accademia">Accademia Bisesi Gianluca</option>
+          <option value="assistenza-remota">App Assistenza Remota</option>
+          <option value="associazione-novello">App Associazione Novello</option>
+          <option value="buste-paga">App Buste Paga</option>
+          <option value="centri-sportivi">App Gestione Centri Sportivi</option>
+          <option value="convertitore-file">App Convertitore File</option>
+          <option value="cv">App Genera CV</option>
+          <option value="deliveroo">App Deliveroo</option>
+          <option value="diario">Diario Giornaliero Tratte</option>
+          <option value="dieta">La Mia Dieta Personalizzata</option>
+          <option value="download">App Download</option>
+          <option value="editor-pdf">App Editor PDF</option>
+          <option value="fatture">App Fatture</option>
+          <option value="fumetti">App Fumetti</option>
+          <option value="messaggi">App Messaggi di Bisesi Gianluca</option>
+          <option value="pc-facile">App PC Facile</option>
+          <option value="quiz-patente">App Quiz Patente</option>
+          <option value="risolvi">App Risolvi Algebra e Geometria</option>
+          <option value="vetrina-auto">App Vetrina Auto</option>
+          <option value="vetrina-duo">Vetrina Duo</option>
+          <option value="vetrina-lavoro">App Vetrina Lavoro</option>
+          <option value="video-organizer">App Video Organizer</option>
+      </select>
       <a class="btn btn-primary" href="index.html">Torna alla home</a>
     </div>
-    <p style="margin:12px 0 0;font-size:.98rem">Scegli l&rsquo;app qui sotto e tocca «Scarica l&rsquo;app»: è gratuita.</p>
+    <p style="margin:12px 0 0;font-size:.98rem">Oppure scorri qui sotto e tocca «Scarica l&rsquo;app» sulla scheda: è gratuita.</p>
   </div>
 </section>
 
