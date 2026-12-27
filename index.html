@@ -478,6 +478,35 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
 <script>
 (function(){var s=document.getElementById('offerte');if(!s)return;s.classList.add('gbo-anim');if(!('IntersectionObserver' in window)){s.classList.add('gbo-in');return;}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('gbo-in');io.disconnect();}},{threshold:.08});io.observe(s);})();
 </script>
+<!-- BLOCCO PAGAMENTO PAYPAL — pulsante per il Sito vetrina 99€ per sempre (account PayPal personale, in attesa di PayPal Business da gennaio 2027). Indirizzo PayPal solo dentro il modulo, mai come testo visibile. -->
+<style>
+.gpp-wrap{position:relative;overflow:hidden;background:linear-gradient(120deg,#0a2547,#123a6d 45%,#0a2547);border-top:4px solid #d4af37;border-bottom:4px solid #d4af37;padding:44px 20px}
+.gpp-inner{position:relative;max-width:820px;margin:0 auto;text-align:center}
+.gpp-title{color:#fff;font-size:clamp(24px,3.6vw,34px);margin:0 0 10px;font-family:Georgia,serif}
+.gpp-title em{color:#ffe27a;font-style:normal}
+.gpp-sub{color:#dbeafe;font-size:1.05rem;line-height:1.55;margin:0 auto 24px;max-width:640px}
+.gpp-btn{display:inline-block;background:linear-gradient(135deg,#ffc439,#f5a623);color:#0a2547;font-weight:900;font-size:1.15rem;padding:17px 36px;border:none;border-radius:999px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 22px rgba(255,196,57,.5);transition:transform .2s,box-shadow .2s;font-family:inherit}
+.gpp-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 32px rgba(0,0,0,.5),0 0 34px rgba(255,196,57,.8)}
+.gpp-note{color:#bcd3ee;font-size:.92rem;margin:18px auto 0;max-width:600px;line-height:1.5}
+</style>
+<section class="gpp-wrap" id="paga-paypal" aria-label="Paga con PayPal">
+  <div class="gpp-inner">
+    <h2 class="gpp-title">Vuoi partire subito? <em>Paga con PayPal</em></h2>
+    <p class="gpp-sub">Il tuo <strong style="color:#ffe27a">sito vetrina a 99€ per sempre</strong> può partire oggi stesso: paghi in modo sicuro con PayPal, con carta o con il tuo conto, e ci mettiamo subito al lavoro.</p>
+    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+      <input type="hidden" name="cmd" value="_xclick">
+      <input type="hidden" name="business" value="Giuliame1975@libero.it">
+      <input type="hidden" name="item_name" value="Sito vetrina 99 euro per sempre — Siti Web &amp; Social Media Manager di Bisesi Gianluca">
+      <input type="hidden" name="amount" value="99.00">
+      <input type="hidden" name="currency_code" value="EUR">
+      <input type="hidden" name="lc" value="IT">
+      <input type="hidden" name="no_shipping" value="1">
+      <input type="hidden" name="return" value="https://gianlucabisesisocialmediamanager.space/">
+      <button type="submit" class="gpp-btn">💳 Paga 99€ con PayPal</button>
+    </form>
+    <p class="gpp-note">Per i pacchetti mensili (social 99€/mese e completo 150€/mese) contattaci prima: ti mandiamo il link di pagamento dedicato. Pagamento protetto dalla Garanzia Acquirenti PayPal.</p>
+  </div>
+</section>
 
 
 <style>
