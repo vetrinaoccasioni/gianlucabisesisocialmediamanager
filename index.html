@@ -897,5 +897,18 @@ if ("serviceWorker" in navigator) {
 <a class="bp-pill bp-edison" href="https://aklam.io/yv1GC9uJ" target="_blank" rel="noopener sponsored"><span class="bp-chip bp-chip-wide"><img class="bp-logo" src="https://gianlucabisesisocialmediamanager.space/img/banche/edison.svg" alt="Edison"></span><span>Passi a <b>Edison</b>? Luce e gas con <b>bonus di benvenuto</b> &nbsp;<span class="bp-cta">Scopri l'offerta</span></span></a>
 
 <a class="bp-pill bp-duo" href="vetrina-duo.html"><span class="bp-chip"><small>VD</small></span><span><b>Vetrina Duo</b>: card sconti <b>-50% e 2x1</b> a <b>4,99€/anno</b> &nbsp;<span class="bp-cta">Scopri di più</span></span></a>
+
+<script>
+/* Chiude i menu a tendina quando si scorre la pagina senza scegliere (richiesta Gianluca 27/12/2026) */
+(function(){
+  function chiudiTendine(){
+    var a = document.activeElement;
+    if (a && a.closest && a.closest('.nav-dropdown')) { a.blur(); }
+  }
+  window.addEventListener('scroll', function(e){ if (e.target === document) chiudiTendine(); }, {passive:true, capture:true});
+  document.addEventListener('touchmove', chiudiTendine, {passive:true});
+  document.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('.nav-dropdown')) chiudiTendine(); });
+})();
+</script>
 </body>
 </html>
