@@ -75,6 +75,27 @@ main .chicca-card ul { text-align:center; list-style-position:inside; }
 @keyframes gsPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
 @media (prefers-reduced-motion: reduce){ .hero,.chicca-card::before,.gs-marquee .in,.gs-banner::after,.gs-badge{ animation:none !important; } }
 </style>
+
+<style id="gs-vignetta">
+/* ===== Vignette satiriche (richiesta Gianluca 29/12/2026) ===== */
+.gs-comic{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin-top:10px; }
+.gs-panel{ position:relative; border:3px solid #14202e; border-radius:14px; padding:18px 14px 16px; text-align:center; overflow:hidden; box-shadow:6px 6px 0 #14202e; }
+.gs-panel .ora{ display:inline-block; background:#14202e; color:#ffd94d; font-weight:900; font-size:.82rem; letter-spacing:.6px; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+.gs-panel .scena{ font-size:2.6rem; line-height:1; display:block; margin:4px 0 8px; }
+.gs-panel h3{ margin:0 0 6px; font-size:1.12rem; }
+.gs-panel p{ margin:0; line-height:1.45; }
+.gs-panel .bubble{ position:relative; display:inline-block; background:#fff; border:2px solid #14202e; border-radius:14px; padding:7px 12px; font-weight:700; margin-top:10px; }
+.gs-notte{ background:radial-gradient(circle at 85% 12%, #ffe98a 0 26px, transparent 27px), linear-gradient(160deg,#1b2a4a,#2c3e70); color:#eaf0ff; }
+.gs-notte h3{ color:#fff; }
+.gs-alba{ background:linear-gradient(160deg,#fdebd3,#fff6e8); color:#3a2a12; }
+.gs-giorno{ background:linear-gradient(160deg,#e8f7ee,#f4fff8); color:#17301f; }
+.gs-duo2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:10px; }
+.gs-prima{ background:linear-gradient(160deg,#f3f4f6,#e5e7eb); color:#374151; }
+.gs-dopo{ background:linear-gradient(160deg,#fff3d6,#ffe9a8); color:#3a2a12; box-shadow:6px 6px 0 #b9770e !important; border-color:#b9770e !important; }
+.gs-zzz{ display:inline-block; font-weight:900; color:#9db8ff; animation:gsZzz 2.4s ease-in-out infinite; }
+@keyframes gsZzz{ 0%,100%{transform:translateY(0) rotate(-6deg)} 50%{transform:translateY(-6px) rotate(6deg)} }
+@media (prefers-reduced-motion: reduce){ .gs-zzz{ animation:none; } }
+</style>
 </head>
 <body>
 
@@ -179,6 +200,29 @@ main .chicca-card ul { text-align:center; list-style-position:inside; }
         <div class="chicca-card"><h3>Il gruppo è spento</h3><p>Hai creato un gruppo con entusiasmo, ma nessuno scrive, nessuno commenta e i membri non tornano. Un gruppo senza vita non porta nessun risultato.</p></div>
         <div class="chicca-card"><h3>Messaggi e commenti senza risposta</h3><p>Le persone chiedono prezzi, orari e informazioni e non ricevono risposta in tempo: così vanno da un concorrente che risponde prima.</p></div>
         <div class="chicca-card"><h3>Non hai tempo (ed è giusto così)</h3><p>Il tuo lavoro è servire i clienti, non stare ore sui social a pensare cosa pubblicare. Ma oggi chi non si vede online, per molti clienti non esiste.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Prima e dopo: la differenza si vede</h2>
+      <p class="section-lead">Due fotografie della stessa attività, a un mese di distanza. Indovina quale delle due riceve richieste dai clienti.</p>
+      <div class="gs-duo2">
+        <div class="gs-panel gs-prima">
+          <span class="ora">PRIMA — SENZA GESTIONE</span>
+          <span class="scena">🌵</span>
+          <h3>La pagina deserto</h3>
+          <p>Ultimo post: mesi fa. Tre messaggi senza risposta. I visitatori passano, guardano… e vanno dal concorrente.</p>
+          <span class="bubble">«Pronto? C'è nessuno?»</span>
+        </div>
+        <div class="gs-panel gs-dopo">
+          <span class="ora" style="background:#b9770e;color:#fff">DOPO — CON LA NOSTRA GESTIONE</span>
+          <span class="scena">🌻</span>
+          <h3>La pagina giardino</h3>
+          <p>Post di oggi, risposte in giornata, recensioni fresche e membri che partecipano. I visitatori restano… e diventano clienti.</p>
+          <span class="bubble">«Che bello, qui rispondono subito!»</span>
+        </div>
       </div>
     </div>
   </section>
@@ -302,6 +346,36 @@ main .chicca-card ul { text-align:center; list-style-position:inside; }
         <div class="chicca-card"><h3>1. Ci racconti la tua attività</h3><p>Una volta sola: cosa fai, cosa vuoi spingere, come vuoi essere percepito. Da lì in poi abbiamo tutto quello che serve.</p></div>
         <div class="chicca-card"><h3>2. Noi lavoriamo ogni giorno</h3><p>Pubblichiamo, rispondiamo, moderiamo e facciamo crescere pagina e gruppo. Tu vedi tutto crescere senza doverti occupare di niente.</p></div>
         <div class="chicca-card"><h3>3. Tu approvi solo l'importante</h3><p>Le cose delicate passano prima da te. E ogni mese ricevi un report chiaro: cosa abbiamo fatto, come sono cresciuti i numeri, cosa faremo dopo.</p></div>
+      </div>
+      <div class="gs-comic">
+        <div class="gs-panel gs-notte">
+          <span class="ora">ORE 23:47</span>
+          <span class="scena">🌙</span>
+          <h3>Tu dormi <span class="gs-zzz">Z z z</span></h3>
+          <p>Un cliente scopre la tua pagina e scrive: «Siete aperti domani? Quanto costa?»</p>
+          <span class="bubble">💬 Nuovo messaggio sulla tua Pagina</span>
+        </div>
+        <div class="gs-panel gs-notte" style="background:linear-gradient(160deg,#233a63,#3a2a63)">
+          <span class="ora">ORE 23:48</span>
+          <span class="scena">💡</span>
+          <h3>Noi rispondiamo</h3>
+          <p>Il cliente riceve subito orari, informazioni e un invito a prenotare. Contento, si segna il tuo nome.</p>
+          <span class="bubble">«Grazie, domani passo da voi!»</span>
+        </div>
+        <div class="gs-panel gs-alba">
+          <span class="ora" style="background:#b9770e;color:#fff">ORE 07:30</span>
+          <span class="scena">🌅</span>
+          <h3>Tu apri gli occhi</h3>
+          <p>Sul telefono trovi: il post del mattino già pubblicato, 3 richieste nuove e il gruppo in ordine.</p>
+          <span class="bubble">🔔 3 nuove richieste dai clienti</span>
+        </div>
+        <div class="gs-panel gs-giorno">
+          <span class="ora" style="background:#1e8449;color:#fff">ORE 08:00</span>
+          <span class="scena">☕</span>
+          <h3>Tu fai colazione</h3>
+          <p>La tua pagina ha già lavorato per te, mentre tu dormivi. E la giornata deve ancora cominciare.</p>
+          <span class="bubble">«Buongiorno! Oggi si lavora.»</span>
+        </div>
       </div>
       <p class="section-lead" style="margin-top:18px">Immagina di aprire la tua pagina tra un mese e trovarla viva, ordinata e piena di richieste: è esattamente quello che succede quando qualcuno la segue ogni giorno al posto tuo.</p>
     </div>
