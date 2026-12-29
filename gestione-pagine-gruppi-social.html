@@ -96,6 +96,28 @@ main .chicca-card ul { text-align:center; list-style-position:inside; }
 @keyframes gsZzz{ 0%,100%{transform:translateY(0) rotate(-6deg)} 50%{transform:translateY(-6px) rotate(6deg)} }
 @media (prefers-reduced-motion: reduce){ .gs-zzz{ animation:none; } }
 </style>
+
+<style id="gs-peso">
+/* ===== Il peso vs la leggerezza (richiesta Gianluca 29/12/2026) ===== */
+.gs-peso-wrap{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; margin-top:12px; align-items:stretch; }
+.gs-peso{ position:relative; border:3px solid #374151; border-radius:18px; padding:24px 18px; text-align:center; overflow:hidden; background:linear-gradient(165deg,#4b5563,#1f2937); color:#e5e7eb; box-shadow:8px 8px 0 #111827; }
+.gs-peso h3{ color:#fff; margin:0 0 6px; font-size:1.45rem; }
+.gs-pesi{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:16px 0 8px; animation:gsWobble 3.2s ease-in-out infinite; transform-origin:50% 100%; }
+@keyframes gsWobble{ 0%,100%{transform:rotate(-1.1deg)} 50%{transform:rotate(1.1deg)} }
+.gs-mattone{ background:linear-gradient(180deg,#6b7280,#374151); border:2px solid #111827; color:#fff; border-radius:10px; padding:7px 11px; font-weight:800; font-size:.86rem; box-shadow:0 4px 0 #111827; }
+.gs-mattone b{ color:#ffd94d; }
+.gs-totale{ display:inline-block; margin-top:12px; background:#111827; color:#ffd94d; font-weight:900; padding:9px 18px; border-radius:999px; font-size:1.02rem; box-shadow:0 0 18px rgba(255,217,77,.35); }
+.gs-relax{ position:relative; border:3px solid #b9770e; border-radius:18px; padding:24px 18px; text-align:center; overflow:hidden; background:linear-gradient(165deg,#fff7dd,#ffe9a8 55%,#ffd76e); color:#3a2a12; box-shadow:8px 8px 0 #b9770e; }
+.gs-relax h3{ margin:0 0 6px; font-size:1.45rem; color:#7c4a03; }
+.gs-bolla{ position:absolute; bottom:-30px; border-radius:50%; background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.95), rgba(255,255,255,.25)); border:1px solid rgba(185,119,14,.35); animation:gsRise linear infinite; pointer-events:none; }
+@keyframes gsRise{ from{ transform:translateY(0); opacity:0 } 12%{opacity:.9} to{ transform:translateY(-340px); opacity:0 } }
+.gs-stella{ display:inline-block; color:#e67e22; animation:gsPulse 1.8s ease-in-out infinite; }
+.gs-relax .scena{ font-size:3rem; display:block; margin:8px 0 4px; animation:gsFloat 5s ease-in-out infinite; }
+.gs-sogno{ position:relative; overflow:hidden; text-align:center; color:#fff; border-radius:22px; padding:40px 22px; margin-top:22px; background:linear-gradient(120deg,#0e5a4d,#148f77 45%,#2471a3); box-shadow:0 18px 40px rgba(14,90,77,.35); }
+.gs-sogno h2{ color:#fff !important; margin:0 0 10px; font-size:2rem; text-shadow:0 3px 14px rgba(0,0,0,.35); }
+.gs-sogno p{ max-width:840px; margin:0 auto 18px; font-size:1.1rem; line-height:1.6; }
+@media (prefers-reduced-motion: reduce){ .gs-pesi,.gs-bolla,.gs-relax .scena{ animation:none !important; } }
+</style>
 </head>
 <body>
 
@@ -286,6 +308,38 @@ main .chicca-card ul { text-align:center; list-style-position:inside; }
         <div class="chicca-card"><span class="gs-ico">▤</span><h3>Foto e schede prodotto</h3><p>I tuoi prodotti presentati bene, pronti da mostrare e da vendere sui social.</p></div>
         <div class="chicca-card"><span class="gs-ico">♫</span><h3>Eventi e promemoria</h3><p>Serate, giornate speciali e scadenze promosse con inviti e promemoria puntuali.</p></div>
         <div class="chicca-card"><span class="gs-ico">☰</span><h3>Report mensile chiaro</h3><p>Ogni mese i numeri veri: crescita, risposte, contenuti e prossimi passi, senza giri di parole.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Tutto questo peso, sulle tue spalle?</h2>
+      <p class="section-lead">Guarda bene cosa significa gestire da solo una pagina e un gruppo, ogni settimana, tutto l'anno. Poi guarda l'alternativa.</p>
+      <div class="gs-peso-wrap">
+        <div class="gs-peso">
+          <h3>😩 Da solo: il macigno</h3>
+          <p>Ogni compito sembra piccolo. Insieme, sono un macigno che ti porti dietro mentre dovresti pensare ai tuoi clienti e alla tua attività.</p>
+          <div class="gs-pesi"><span class="gs-mattone">Contenuti <b>9 kg</b></span><span class="gs-mattone">Post e locandine <b>8 kg</b></span><span class="gs-mattone">Reel <b>7 kg</b></span><span class="gs-mattone">Storie <b>5 kg</b></span><span class="gs-mattone">Risposte <b>11 kg</b></span><span class="gs-mattone">Moderazione <b>10 kg</b></span><span class="gs-mattone">Benvenuti <b>4 kg</b></span><span class="gs-mattone">Recensioni <b>6 kg</b></span><span class="gs-mattone">Campagne <b>9 kg</b></span><span class="gs-mattone">Foto prodotti <b>6 kg</b></span><span class="gs-mattone">Eventi <b>5 kg</b></span><span class="gs-mattone">Report <b>7 kg</b></span></div>
+          <span class="gs-totale">Totale: 87 kg di pensieri, ogni settimana</span>
+          <p style="margin-top:14px">E se salti una settimana? La pagina si ferma, i messaggi restano senza risposta e il gruppo si spegne. Il peso non va mai in ferie.</p>
+        </div>
+        <div class="gs-relax">
+          <span class="gs-bolla" style="left:6%;width:16px;height:16px;animation-duration:7s;animation-delay:0s"></span><span class="gs-bolla" style="left:16%;width:26px;height:26px;animation-duration:9s;animation-delay:1.2s"></span><span class="gs-bolla" style="left:28%;width:13px;height:13px;animation-duration:6s;animation-delay:2.1s"></span><span class="gs-bolla" style="left:42%;width:20px;height:20px;animation-duration:8s;animation-delay:0.6s"></span><span class="gs-bolla" style="left:57%;width:15px;height:15px;animation-duration:7s;animation-delay:1.7s"></span><span class="gs-bolla" style="left:68%;width:28px;height:28px;animation-duration:10s;animation-delay:0.3s"></span><span class="gs-bolla" style="left:79%;width:14px;height:14px;animation-duration:6s;animation-delay:2.6s"></span><span class="gs-bolla" style="left:90%;width:22px;height:22px;animation-duration:9s;animation-delay:1.0s"></span>
+          <h3>😎 Con noi: la leggerezza</h3>
+          <span class="scena">🏖️</span>
+          <p>Le stesse 12 cose le solleviamo noi, una per una, ogni giorno. Tu ti dedichi a quello che ami fare: i tuoi clienti, la tua attività, la tua famiglia, il tuo tempo libero.</p>
+          <span class="bubble" style="position:relative;display:inline-block;background:#fff;border:2px solid #b9770e;border-radius:14px;padding:7px 12px;font-weight:700;margin-top:8px">«E io cosa devo fare?» — «Niente. Solo guardare i risultati.»</span>
+          <p style="margin-top:12px"><span class="gs-stella">✦</span> Pagina viva <span class="gs-stella">✦</span> Gruppo in ordine <span class="gs-stella">✦</span> Clienti con risposta <span class="gs-stella">✦</span></p>
+        </div>
+      </div>
+      <div class="gs-sogno">
+        <h2>Sogna il tuo relax: noi lavoriamo per te <span class="gs-stella">✦</span></h2>
+        <p>Immagina la scena: tu in poltrona, al mare o a cena con la tua famiglia, sereno. E intanto la tua pagina pubblica, risponde, accoglie e vende. Non è un sogno: è quello che succede dal primo mese in cui ci affidi la gestione.</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-whatsapp" href="https://wa.me/393791607767" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+          <a class="btn btn-primary" href="index.html#contatti">Chiedi un preventivo gratuito</a>
+        </div>
       </div>
     </div>
   </section>
