@@ -153,6 +153,42 @@
 html,body{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 img{-webkit-user-drag:none!important;user-drag:none!important}
 </style>
+<style id="home-fx">
+.gs-marquee{ overflow:hidden; white-space:nowrap; background:#101c28; padding:12px 0; border-top:3px solid #f5a300; border-bottom:3px solid #f5a300; }
+.gs-marquee .in{ display:inline-block; font-weight:800; font-size:17px; letter-spacing:.4px; animation:gsc2 28s linear infinite; color:#fff; }
+@keyframes gsc2{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+section h2{ background:linear-gradient(90deg,#2471a3,#7d3c98 55%,#e67e22); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+.btn-primary{ position:relative; overflow:hidden; }
+.btn-primary::after{ content:""; position:absolute; top:0; left:-80%; width:45%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent); animation:gsShine2 4.5s ease-in-out infinite; }
+@keyframes gsShine2{ 0%{left:-80%} 55%,100%{left:140%} }
+.hero,.hero2{ position:relative; overflow:hidden; }
+.hero::before,.hero2::before{ content:""; position:absolute; width:300px; height:300px; border-radius:50%; background:#f5a300; filter:blur(60px); opacity:.35; top:-110px; right:-80px; pointer-events:none; animation:gsFloat2 9s ease-in-out infinite; }
+.hero::after,.hero2::after{ content:""; position:absolute; width:240px; height:240px; border-radius:50%; background:#2ee6a8; filter:blur(60px); opacity:.30; bottom:-110px; left:-70px; pointer-events:none; animation:gsFloat2 11s ease-in-out infinite reverse; }
+.hero>*,.hero2>*{ position:relative; z-index:2; }
+@keyframes gsFloat2{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(24px)} }
+.gs-rv{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+.gs-rv.gs-in{ opacity:1; transform:none; }
+.gs-duo2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:10px; }
+.gs-panel{ position:relative; border:3px solid #14202e; border-radius:14px; padding:18px 14px 16px; text-align:center; overflow:hidden; box-shadow:6px 6px 0 #14202e; }
+.gs-panel .ora{ display:inline-block; background:#14202e; color:#ffd94d; font-weight:900; font-size:.82rem; letter-spacing:.6px; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+.gs-panel .scena{ font-size:2.6rem; line-height:1; display:block; margin:4px 0 8px; }
+.gs-panel h3{ margin:0 0 6px; font-size:1.12rem; text-align:center; }
+.gs-panel p{ margin:0; line-height:1.45; text-align:center; }
+.gs-panel .bubble{ position:relative; display:inline-block; background:#fff; border:2px solid #14202e; border-radius:14px; padding:7px 12px; font-weight:700; margin-top:10px; }
+.gs-prima{ background:linear-gradient(160deg,#f3f4f6,#e5e7eb); color:#374151; }
+.gs-dopo{ background:linear-gradient(160deg,#fff3d6,#ffe9a8); color:#3a2a12; box-shadow:6px 6px 0 #b9770e; border-color:#b9770e; }
+.gs-sogno{ position:relative; overflow:hidden; text-align:center; color:#fff; border-radius:22px; padding:40px 22px; margin-top:22px; background:linear-gradient(120deg,#0e5a4d,#148f77 45%,#2471a3); box-shadow:0 18px 40px rgba(14,90,77,.35); }
+.gs-sogno h2{ color:#fff !important; -webkit-text-fill-color:#fff; margin:0 0 10px; font-size:2rem; text-shadow:0 3px 14px rgba(0,0,0,.35); }
+.gs-sogno p{ max-width:840px; margin:0 auto 18px; font-size:1.1rem; line-height:1.6; text-align:center; }
+.gs-stella{ display:inline-block; color:#ffd94d; animation:gsPulse2 1.8s ease-in-out infinite; }
+@keyframes gsPulse2{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.25)} }
+.gs-fx-sec h2{ text-align:center; }
+.gs-fx-sec .section-lead{ text-align:center; }
+@media (prefers-reduced-motion: reduce){ .gs-marquee .in,.btn-primary::after,.hero::before,.hero::after,.hero2::before,.hero2::after,.gs-stella{ animation:none !important; } .gs-rv{ opacity:1; transform:none; transition:none; } }
+
+.gbt-card,.gbp-tile,.gl-item,.gbl-step{ transition:transform .35s ease, box-shadow .35s ease; }
+.gbt-card:hover,.gbp-tile:hover,.gl-item:hover,.gbl-step:hover{ transform:translateY(-6px) scale(1.015); box-shadow:0 20px 40px rgba(18,54,90,.22), 0 0 0 3px rgba(245,163,0,.30); }
+</style>
 </head>
 <body>
 
@@ -246,6 +282,8 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
     </nav>
   </div>
 </header>
+<div class="gs-marquee" aria-hidden="true"><span class="in"><span style="color:#f5a300">SITO VETRINA 99€ PER SEMPRE</span> &bull; <span style="color:#2ee6a8">GESTIONE PAGINE E GRUPPI SOCIAL</span> &bull; <span style="color:#ff8fab">APP SU MISURA</span> &bull; <span style="color:#7fb3e8">EMAIL MARKETING</span> &bull; <span style="color:#f5a300">ACCADEMIA GRATUITA</span> &bull; <span style="color:#2ee6a8">GUIDE E SOLUZIONI</span> &bull; <span style="color:#ff8fab">PREVENTIVO GRATUITO</span> &bull; <span style="color:#7fb3e8">SITO VETRINA 99€ PER SEMPRE</span> &bull; <span style="color:#f5a300">GESTIONE PAGINE E GRUPPI SOCIAL</span> &bull; <span style="color:#2ee6a8">APP SU MISURA</span> &bull; <span style="color:#ff8fab">EMAIL MARKETING</span> &bull; <span style="color:#7fb3e8">ACCADEMIA GRATUITA</span> &bull; <span style="color:#f5a300">GUIDE E SOLUZIONI</span> &bull; <span style="color:#2ee6a8">PREVENTIVO GRATUITO</span> &bull; </span></div>
+
 <style>
 .galleria-locandine{background:#fff;padding:22px 0 26px;border-bottom:1px solid #e3edf7}
 .gl-titolo{text-align:center;font-size:1.35rem;color:#0d2342;margin:0 0 14px}
@@ -696,6 +734,37 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
 @media(max-width:640px){.gb-cta .foto{flex:1 1 100%}.gb-cta .foto img.pr,.gb-cta .foto img.loc{width:100%;max-width:260px}}
 .gbv-gal{overflow:hidden;margin-top:12px}.gbv-gal-in{display:flex;gap:12px;width:max-content;animation:gbvGal 116s linear infinite}.gbv-gal:hover .gbv-gal-in{animation-play-state:paused}.gbv-gal img{height:148px;width:auto;border-radius:12px;cursor:pointer;flex:0 0 auto;box-shadow:0 4px 12px rgba(10,37,71,.18)}@media (max-width:560px){.gbv-gal img{height:108px}}@keyframes gbvGal{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.gbv-gal-in{animation:none}}.gbv-lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:99999;cursor:pointer}.gbv-lb.open{display:flex}.gbv-lb img{max-width:94vw;max-height:92vh;border-radius:10px}
 </style>
+
+<section class="section gs-fx-sec">
+  <div class="container">
+    <h2>Il tuo sito: deserto o giardino?</h2>
+    <p class="section-lead">Noi realizziamo siti: guarda la differenza tra un sito lasciato a sé stesso e un sito seguito da chi lo fa di mestiere.</p>
+    <div class="gs-duo2">
+      <div class="gs-panel gs-prima">
+        <span class="ora">IL SITO FERMO</span>
+        <span class="scena">🌵</span>
+        <h3>Il deserto</h3>
+        <p>Ultimo aggiornamento: mesi fa. Nelle ricerche non ti trova nessuno, le offerte sono scadute e i visitatori passano oltre.</p>
+        <span class="bubble">«Pronto? C'è nessuno?»</span>
+      </div>
+      <div class="gs-panel gs-dopo">
+        <span class="ora" style="background:#b9770e;color:#fff">IL SITO CHE LAVORA</span>
+        <span class="scena">🌻</span>
+        <h3>Il giardino</h3>
+        <p>Contenuti freschi, pagine che si trovano su Google, offerte in ordine e richieste che arrivano da modulo e WhatsApp.</p>
+        <span class="bubble">«Che bello, qui è tutto in ordine!»</span>
+      </div>
+    </div>
+    <div class="gs-sogno">
+      <h2>Noi costruiamo siti che lavorano per te <span class="gs-stella">✦</span></h2>
+      <p>Un sito fatto bene non è una spesa: è un collaboratore che presenta la tua attività giorno e notte, anche mentre tu sei con i tuoi clienti o in famiglia. E se vuoi, seguiamo noi anche pagine e gruppi social, con la stessa cura.</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-whatsapp" href="https://wa.me/393791607767" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+        <a class="btn btn-primary" href="gestione-pagine-gruppi-social.html">Scopri la gestione social</a>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="gb-cta">
   <div class="riga">
     <div class="foto">
@@ -880,17 +949,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classLis
 
 <script type="module" src="auth.js"></script>
 
-<!-- RETE VETRINA -->
-<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
-<strong>La nostra rete</strong><br>
-<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
-<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
-<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
-<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
-<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
-<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
-</div>
-
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
@@ -946,6 +1004,16 @@ document.addEventListener('keydown', function(e){
   if((e.ctrlKey || e.metaKey) && ['c','x','u','s','p','a'].includes(e.key.toLowerCase())){ e.preventDefault(); }
   if(e.key === 'F12'){ e.preventDefault(); }
 });
+</script>
+
+<script id="home-reveal">
+(function(){try{
+var els=document.querySelectorAll('.gbt-card,.gbp-tile,.gl-item,.gbl-step');
+if(!('IntersectionObserver' in window)||!els.length){return;}
+els.forEach(function(e){e.classList.add('gs-rv');});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('gs-in');io.unobserve(x.target);}});},{threshold:.1});
+els.forEach(function(e){io.observe(e);});
+}catch(e){}})();
 </script>
 </body>
 </html>
