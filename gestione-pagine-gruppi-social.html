@@ -173,6 +173,26 @@ main section:nth-of-type(13) .chicca-cols .chicca-card:nth-child(2):hover{ trans
 /* FAQ: lavanda con ? fantasma */
 main section:nth-of-type(14) .chicca-card{ background:linear-gradient(165deg,#f1eafd,#faf7ff) !important; }
 main section:nth-of-type(14) .chicca-card::after{ content:"?"; position:absolute; top:-6px; right:14px; font-size:3rem; font-weight:900; color:rgba(125,60,152,.16); }
+
+/* Vignette animate banda luminosa */
+.gs-vig{ display:block; font-size:2.3rem; line-height:1.1; margin-bottom:6px; }
+.gs-vig-cal{ animation:gsVigBounce 2.2s ease-in-out infinite; }
+.gs-vig-chat{ animation:gsVigWig 1.6s ease-in-out infinite; }
+.gs-vig-pen{ animation:gsVigWig 2.4s ease-in-out infinite reverse; }
+@keyframes gsVigBounce{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes gsVigWig{ 0%,100%{transform:rotate(-7deg)} 50%{transform:rotate(7deg)} }
+.gs-bars{ display:flex; justify-content:center; align-items:flex-end; gap:5px; height:36px; margin-bottom:6px; }
+.gs-bars i{ display:block; width:10px; border-radius:3px 3px 0 0; background:linear-gradient(180deg,#2e86c1,#1f4e79); transform-origin:bottom; animation:gsBar 1.8s ease-in-out infinite; }
+.gs-bars i:nth-child(1){ height:40%; }
+.gs-bars i:nth-child(2){ height:65%; animation-delay:.2s; }
+.gs-bars i:nth-child(3){ height:85%; animation-delay:.4s; }
+.gs-bars i:nth-child(4){ height:100%; animation-delay:.6s; background:linear-gradient(180deg,#f5a300,#b9770e); }
+@keyframes gsBar{ 0%,100%{transform:scaleY(.55)} 50%{transform:scaleY(1)} }
+
+.gs-vig-razzo{ animation:gsVigRazzo 2s ease-in-out infinite; }
+.gs-vig-chiave{ animation:gsVigWig 2.6s ease-in-out infinite; }
+@keyframes gsVigRazzo{ 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-11px) rotate(-6deg)} }
+@media (prefers-reduced-motion: reduce){ .gs-vig,.gs-bars i{ animation:none !important; } }
 @media (prefers-reduced-motion: reduce){ .gs-rv{ opacity:1; transform:none; transition:none; } }
 </style>
 </head>
@@ -311,9 +331,10 @@ main section:nth-of-type(14) .chicca-card::after{ content:"?"; position:absolute
       <h2>Non hai ancora una Pagina o un Gruppo? Li creiamo noi</h2>
       <p class="section-lead">Partiamo da zero e ti consegniamo tutto pronto: tu non devi imparare niente e non devi toccare niente.</p>
       <div class="chicca-cols">
-        <div class="chicca-card"><h3>Creazione della Pagina</h3><p>Nome giusto, foto profilo e copertina professionali, descrizione che spiega subito cosa fai, pulsanti di contatto, collegamenti a sito, Google e WhatsApp: la tua vetrina social completa e in ordine.</p></div>
-        <div class="chicca-card"><h3>Creazione del Gruppo</h3><p>Nome che si trova nelle ricerche, regole chiare fin dal primo giorno, domande di ingresso per selezionare i membri giusti e impostazioni di privacy scelte in base al tuo obiettivo.</p></div>
-        <div class="chicca-card"><h3>Primi contenuti di lancio</h3><p>Post di presentazione, contenuti di benvenuto e il piano per i primi inviti: la pagina e il gruppo nascono già vivi, non vuoti.</p></div>
+        <div class="chicca-card"><span class="gs-vig gs-vig-cal" aria-hidden="true">🏪</span><h3>Creazione della Pagina</h3><p>Nome giusto, foto profilo e copertina professionali, descrizione che spiega subito cosa fai, pulsanti di contatto, collegamenti a sito, Google e WhatsApp: la tua vetrina social completa e in ordine.</p></div>
+        <div class="chicca-card"><span class="gs-vig gs-vig-chat" aria-hidden="true">👥</span><h3>Creazione del Gruppo</h3><p>Nome che si trova nelle ricerche, regole chiare fin dal primo giorno, domande di ingresso per selezionare i membri giusti e impostazioni di privacy scelte in base al tuo obiettivo.</p></div>
+        <div class="chicca-card"><span class="gs-vig gs-vig-razzo" aria-hidden="true">🚀</span><h3>Primi contenuti di lancio</h3><p>Post di presentazione, contenuti di benvenuto e il piano per i primi inviti: la pagina e il gruppo nascono già vivi, non vuoti.</p></div>
+        <div class="chicca-card"><span class="gs-vig gs-vig-chiave" aria-hidden="true">🔑</span><h3>Consegna chiavi in mano</h3><p>Impostazioni complete, ruoli e permessi in ordine e strumenti pronti: ricevi pagina e gruppo già funzionanti, con una spiegazione semplice per seguire i risultati. Tu non devi imparare niente e non devi toccare niente.</p></div>
       </div>
     </div>
   </section>
@@ -441,10 +462,10 @@ main section:nth-of-type(14) .chicca-card::after{ content:"?"; position:absolute
         </div>
       </div>
       <div class="gs-lumi">
-        <div class="gs-lume"><span class="n">7 giorni su 7</span><p>Pagina e gruppo seguiti ogni giorno, anche la domenica.</p></div>
-        <div class="gs-lume"><span class="n">Risposte rapide</span><p>Nessun messaggio e nessun commento resta senza risposta.</p></div>
-        <div class="gs-lume"><span class="n">Report ogni mese</span><p>Numeri chiari su crescita e risultati, senza giri di parole.</p></div>
-        <div class="gs-lume"><span class="n">Contenuti originali</span><p>Testi e grafiche creati per la tua attività, mai copiati.</p></div>
+        <div class="gs-lume"><span class="gs-vig gs-vig-cal" aria-hidden="true">📅</span><span class="n">7 giorni su 7</span><p>Pagina e gruppo seguiti ogni giorno, anche la domenica.</p></div>
+        <div class="gs-lume"><span class="gs-vig gs-vig-chat" aria-hidden="true">💬</span><span class="n">Risposte rapide</span><p>Nessun messaggio e nessun commento resta senza risposta.</p></div>
+        <div class="gs-lume"><span class="gs-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="n">Report puntuali</span><p>Report giornaliero, settimanale e mensile: numeri chiari su crescita e risultati, senza giri di parole.</p></div>
+        <div class="gs-lume"><span class="gs-vig gs-vig-pen" aria-hidden="true">🎨</span><span class="n">Contenuti originali</span><p>Testi e grafiche creati per la tua attività, mai copiati.</p></div>
       </div>
     </div>
   </section>
@@ -506,11 +527,13 @@ main section:nth-of-type(14) .chicca-card::after{ content:"?"; position:absolute
         </div>
       </div>
       <div class="chicca-card" style="max-width:760px;margin:18px auto 0;text-align:center">
+        <h3 style="font-size:1.5rem">Pacchetto Su Misura per Te — Preventivo gratuito</h3>
         <p>La tua pagina o il tuo gruppo supera i <strong>30.000 iscritti o membri</strong>? Oppure vuoi far seguire più pagine e gruppi insieme? Per te prepariamo un <strong>preventivo personalizzato gratuito</strong>, costruito sulla tua situazione e senza impegno.</p>
         <div class="hero-actions" style="justify-content:center">
           <a class="btn btn-whatsapp" href="https://wa.me/393791607767" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
           <a class="btn btn-primary" href="index.html#contatti">Chiedi il tuo preventivo gratuito</a>
         </div>
+        <p style="margin:18px auto 0;font-size:1rem;line-height:2.1"><span style="color:#148f77;font-weight:900">✦</span> Analisi gratuita della tua situazione &nbsp;<span style="color:#148f77;font-weight:900">✦</span> Risposta entro 24 ore lavorative &nbsp;<span style="color:#148f77;font-weight:900">✦</span> Nessun impegno: decidi tu dopo il preventivo &nbsp;<span style="color:#148f77;font-weight:900">✦</span> Anche per più pagine e gruppi insieme</p>
       </div>
     </div>
   </section>
@@ -599,18 +622,6 @@ els.forEach(function(e){io.observe(e);});
     <p style="margin:14px 0 2px"><a href="mailto:contatti@vetrina2027.it" style="display:inline-block;background:#f5a300;color:#141414;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;margin:4px">Scrivimi via email</a> <a href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni%20sui%20vostri%20servizi" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#ffffff;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;margin:4px">Contattami su WhatsApp</a></p>
   </div>
 </footer>
-
-<!-- RETE VETRINA -->
-<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
-<strong>La nostra rete</strong><br>
-<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
-<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
-<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
-<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
-<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
-<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
-</div>
-
 
 <script>
 if ("serviceWorker" in navigator) {
