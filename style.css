@@ -296,3 +296,7 @@ section p,.section-lead,.lead{text-align:center}
 .promo-banner{text-align:center}
 .site-footer,.footer-inner{text-align:center}
 ul,ol{list-style-position:inside}
+
+/* Striscia "La nostra rete": rimossa da tutti i siti (decisione Gianluca 29/12/2026) */
+div[style*="background:#111111"][style*="font-family:Arial,sans-serif"]{display:none!important}
+div[style*="background:#122019"][style*="font-family:Arial,sans-serif"]{display:none!important}
