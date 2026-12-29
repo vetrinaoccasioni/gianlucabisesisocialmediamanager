@@ -118,6 +118,63 @@ main .chicca-card ul { text-align:center; list-style-position:inside; }
 .gs-sogno p{ max-width:840px; margin:0 auto 18px; font-size:1.1rem; line-height:1.6; }
 @media (prefers-reduced-motion: reduce){ .gs-pesi,.gs-bolla,.gs-relax .scena{ animation:none !important; } }
 </style>
+
+<style id="gs-blocchi">
+/* ===== Ogni blocco un effetto diverso (richiesta Gianluca 29/12/2026) ===== */
+main section > .container > h2{ background:linear-gradient(90deg,#1f4e79,#7d3c98 55%,#b03a2e); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+.gs-rv{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+.gs-rv.gs-in{ opacity:1; transform:none; }
+/* Ti riconosci: pastelli "problema" diversi per scheda */
+main section:nth-of-type(3) .chicca-card:nth-child(1){ background:linear-gradient(165deg,#fdecec,#fff5f5) !important; }
+main section:nth-of-type(3) .chicca-card:nth-child(2){ background:linear-gradient(165deg,#fdf3e3,#fffaf0) !important; }
+main section:nth-of-type(3) .chicca-card:nth-child(3){ background:linear-gradient(165deg,#eceffd,#f5f7ff) !important; }
+main section:nth-of-type(3) .chicca-card:nth-child(4){ background:linear-gradient(165deg,#f3eafd,#faf5ff) !important; }
+/* Creiamo noi: numeri fantasma luminosi */
+main section:nth-of-type(5) .chicca-cols{ counter-reset:gsn; }
+main section:nth-of-type(5) .chicca-card{ background:linear-gradient(165deg,#e6f7f1,#f4fffa) !important; }
+main section:nth-of-type(5) .chicca-card::after{ counter-increment:gsn; content:counter(gsn); position:absolute; top:2px; right:14px; font-size:3.4rem; font-weight:900; color:rgba(20,143,119,.16); }
+/* Pagina: famiglia blu/viola */
+main section:nth-of-type(6) .chicca-card:nth-child(1){ background:linear-gradient(165deg,#e8f1fc,#f7fbff) !important; }
+main section:nth-of-type(6) .chicca-card:nth-child(2){ background:linear-gradient(165deg,#e9e8fc,#f8f7ff) !important; }
+main section:nth-of-type(6) .chicca-card:nth-child(3){ background:linear-gradient(165deg,#e8fbfc,#f7feff) !important; }
+main section:nth-of-type(6) .chicca-card:nth-child(4){ background:linear-gradient(165deg,#f0e8fc,#fbf7ff) !important; }
+main section:nth-of-type(6) .chicca-card:nth-child(5){ background:linear-gradient(165deg,#e8fce9,#f7fff8) !important; }
+main section:nth-of-type(6) .chicca-card:nth-child(6){ background:linear-gradient(165deg,#fce8f3,#fff7fb) !important; }
+/* Gruppo: famiglia calda */
+main section:nth-of-type(7) .chicca-card:nth-child(1){ background:linear-gradient(165deg,#fdeee0,#fffaf3) !important; }
+main section:nth-of-type(7) .chicca-card:nth-child(2){ background:linear-gradient(165deg,#fde8e8,#fff7f7) !important; }
+main section:nth-of-type(7) .chicca-card:nth-child(3){ background:linear-gradient(165deg,#fdf6d8,#fffdf0) !important; }
+main section:nth-of-type(7) .chicca-card:nth-child(4){ background:linear-gradient(165deg,#e6f7e0,#f8fff5) !important; }
+main section:nth-of-type(7) .chicca-card:nth-child(5){ background:linear-gradient(165deg,#e0f2fd,#f5fbff) !important; }
+main section:nth-of-type(7) .chicca-card:nth-child(6){ background:linear-gradient(165deg,#f3e5f5,#fcf5fd) !important; }
+/* Lavori: medaglioni di 12 colori diversi */
+main section:nth-of-type(8) .chicca-card:nth-child(1) .gs-ico{ background:linear-gradient(135deg,#2471a3,#2e86c1); }
+main section:nth-of-type(8) .chicca-card:nth-child(2) .gs-ico{ background:linear-gradient(135deg,#b03a2e,#e74c3c); }
+main section:nth-of-type(8) .chicca-card:nth-child(3) .gs-ico{ background:linear-gradient(135deg,#7d3c98,#a569bd); }
+main section:nth-of-type(8) .chicca-card:nth-child(4) .gs-ico{ background:linear-gradient(135deg,#b9770e,#f39c12); }
+main section:nth-of-type(8) .chicca-card:nth-child(5) .gs-ico{ background:linear-gradient(135deg,#148f77,#1abc9c); }
+main section:nth-of-type(8) .chicca-card:nth-child(6) .gs-ico{ background:linear-gradient(135deg,#935116,#ca6f1e); }
+main section:nth-of-type(8) .chicca-card:nth-child(7) .gs-ico{ background:linear-gradient(135deg,#c2185b,#ec407a); }
+main section:nth-of-type(8) .chicca-card:nth-child(8) .gs-ico{ background:linear-gradient(135deg,#b7950b,#f1c40f); }
+main section:nth-of-type(8) .chicca-card:nth-child(9) .gs-ico{ background:linear-gradient(135deg,#1a5276,#21618c); }
+main section:nth-of-type(8) .chicca-card:nth-child(10) .gs-ico{ background:linear-gradient(135deg,#616a6b,#99a3a4); }
+main section:nth-of-type(8) .chicca-card:nth-child(11) .gs-ico{ background:linear-gradient(135deg,#6e2c00,#a04000); }
+main section:nth-of-type(8) .chicca-card:nth-child(12) .gs-ico{ background:linear-gradient(135deg,#145a32,#1e8449); }
+/* Monetizzazione: tema oro con € fantasma */
+main section:nth-of-type(10) .chicca-card{ background:linear-gradient(165deg,#fffbe8,#ffedb0) !important; border-color:rgba(185,119,14,.45) !important; }
+main section:nth-of-type(10) .chicca-card::after{ content:"€"; position:absolute; top:-8px; right:12px; font-size:3.2rem; font-weight:900; color:rgba(185,119,14,.18); }
+main section:nth-of-type(10) .chicca-card h3{ color:#8a5a00 !important; }
+/* Tu resti sereno: passi nel cielo */
+main section:nth-of-type(12) .chicca-card{ background:linear-gradient(165deg,#e8f6ff,#f7fcff) !important; }
+/* Quanto costa: Base blu premium, Crescita oro premium in rilievo */
+main section:nth-of-type(13) .chicca-cols .chicca-card:nth-child(1){ background:linear-gradient(160deg,#eaf3fd,#ffffff) !important; box-shadow:0 16px 34px rgba(36,113,163,.25) !important; }
+main section:nth-of-type(13) .chicca-cols .chicca-card:nth-child(2){ background:linear-gradient(160deg,#fff3c4,#fffbe8) !important; border:2px solid #f5a300 !important; transform:scale(1.03); box-shadow:0 20px 42px rgba(245,163,0,.40) !important; }
+main section:nth-of-type(13) .chicca-cols .chicca-card:nth-child(2):hover{ transform:scale(1.05) translateY(-5px); }
+/* FAQ: lavanda con ? fantasma */
+main section:nth-of-type(14) .chicca-card{ background:linear-gradient(165deg,#f1eafd,#faf7ff) !important; }
+main section:nth-of-type(14) .chicca-card::after{ content:"?"; position:absolute; top:-6px; right:14px; font-size:3rem; font-weight:900; color:rgba(125,60,152,.16); }
+@media (prefers-reduced-motion: reduce){ .gs-rv{ opacity:1; transform:none; transition:none; } }
+</style>
 </head>
 <body>
 
@@ -469,6 +526,16 @@ main .chicca-card ul { text-align:center; list-style-position:inside; }
       </div>
     </div>
   </section>
+
+<script id="gs-reveal">
+(function(){try{
+var els=document.querySelectorAll('.chicca-card,.gs-panel,.gs-offer,.gs-lume,.gs-banner,.gs-peso,.gs-relax,.gs-sogno');
+if(!('IntersectionObserver' in window)){return;}
+els.forEach(function(e){e.classList.add('gs-rv');});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('gs-in');io.unobserve(x.target);}});},{threshold:.12});
+els.forEach(function(e){io.observe(e);});
+}catch(e){}})();
+</script>
 </main>
 
 <!-- SEZIONE VUOI CHE LO FACCIAMO NOI - versione approvata da Gianluca il 23/12/2026 -->
