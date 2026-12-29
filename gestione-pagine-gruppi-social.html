@@ -27,6 +27,54 @@
 html,body{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 img{-webkit-user-drag:none!important;user-drag:none!important}
 </style>
+
+<style id="gs-fx">
+/* ===== Pagina Gestione Social: centratura totale + effetti luce/colore (richiesta Gianluca 29/12/2026) ===== */
+main .section h2, main .section-lead, main .chicca-card, main .chicca-card h3, main .chicca-card p { text-align:center !important; }
+main .chicca-card ul { text-align:center; list-style-position:inside; }
+.gb-cta .serv ul { text-align:center !important; }
+.hero { position:relative; overflow:hidden; background:linear-gradient(120deg,#12365a,#1f4e79 35%,#7d3c98 75%,#b03a2e); background-size:220% 220%; animation:gsGrad 14s ease infinite; }
+@keyframes gsGrad { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+.hero::before,.hero::after{ content:""; position:absolute; border-radius:50%; filter:blur(50px); opacity:.5; pointer-events:none; }
+.hero::before{ width:340px;height:340px; background:#f5a300; top:-110px; left:-90px; animation:gsFloat 9s ease-in-out infinite; }
+.hero::after{ width:280px;height:280px; background:#2ee6a8; bottom:-120px; right:-70px; animation:gsFloat 11s ease-in-out infinite reverse; }
+@keyframes gsFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(26px)} }
+.hero .container{ position:relative; z-index:2; text-align:center; }
+.hero h1{ text-shadow:0 4px 24px rgba(0,0,0,.45); }
+.chicca-card{ position:relative; border-radius:18px !important; border:1px solid rgba(31,78,121,.16) !important; box-shadow:0 10px 26px rgba(18,54,90,.13), 0 2px 6px rgba(18,54,90,.08) !important; transition:transform .35s ease, box-shadow .35s ease; overflow:hidden; background:linear-gradient(180deg,#ffffff, #f4f8fc) !important; }
+.chicca-card::before{ content:""; position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(90deg,#f5a300,#e67e22,#7d3c98,#2471a3,#1e8449); background-size:200% 100%; animation:gsBar 7s linear infinite; }
+@keyframes gsBar { from{background-position:0 0} to{background-position:200% 0} }
+.chicca-card:hover{ transform:translateY(-7px) scale(1.015); box-shadow:0 22px 44px rgba(18,54,90,.22), 0 0 0 3px rgba(245,163,0,.35) !important; }
+.gs-marquee{ overflow:hidden; white-space:nowrap; background:#101c28; padding:12px 0; border-top:3px solid #f5a300; border-bottom:3px solid #f5a300; }
+.gs-marquee .in{ display:inline-block; font-weight:800; font-size:17px; letter-spacing:.4px; animation:gsc 26s linear infinite; color:#fff; }
+@keyframes gsc { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.gs-banner{ position:relative; overflow:hidden; text-align:center; color:#fff; border-radius:22px; padding:38px 22px; margin:10px auto; box-shadow:0 18px 40px rgba(18,54,90,.28); }
+.gs-banner::after{ content:""; position:absolute; top:0; left:-70%; width:45%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent); animation:gsShine 4.5s ease-in-out infinite; }
+@keyframes gsShine { 0%{left:-70%} 55%,100%{left:130%} }
+.gs-banner h2{ color:#fff !important; margin:0 0 10px; font-size:2rem; text-shadow:0 3px 14px rgba(0,0,0,.35); }
+.gs-banner p{ max-width:820px; margin:0 auto 18px; font-size:1.08rem; line-height:1.55; }
+.gs-b1{ background:linear-gradient(120deg,#b03a2e,#e67e22 55%,#f5a300); }
+.gs-b2{ background:linear-gradient(120deg,#1e8449,#148f77 55%,#2471a3); }
+.gs-ico{ display:flex; align-items:center; justify-content:center; width:58px; height:58px; margin:4px auto 12px; border-radius:50%; font-size:26px; font-weight:900; color:#fff; background:linear-gradient(135deg,#2471a3,#7d3c98); box-shadow:0 8px 18px rgba(36,113,163,.35), inset 0 2px 6px rgba(255,255,255,.45); }
+.gs-offers{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:8px; }
+.gs-offer{ position:relative; border-radius:20px; padding:26px 20px; color:#fff; text-align:center; overflow:hidden; box-shadow:0 16px 34px rgba(18,54,90,.25); transition:transform .35s ease; }
+.gs-offer:hover{ transform:translateY(-6px) scale(1.02); }
+.gs-offer h3{ color:#fff !important; margin:0 0 8px; font-size:1.35rem; }
+.gs-offer .prezzo{ font-size:2rem; font-weight:900; display:block; margin:6px 0; text-shadow:0 3px 10px rgba(0,0,0,.3); }
+.gs-offer p{ margin:0; line-height:1.5; }
+.gs-o1{ background:linear-gradient(140deg,#1f4e79,#2471a3 60%,#2e86c1); }
+.gs-o2{ background:linear-gradient(140deg,#6c3483,#7d3c98 60%,#a569bd); }
+.gs-o3{ background:linear-gradient(140deg,#b9770e,#f5a300 60%,#f39c12); color:#241a00; }
+.gs-o3 h3{ color:#241a00 !important; }
+.gs-o3 .prezzo{ text-shadow:none; }
+.gs-lumi{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:22px; }
+.gs-lume{ text-align:center; background:radial-gradient(circle at 50% 0%, rgba(245,163,0,.20), rgba(255,255,255,.9) 70%); border:2px solid rgba(245,163,0,.55); border-radius:18px; padding:20px 14px; box-shadow:0 0 22px rgba(245,163,0,.35), 0 10px 22px rgba(18,54,90,.10); }
+.gs-lume .n{ font-size:1.7rem; font-weight:900; color:#1f4e79; display:block; }
+.gs-lume p{ margin:6px 0 0; }
+.gs-badge{ display:inline-block; background:#f5a300; color:#241a00; font-weight:900; font-size:.8rem; letter-spacing:.6px; padding:5px 14px; border-radius:999px; margin-bottom:10px; box-shadow:0 4px 12px rgba(245,163,0,.5); animation:gsPulse 2.2s ease-in-out infinite; }
+@keyframes gsPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+@media (prefers-reduced-motion: reduce){ .hero,.chicca-card::before,.gs-marquee .in,.gs-banner::after,.gs-badge{ animation:none !important; } }
+</style>
 </head>
 <body>
 
@@ -106,6 +154,22 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
     </div>
   </section>
 
+  <div class="gs-marquee" aria-hidden="true"><span class="in"><span style="color:#f5a300">POST E LOCANDINE</span> &bull; <span style="color:#2ee6a8">RISPOSTE AI MESSAGGI</span> &bull; <span style="color:#ff8fab">MODERAZIONE GRUPPI</span> &bull; <span style="color:#7fb3e8">STORIE E REEL</span> &bull; <span style="color:#f5a300">RECENSIONI SEGUITE</span> &bull; <span style="color:#2ee6a8">CAMPAGNE MIRATE</span> &bull; <span style="color:#ff8fab">EVENTI E PROMEMORIA</span> &bull; <span style="color:#7fb3e8">REPORT MENSILE</span> &bull; <span style="color:#f5a300">POST E LOCANDINE</span> &bull; <span style="color:#2ee6a8">RISPOSTE AI MESSAGGI</span> &bull; <span style="color:#ff8fab">MODERAZIONE GRUPPI</span> &bull; <span style="color:#7fb3e8">STORIE E REEL</span> &bull; <span style="color:#f5a300">RECENSIONI SEGUITE</span> &bull; <span style="color:#2ee6a8">CAMPAGNE MIRATE</span> &bull; <span style="color:#ff8fab">EVENTI E PROMEMORIA</span> &bull; <span style="color:#7fb3e8">REPORT MENSILE</span> &bull; </span></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="gs-banner gs-b1">
+        <span class="gs-badge">TU RESTI SERENO</span>
+        <h2>La tua Pagina lavora anche quando tu non puoi</h2>
+        <p>Ogni giorno pubblichiamo, rispondiamo e facciamo crescere la tua presenza sui social. Tu apri il telefono e trovi tutto fatto: contenuti nuovi, messaggi con risposta, gruppo in ordine. Come avere un reparto social sempre al lavoro, senza assumere nessuno.</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-whatsapp" href="https://wa.me/393791607767" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+          <a class="btn btn-primary" href="index.html#contatti">Chiedi un preventivo gratuito</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
       <h2>Ti riconosci?</h2>
@@ -163,6 +227,27 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
 
   <section class="section">
     <div class="container">
+      <h2>Tutti i lavori che facciamo al posto tuo</h2>
+      <p class="section-lead">Non devi scegliere e non devi imparare niente: questi sono i lavori che svolgiamo noi, ogni giorno, sulla tua Pagina e nel tuo Gruppo. Tu li vedi fatti.</p>
+      <div class="chicca-cols">
+        <div class="chicca-card"><span class="gs-ico">✎</span><h3>Piano dei contenuti</h3><p>Decidiamo noi cosa pubblicare e quando, in base ai tuoi servizi e alle tue offerte del momento.</p></div>
+        <div class="chicca-card"><span class="gs-ico">▦</span><h3>Post e locandine</h3><p>Testi e grafiche curate, con la tua immagine e le tue offerte in bella vista.</p></div>
+        <div class="chicca-card"><span class="gs-ico">▶</span><h3>Reel e video brevi</h3><p>I contenuti che i social spingono di più, montati dalle tue foto e dai tuoi video.</p></div>
+        <div class="chicca-card"><span class="gs-ico">◉</span><h3>Storie quotidiane</h3><p>La presenza di ogni giorno che tiene la tua attività in cima ai pensieri dei clienti.</p></div>
+        <div class="chicca-card"><span class="gs-ico">✉</span><h3>Risposte a messaggi e commenti</h3><p>Nessuna domanda resta senza risposta: prezzi, orari e informazioni sempre in tempo.</p></div>
+        <div class="chicca-card"><span class="gs-ico">⚑</span><h3>Moderazione del gruppo</h3><p>Spam, litigi e fuori tema fermati sul nascere: il gruppo resta un posto piacevole.</p></div>
+        <div class="chicca-card"><span class="gs-ico">♥</span><h3>Benvenuto ai nuovi membri</h3><p>Ogni nuovo iscritto accolto e guidato, così resta e partecipa invece di sparire.</p></div>
+        <div class="chicca-card"><span class="gs-ico">★</span><h3>Gestione recensioni</h3><p>Ogni recensione letta e valorizzata: quelle positive diventano nuovi clienti.</p></div>
+        <div class="chicca-card"><span class="gs-ico">◎</span><h3>Campagne sponsorizzate</h3><p>Pubblicità mirata sulla tua zona e sul tuo pubblico, con budget deciso da te.</p></div>
+        <div class="chicca-card"><span class="gs-ico">▤</span><h3>Foto e schede prodotto</h3><p>I tuoi prodotti presentati bene, pronti da mostrare e da vendere sui social.</p></div>
+        <div class="chicca-card"><span class="gs-ico">♫</span><h3>Eventi e promemoria</h3><p>Serate, giornate speciali e scadenze promosse con inviti e promemoria puntuali.</p></div>
+        <div class="chicca-card"><span class="gs-ico">☰</span><h3>Report mensile chiaro</h3><p>Ogni mese i numeri veri: crescita, risposte, contenuti e prossimi passi, senza giri di parole.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
       <h2>Le nostre idee per monetizzare</h2>
       <p class="section-lead">Una pagina e un gruppo seguiti bene non sono un costo: sono un canale di vendita. Ecco come li facciamo rendere, con idee concrete da adattare alla tua attività.</p>
       <div class="chicca-cols">
@@ -172,6 +257,39 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
         <div class="chicca-card"><h3>Eventi e prenotazioni</h3><p>Serate, corsi, giornate a tema e appuntamenti promossi nel gruppo si riempiono prima, con persone già interessate e già fidate.</p></div>
         <div class="chicca-card"><h3>Vantaggi riservati e contenuti speciali</h3><p>Anteprime, sconti fedeltà e contenuti solo per i membri: chi è dentro si sente privilegiato e resta cliente più a lungo.</p></div>
         <div class="chicca-card"><h3>Dal gruppo ai tuoi canali</h3><p>Portiamo i membri sul tuo sito, sulla tua lista contatti e sulle tue app: così i clienti diventano tuoi, e non dipendi più solo dai social.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="gs-banner gs-b2">
+        <span class="gs-badge">OFFERTE DEDICATE</span>
+        <h2>Scegli la formula giusta per te</h2>
+        <p>Pagina, gruppo o tutte e due: ogni formula include pubblicazioni, risposte, moderazione, crescita e report mensile. Prezzi IVA inclusa, senza vincoli lunghi e senza sorprese.</p>
+      </div>
+      <div class="gs-offers">
+        <div class="gs-offer gs-o1">
+          <h3>Solo Pagina</h3>
+          <span class="prezzo">150€/mese</span>
+          <p>La tua Pagina Facebook seguita ogni giorno, fino a 10.000 follower: post, storie, risposte e recensioni sempre in ordine.</p>
+        </div>
+        <div class="gs-offer gs-o2">
+          <h3>Solo Gruppo</h3>
+          <span class="prezzo">150€/mese</span>
+          <p>Il tuo Gruppo moderato e animato ogni giorno, fino a 10.000 membri: benvenuti, contenuti che fanno parlare ed eventi promossi.</p>
+        </div>
+        <div class="gs-offer gs-o3">
+          <h3>Pagina + Gruppo</h3>
+          <span class="prezzo">Preventivo gratuito</span>
+          <p>Pagina e gruppo che lavorano insieme e si portano pubblico a vicenda: un unico piano su misura, costruito sulla tua situazione.</p>
+        </div>
+      </div>
+      <div class="gs-lumi">
+        <div class="gs-lume"><span class="n">7 giorni su 7</span><p>Pagina e gruppo seguiti ogni giorno, anche la domenica.</p></div>
+        <div class="gs-lume"><span class="n">Risposte rapide</span><p>Nessun messaggio e nessun commento resta senza risposta.</p></div>
+        <div class="gs-lume"><span class="n">Report ogni mese</span><p>Numeri chiari su crescita e risultati, senza giri di parole.</p></div>
+        <div class="gs-lume"><span class="n">Contenuti originali</span><p>Testi e grafiche creati per la tua attività, mai copiati.</p></div>
       </div>
     </div>
   </section>
