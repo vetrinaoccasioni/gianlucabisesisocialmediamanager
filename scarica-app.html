@@ -51,6 +51,11 @@
   }
   @keyframes pulsa { 0%,100% { transform: scale(1); } 50% { transform: scale(1.045); } }
 </style>
+<style id="protezione-copia">
+/* Protezione contenuti dalla copia (deterrente) */
+html,body{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+img{-webkit-user-drag:none!important;user-drag:none!important}
+</style>
 </head>
 <body>
   <div class="scheda">
@@ -75,7 +80,6 @@
     "download":           { logo: "https://vetrinaoccasioni.site/download/logo.webp", url: "https://vetrinaoccasioni.site/download/" },
     "editor-pdf":         { logo: "https://vetrinaoccasioni.site/editor-pdf/logo.webp", url: "https://vetrinaoccasioni.site/editor-pdf/" },
     "fumetti":            { logo: "https://vetrinaoccasioni.site/fumetti/logo.webp", url: "https://vetrinaoccasioni.site/fumetti/" },
-    "messaggi":           { logo: "https://vetrinaoccasioni.site/messaggi/logo.webp", url: "https://vetrinaoccasioni.site/messaggi/" },
     "pc-facile":          { logo: "https://vetrinaoccasioni.site/pc-facile/logo.webp", url: "https://vetrinaoccasioni.site/pc-facile/" },
     "quiz-patente":       { logo: "https://vetrinaoccasioni.site/quiz-patente/logo.webp", url: "https://vetrinaoccasioni.site/quiz-patente/" },
     "vetrina-auto":       { logo: "https://vetrinauto.space/logo.webp", url: "https://vetrinauto.space/" },
@@ -103,6 +107,17 @@
     }
     document.getElementById("bottone").href = app.url;
   }
+</script>
+<script id="protezione-copia-js">
+/* Protezione contenuti dalla copia (deterrente): tasto destro, selezione, trascinamento, scorciatoie */
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+document.addEventListener('copy', function(e){ e.preventDefault(); });
+document.addEventListener('cut', function(e){ e.preventDefault(); });
+document.addEventListener('keydown', function(e){
+  if((e.ctrlKey || e.metaKey) && ['c','x','u','s','p','a'].includes(e.key.toLowerCase())){ e.preventDefault(); }
+  if(e.key === 'F12'){ e.preventDefault(); }
+});
 </script>
 </body>
 </html>
