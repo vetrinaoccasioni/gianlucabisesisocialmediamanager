@@ -437,3 +437,4 @@ div[style*="background:#122019"][style*="font-family:Arial,sans-serif"]{display:
 .evx-vs-tag{display:inline-block;font-weight:800;font-size:.74rem;letter-spacing:.6px;padding:6px 12px;border-radius:999px;background:#5b6b7c;color:#fff;margin-bottom:14px;}
 .evx-vs-tag.gold{background:var(--evx-gold);color:var(--evx-navy);box-shadow:0 6px 16px rgba(245,166,35,.45);}
 @media (prefers-reduced-motion: reduce){.evx-vs-card.evx-vs-good .evx-video-frame{animation:none !important;}}
+/* Pubblicazione Effetti Vivi 30/12/2026 — nota per riattivare la build Pages. */
