@@ -300,3 +300,140 @@ ul,ol{list-style-position:inside}
 /* Striscia "La nostra rete": rimossa da tutti i siti (decisione Gianluca 29/12/2026) */
 div[style*="background:#111111"][style*="font-family:Arial,sans-serif"]{display:none!important}
 div[style*="background:#122019"][style*="font-family:Arial,sans-serif"]{display:none!important}
+
+/* Voce Negozio Online nel menu (30/12/2026) */
+.main-nav a.nav-shop{color:#ffd54f!important;font-weight:800;text-shadow:0 0 14px rgba(255,213,79,.9)}
+
+
+/* ===== EFFETTI VIVI (evx-) — aggiunti 30/12/2026 ===== */
+/* ============================================================
+   EFFETTI VIVI — pacchetto animazioni condiviso (evx-)
+   Aggiunto il 30/12/2026 ai tre siti principali.
+   Solo transform/opacity, nessun layout forzato, no-JS safe:
+   gli stati nascosti li applica solo il JS (classe .evx-rev).
+   ============================================================ */
+:root{
+  --evx-navy:#0b2a4a;
+  --evx-navy2:#123a6d;
+  --evx-gold:#f5a623;
+  --evx-gold2:#ffc94d;
+  --evx-sky:#7fb3e8;
+}
+
+/* ---------- Sfondo fluttuante (blob morbidi) ---------- */
+.evx-blob-host{position:relative;}
+.evx-blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:inherit;}
+.evx-blob{position:absolute;border-radius:50%;filter:blur(48px);opacity:.38;will-change:transform;animation:evxDrift 16s ease-in-out infinite alternate;}
+.evx-blob.b1{width:340px;height:340px;background:var(--evx-gold);top:-120px;right:-70px;}
+.evx-blob.b2{width:280px;height:280px;background:var(--evx-sky);bottom:-130px;left:-60px;animation-duration:20s;animation-delay:-6s;opacity:.32;}
+.evx-blob.b3{width:190px;height:190px;background:#2ee6a8;top:38%;left:56%;animation-duration:13s;animation-delay:-3s;opacity:.22;}
+.evx-blob-host>:not(.evx-blobs):not(.evx-badge){position:relative;z-index:1;}
+@keyframes evxDrift{
+  from{transform:translate(0,0) scale(1);}
+  50%{transform:translate(-34px,26px) scale(1.08);}
+  to{transform:translate(26px,-20px) scale(.95);}
+}
+
+/* ---------- Comparsa allo scroll ---------- */
+.evx-rev{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.61,.36,1);}
+.evx-rev.evx-in{opacity:1;transform:translateY(0);}
+
+/* ---------- Striscia scorrevole (marquee) ---------- */
+.evx-marquee{overflow:hidden;background:linear-gradient(90deg,var(--evx-navy),var(--evx-navy2),var(--evx-navy));border-top:3px solid var(--evx-gold);border-bottom:3px solid var(--evx-gold);padding:12px 0;}
+.evx-marquee-track{display:inline-block;white-space:nowrap;font-weight:800;font-size:16.5px;letter-spacing:.4px;color:#fff;animation:evxScroll 30s linear infinite;will-change:transform;}
+.evx-marquee:hover .evx-marquee-track{animation-play-state:paused;}
+.evx-marquee .evx-sep{color:var(--evx-gold);margin:0 16px;}
+@keyframes evxScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ---------- Badge fluttuanti ---------- */
+.evx-badge{position:absolute;z-index:3;background:#fff;color:var(--evx-navy);font-weight:800;font-size:.82rem;line-height:1.25;padding:9px 16px;border-radius:999px;border:2px solid var(--evx-gold);box-shadow:0 10px 24px rgba(11,42,74,.25);animation:evxFloat 5.5s ease-in-out infinite;pointer-events:none;}
+.evx-badge-a{top:20px;right:3.5%;}
+.evx-badge-b{bottom:24px;left:2.5%;animation-delay:1.5s;}
+@keyframes evxFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+@media (max-width:820px){.evx-badge{display:none;}}
+
+/* ---------- Vignette cartoon ---------- */
+.evx-vig-sec{padding-top:10px;}
+.evx-vignette{margin:0 auto;max-width:780px;text-align:center;}
+.evx-vig-frame{border-radius:22px;overflow:hidden;border:3px solid #fff;box-shadow:0 18px 40px rgba(11,42,74,.18);will-change:transform;transition:transform .35s ease;background:#eaf2fb;}
+.evx-vig-frame img{display:block;width:100%;height:auto;animation:evxFloat 7.5s ease-in-out infinite;}
+.evx-vignette figcaption{margin-top:14px;font-weight:700;color:var(--evx-navy);font-size:1.02rem;line-height:1.5;}
+.evx-vig-row{display:flex;gap:30px;align-items:center;flex-wrap:wrap;max-width:1060px;margin:34px auto 0;}
+.evx-vig-row .evx-vignette{flex:1 1 420px;margin:0;}
+.evx-vig-side{flex:1 1 300px;text-align:left;}
+.evx-vig-side h3{margin:0 0 10px;color:var(--evx-navy);}
+.evx-vig-side p{line-height:1.6;margin:0 0 16px;}
+@media (max-width:820px){.evx-vig-side{text-align:center;}}
+
+/* ---------- Linea dei passi che si disegna ---------- */
+.evx-steps{position:relative;}
+.evx-progress{position:absolute;left:2%;right:2%;top:22px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--evx-gold),var(--evx-gold2));transform-origin:left center;transform:scaleX(0);z-index:0;box-shadow:0 2px 10px rgba(245,166,35,.5);}
+.evx-steps>*{position:relative;z-index:1;}
+.evx-steps .step-num{transition:transform .4s ease;}
+.evx-steps.evx-on .step-num{animation:evxPulse 1.8s ease-in-out infinite;}
+.evx-steps.evx-on li:nth-child(2) .step-num,.evx-steps.evx-on .tl-step:nth-child(2) .step-num{animation-delay:.25s;}
+.evx-steps.evx-on li:nth-child(3) .step-num,.evx-steps.evx-on .tl-step:nth-child(3) .step-num{animation-delay:.5s;}
+.evx-steps.evx-on li:nth-child(4) .step-num,.evx-steps.evx-on .tl-step:nth-child(4) .step-num{animation-delay:.75s;}
+@keyframes evxPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.14);}}
+@media (max-width:820px){.evx-progress{display:none;}}
+
+/* ---------- Bagliore sui pulsanti ---------- */
+.evx-shine{position:relative;overflow:hidden;}
+.evx-shine::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:evxShine 4.4s ease-in-out infinite;pointer-events:none;}
+@keyframes evxShine{0%,52%{left:-90%;}82%,100%{left:140%;}}
+
+/* ---------- Sezione video (Accademia / Gestione) ---------- */
+.evx-video-sec{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--evx-navy),var(--evx-navy2) 55%,var(--evx-navy));color:#fff;padding:58px 20px;border-top:4px solid var(--evx-gold);border-bottom:4px solid var(--evx-gold);}
+.evx-video-in{position:relative;z-index:1;max-width:1080px;margin:0 auto;display:flex;gap:34px;align-items:center;flex-wrap:wrap;}
+.evx-video-testo{flex:1 1 330px;}
+.evx-video-testo h2{color:#fff;margin:0 0 12px;}
+.evx-video-testo h2 .evx-ev{color:var(--evx-gold2);}
+.evx-video-testo p{line-height:1.65;margin:0 0 20px;color:#dbeafe;}
+.evx-video-frame{flex:1 1 380px;border-radius:20px;overflow:hidden;border:3px solid var(--evx-gold);box-shadow:0 18px 44px rgba(0,0,0,.38);animation:evxFloat 8.5s ease-in-out infinite;background:#000;}
+.evx-video-frame video{display:block;width:100%;height:auto;}
+.evx-video-slot{flex:1 1 380px;aspect-ratio:16/9;border-radius:20px;border:2px dashed rgba(245,166,35,.55);background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));}
+.evx-btn{display:inline-block;background:var(--evx-gold);color:var(--evx-navy);font-weight:800;text-decoration:none;padding:14px 28px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.3);}
+@media (max-width:820px){.evx-video-in{flex-direction:column;}.evx-video-testo{text-align:center;}}
+
+/* ---------- Contatori ---------- */
+[data-evx-count]{font-variant-numeric:tabular-nums;}
+
+/* ---------- Movimento ridotto ---------- */
+@media (prefers-reduced-motion: reduce){
+  .evx-blob,.evx-marquee-track,.evx-badge,.evx-vig-frame img,.evx-video-frame,.evx-shine::after,.evx-steps.evx-on .step-num{animation:none !important;}
+  .evx-rev{opacity:1 !important;transform:none !important;transition:none !important;}
+  .evx-progress{display:none;}
+}
+
+/* Variante chiara della sezione video */
+.evx-video-sec.alt{background:linear-gradient(135deg,#fff7e6,#ffedd5);color:#1c2b39;}
+.evx-video-sec.alt .evx-video-testo h2{color:var(--evx-navy);}
+.evx-video-sec.alt .evx-video-testo p{color:#40536a;}
+.evx-video-sec.alt .evx-ev{color:#b9770e;}
+.evx-video-sec.alt .evx-video-slot{border-color:rgba(11,42,74,.35);background:rgba(11,42,74,.05);}
+
+/* ===== EFFETTI VIVI — supplemento confronto Gestione (evx-vs) 30/12/2026 ===== */
+.evx-vs-sec{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--evx-navy),var(--evx-navy2) 55%,var(--evx-navy));color:#fff;padding:58px 20px;border-top:4px solid var(--evx-gold);border-bottom:4px solid var(--evx-gold);}
+.evx-vs-sec.light{background:linear-gradient(135deg,#fdfaf1,#eef3fa);color:#1c2b39;}
+.evx-vs-in{position:relative;z-index:1;max-width:1080px;margin:0 auto;}
+.evx-vs-title{text-align:center;margin:0 0 30px;color:#fff;}
+.evx-vs-sec.light .evx-vs-title{color:var(--evx-navy);}
+.evx-vs-title .evx-ev{color:var(--evx-gold2);}
+.evx-vs-sec.light .evx-vs-title .evx-ev{color:#b9770e;}
+.evx-vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;}
+@media (max-width:860px){.evx-vs-grid{grid-template-columns:1fr;}}
+.evx-vs-card{position:relative;border-radius:20px;padding:22px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);}
+.evx-vs-sec.light .evx-vs-card{background:#e9eef5;border-color:#d3dde9;}
+.evx-vs-card.evx-vs-good{background:#fff;color:#1c2b39;border:3px solid var(--evx-gold);box-shadow:0 18px 40px rgba(11,42,74,.28);}
+.evx-vs-sec.light .evx-vs-card.evx-vs-good{background:#fff;}
+.evx-vs-card .evx-video-frame{animation:none;border:none;box-shadow:0 10px 26px rgba(0,0,0,.25);margin-bottom:16px;}
+.evx-vs-card.evx-vs-good .evx-video-frame{animation:evxFloat 8.5s ease-in-out infinite;border:3px solid var(--evx-gold);}
+.evx-vs-card h3{margin:0 0 8px;}
+.evx-vs-card.evx-vs-bad h3{color:#fff;}
+.evx-vs-sec.light .evx-vs-card.evx-vs-bad h3{color:var(--evx-navy);}
+.evx-vs-card p{line-height:1.6;margin:0 0 14px;}
+.evx-vs-card.evx-vs-bad p{color:#c9d8ec;}
+.evx-vs-sec.light .evx-vs-card.evx-vs-bad p{color:#40536a;}
+.evx-vs-tag{display:inline-block;font-weight:800;font-size:.74rem;letter-spacing:.6px;padding:6px 12px;border-radius:999px;background:#5b6b7c;color:#fff;margin-bottom:14px;}
+.evx-vs-tag.gold{background:var(--evx-gold);color:var(--evx-navy);box-shadow:0 6px 16px rgba(245,166,35,.45);}
+@media (prefers-reduced-motion: reduce){.evx-vs-card.evx-vs-good .evx-video-frame{animation:none !important;}}
