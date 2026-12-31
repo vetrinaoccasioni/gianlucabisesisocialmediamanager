@@ -209,61 +209,32 @@ window.FIREBASE_CONFIG = {
     init();
   }
 })();
-/* ===== MENU NEGOZIO ONLINE (mnx-) — iniezione runtime voce «Negozio Online» — 30/12/2026 ===== */
-/* ============================================================
-   MENU NEGOZIO ONLINE (mnx-) — aggiunge la voce «Negozio Online»
-   (https://prezzipazzi.store) al menu principale di ogni pagina:
-   subito dopo la voce top-level «Vetrina Duo» (mai quella dentro
-   i dropdown «Le nostre chicche»); se «Vetrina Duo» manca, prima
-   della voce «Contatti». Idempotente: se il link è già nel menu
-   (anche inserito staticamente), non fa nulla. Vanilla e
-   difensivo: se il menu non c'è, nessun errore visibile.
-   ============================================================ */
+
+/* Voce «Tutorial» nel menu (richiesta di Gianluca, 31/12/2026): inserita via script
+   accanto a «Blog» in tutte le pagine che caricano questo file; rimanda alla
+   sezione Tutorial dell'indice guide. */
 (function () {
-  'use strict';
-  var MNX_URL = 'https://prezzipazzi.store';
-  function mnxText(a) {
-    return (a.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
-  }
-  function mnxTopLevel(a, nav) {
-    var n = a.parentNode;
-    while (n && n !== nav) {
-      if (n.nodeName === 'DIV') return false;
-      n = n.parentNode;
-    }
-    return n === nav;
-  }
-  function mnxInject() {
+  function addVoceTutorial() {
     try {
-      var nav = document.querySelector('nav.main-nav');
-      if (!nav) return;
-      if (nav.querySelector('a[href="' + MNX_URL + '"]')) return;
-      var anchors = nav.querySelectorAll('a');
-      var duo = null;
-      var contatti = null;
-      for (var i = 0; i < anchors.length; i++) {
-        var a = anchors[i];
-        if (!mnxTopLevel(a, nav)) continue;
-        var href = a.getAttribute('href') || '';
-        if (!duo && (href === 'vetrina-duo.html' || mnxText(a) === 'Vetrina Duo')) duo = a;
-        if (!contatti && href.indexOf('#contatti') !== -1 && mnxText(a) === 'Contatti') contatti = a;
+      if (document.querySelector('a.nvc[href="guide.html#tutorial"]')) return;
+      var blog = document.querySelector('a.nvc[href="blog.html"]');
+      if (!blog || !blog.parentNode) return;
+      if (!document.getElementById('nvc16-style')) {
+        var st = document.createElement('style');
+        st.id = 'nvc16-style';
+        st.textContent = '.nvc16{color:#ba68c8;animation-delay:5.25s}';
+        document.head.appendChild(st);
       }
-      var link = document.createElement('a');
-      link.href = MNX_URL;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.className = 'nav-shop';
-      link.textContent = 'Negozio Online';
-      if (duo && duo.parentNode) {
-        duo.parentNode.insertBefore(link, duo.nextSibling);
-      } else if (contatti && contatti.parentNode) {
-        contatti.parentNode.insertBefore(link, contatti);
-      }
-    } catch (e) {}
+      var a = document.createElement('a');
+      a.className = 'nvc nvc16';
+      a.href = 'guide.html#tutorial';
+      a.textContent = 'Tutorial';
+      blog.parentNode.insertBefore(a, blog.nextSibling);
+    } catch (e) { /* la voce di menu non deve mai rompere la pagina */ }
   }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mnxInject);
+    document.addEventListener('DOMContentLoaded', addVoceTutorial);
   } else {
-    mnxInject();
+    addVoceTutorial();
   }
 })();
