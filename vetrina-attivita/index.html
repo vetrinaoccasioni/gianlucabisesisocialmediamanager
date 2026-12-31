@@ -16,11 +16,34 @@ body{margin:0;font-family:'Nunito',sans-serif;color:#1c2b39;background:#f4f8fc;l
 img{max-width:100%}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 /* Intestazione centrata — nuovo standard */
-.va-header{background:linear-gradient(135deg,#0a2547,#1f4e79 55%,#0a2547);color:#fff;text-align:center;padding:34px 18px 30px;border-bottom:5px solid #f5c542}
-.va-header .va-logo{width:92px;height:92px;object-fit:contain;display:block;margin:0 auto 10px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
-.va-header h1{font-family:'Poppins',sans-serif;font-weight:900;font-size:clamp(30px,6vw,46px);margin:0;line-height:1.15}
-.va-header h1 em{color:#ffc94d;font-style:normal}
-.va-header p{margin:8px auto 0;max-width:640px;color:#dbeafe;font-size:clamp(16px,2.4vw,19px)}
+.va-header{position:relative;overflow:hidden;background:linear-gradient(135deg,#0a2547,#1f4e79 55%,#0a2547);background-size:200% 200%;animation:va-hero-bg 18s ease-in-out infinite alternate;color:#fff;text-align:center;padding:34px 18px 30px;border-bottom:5px solid #f5c542}
+.va-header::before{content:"";position:absolute;inset:-35% -25%;background:radial-gradient(closest-side,rgba(245,197,66,.30),rgba(245,197,66,.08) 45%,transparent 70%);animation:va-hero-glow 14s ease-in-out infinite alternate;pointer-events:none}
+.va-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,transparent,#ffe9a8,#f5c542,#ffe9a8,transparent);background-size:200% 100%;animation:va-hero-line 6s linear infinite;pointer-events:none}
+.va-header .va-logo-wrap{position:relative;z-index:1;display:block;width:92px;height:92px;margin:0 auto 10px;border-radius:50%;overflow:hidden}
+.va-header .va-logo-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.55) 50%,transparent 68%);background-size:250% 100%;background-position:120% 0;animation:va-shine 7s ease-in-out infinite;pointer-events:none}
+.va-header .va-logo{width:92px;height:92px;object-fit:contain;display:block;margin:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4));animation:va-logo-float 5s ease-in-out infinite,va-logo-glow 4s ease-in-out infinite}
+.va-header h1{position:relative;z-index:1;font-family:'Poppins',sans-serif;font-weight:900;font-size:clamp(30px,6vw,46px);margin:0;line-height:1.15;animation:va-fade-up .8s ease-out both}
+.va-header h1 em{font-style:normal;background:linear-gradient(90deg,#ffc94d,#fff3b0,#ffc94d);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(255,201,77,.45));animation:va-gold-shine 4s linear infinite}
+.va-header p{position:relative;z-index:1;margin:8px auto 0;max-width:640px;color:#dbeafe;font-size:clamp(16px,2.4vw,19px);animation:va-fade .9s ease-out .35s both}
+.va-header .va-part{position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:#ffd968;box-shadow:0 0 8px rgba(255,217,104,.8);opacity:0;pointer-events:none;animation:va-part-rise 9s linear infinite}
+.va-header .va-part:nth-child(1){left:12%;animation-delay:0s}
+.va-header .va-part:nth-child(2){left:26%;width:4px;height:4px;animation-delay:2.2s;animation-duration:11s}
+.va-header .va-part:nth-child(3){left:48%;animation-delay:4.5s}
+.va-header .va-part:nth-child(4){left:66%;width:4px;height:4px;animation-delay:1.4s;animation-duration:10s}
+.va-header .va-part:nth-child(5){left:82%;animation-delay:6s}
+.va-header .va-part:nth-child(6){left:92%;width:3px;height:3px;animation-delay:3.4s;animation-duration:12s}
+@keyframes va-hero-bg{from{background-position:0% 0%}to{background-position:100% 100%}}
+@keyframes va-hero-glow{from{transform:translate(-4%,-2%)}to{transform:translate(5%,3%)}}
+@keyframes va-hero-line{from{background-position:200% 0}to{background-position:0 0}}
+@keyframes va-logo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes va-logo-glow{0%,100%{filter:drop-shadow(0 6px 14px rgba(0,0,0,.4)) drop-shadow(0 0 6px rgba(245,197,66,.25))}50%{filter:drop-shadow(0 6px 14px rgba(0,0,0,.4)) drop-shadow(0 0 16px rgba(245,197,66,.55))}}
+@keyframes va-shine{0%,55%{background-position:120% 0}85%,100%{background-position:-120% 0}}
+@keyframes va-fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes va-fade{from{opacity:0}to{opacity:1}}
+@keyframes va-gold-shine{from{background-position:0% center}to{background-position:200% center}}
+@keyframes va-part-rise{0%{transform:translateY(0);opacity:0}12%{opacity:.75}80%{opacity:.5}100%{transform:translateY(-220px);opacity:0}}
+@media(max-width:560px){.va-header{padding:28px 16px 24px}.va-header .va-logo-wrap,.va-header .va-logo{width:76px;height:76px}.va-header .va-part:nth-child(5),.va-header .va-part:nth-child(6){display:none}}
+@media(prefers-reduced-motion:reduce){.va-header,.va-header::before,.va-header::after,.va-header .va-logo,.va-header .va-logo-wrap::after,.va-header h1,.va-header h1 em,.va-header p,.va-header .va-part{animation:none!important}}
 /* Hero regalo */
 .va-hero{text-align:center;padding:40px 18px 8px}
 .va-hero .va-gift{font-size:54px;display:block}
@@ -79,7 +102,8 @@ textarea{resize:vertical;min-height:84px}
 <body>
 
 <header class="va-header">
-  <img class="va-logo" src="logo-gb.png" alt="Logo GB di Gianluca Bisesi">
+  <span class="va-part" aria-hidden="true"></span><span class="va-part" aria-hidden="true"></span><span class="va-part" aria-hidden="true"></span><span class="va-part" aria-hidden="true"></span><span class="va-part" aria-hidden="true"></span><span class="va-part" aria-hidden="true"></span>
+  <span class="va-logo-wrap"><img class="va-logo" src="logo-gb.png" alt="Logo GB di Gianluca Bisesi"></span>
   <h1>Vetrina <em>Attività</em></h1>
   <p>Lo spazio online dove le attività si presentano a nuovi clienti.</p>
 </header>
