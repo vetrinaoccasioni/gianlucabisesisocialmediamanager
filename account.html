@@ -12,6 +12,11 @@
 <script src="firebase-config.js"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#1f4e79">
+<style id="protezione-copia">
+/* Protezione contenuti dalla copia (deterrente) */
+html,body{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+img{-webkit-user-drag:none!important;user-drag:none!important}
+</style>
 </head>
 <body>
 
@@ -29,6 +34,7 @@
       <a href="index.html">Home</a>
       <a href="index.html#offerte">Offerte</a>
       <a href="guide.html">Guide e soluzioni</a>
+      <a href="https://prezzipazzi.store" target="_blank" rel="noopener" class="nav-shop">Negozio Online</a>
       <a href="index.html#contatti">Contatti</a>
       <a href="account.html" id="auth-link">Accedi</a>
     </nav>
@@ -143,17 +149,6 @@
 
 <script type="module" src="auth.js"></script>
 
-<!-- RETE VETRINA -->
-<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
-<strong>La nostra rete</strong><br>
-<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
-<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
-<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
-<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
-<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
-<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
-</div>
-
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
@@ -161,6 +156,18 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
 <script data-goatcounter="https://gianlucabisesi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script id="protezione-copia-js">
+/* Protezione contenuti dalla copia (deterrente): tasto destro, selezione, trascinamento, scorciatoie */
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+document.addEventListener('copy', function(e){ e.preventDefault(); });
+document.addEventListener('cut', function(e){ e.preventDefault(); });
+document.addEventListener('keydown', function(e){
+  if((e.ctrlKey || e.metaKey) && ['c','x','u','s','p','a'].includes(e.key.toLowerCase())){ e.preventDefault(); }
+  if(e.key === 'F12'){ e.preventDefault(); }
+});
+</script>
 </body>
 </html>
