@@ -102,110 +102,193 @@ img{-webkit-user-drag:none!important;user-drag:none!important}
   </div>
 </section>
 
+<style id="appx-stile">
+/* Sezione elenco app — schede vive (ridisegno 31/12/2026) */
+.appx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
+.appx-card{background:#fff;border:1px solid #e3ecf5;border-top:4px solid var(--acc,#1f4e79);border-radius:16px;padding:18px 14px 16px;text-align:center;box-shadow:0 2px 8px rgba(20,36,62,.06);display:flex;flex-direction:column;align-items:center;transition:transform .25s ease,box-shadow .25s ease}
+.appx-card:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(20,36,62,.15)}
+.appx-ico{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;line-height:1;background:linear-gradient(135deg,var(--acc,#1f4e79),#14243e);box-shadow:0 4px 10px rgba(20,36,62,.18);margin-bottom:10px;transition:transform .25s ease}
+.appx-card:hover .appx-ico{transform:scale(1.08) rotate(-3deg)}
+.appx-card h3{font-size:1.02rem;line-height:1.3;margin:0 0 6px;color:#14243e}
+.appx-desc{font-size:.9rem;line-height:1.45;color:#44546a;margin:0 0 12px;flex:1}
+.appx-btn{display:inline-block;background:var(--acc,#1f4e79);color:#fff;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:999px;text-decoration:none;transition:filter .2s ease,transform .2s ease}
+.appx-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.rv-on .appx-card{opacity:0;transform:translateY(16px)}
+.rv-on .appx-card.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease,box-shadow .25s ease}
+.rv-on .appx-card.in:hover{transform:translateY(-5px)}
+@media(max-width:480px){
+  .appx-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .appx-card{padding:14px 10px 12px}
+  .appx-ico{width:48px;height:48px;font-size:1.4rem;border-radius:13px}
+  .appx-card h3{font-size:.92rem}
+  .appx-desc{font-size:.82rem}
+  .appx-btn{font-size:.85rem;padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .appx-card,.appx-ico,.appx-btn{transition:none!important}
+  .rv-on .appx-card{opacity:1;transform:none}
+}
+</style>
 <section class="section" id="scarica-app">
   <div class="container">
-    <div class="chicca-cols">
-      <article class="chicca-card" style="text-align:center">
+    <div class="appx-grid" id="appx-grid">
+      <article class="appx-card" style="--acc:#1f4e79">
+        <div class="appx-ico" aria-hidden="true">🧾</div>
         <h3>App Fatture di Gianluca Bisesi</h3>
-        <p><a class="btn btn-primary" href="scarica-app.html?app=fatture" style="display:inline-block;font-size:1.15rem;padding:16px 30px">📲 App Fatture di Gianluca Bisesi</a></p>
-        <p style="text-align:left">Crei le fatture in pochi tocchi, direttamente dal telefono: l’IVA viene proposta in base al Paese del cliente e puoi modificarla voce per voce; lavori in più valute con l’equivalente in euro sempre visibile; la rubrica clienti ti fa risparmiare tempo e i suggerimenti ripropongono le voci delle tue fatture precedenti. Alla fine stampi la fattura o la salvi in PDF. <strong>È gratis per tutti fino al 31 gennaio 2027.</strong></p>
+        <p class="appx-desc">Fatture dal telefono in pochi tocchi, da stampare o salvare in PDF: gratis fino al 31 gennaio 2027.</p>
+        <a class="appx-btn" href="scarica-app.html?app=fatture">📲 Scarica l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
+      <article class="appx-card" style="--acc:#2e75b6">
+        <div class="appx-ico" aria-hidden="true">🚗</div>
         <h3>App Diario Tratte di Gianluca Bisesi</h3>
-        <p><a class="btn btn-primary" href="https://diario.gianlucabisesisocialmediamanager.space" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">🚗 APRI IL DIARIO TRATTE</a></p>
-        <p style="text-align:left">Importi il file Spostamenti esportato dal tuo telefono e il diario ricava da solo le tratte della giornata: chilometri totali e per mezzo di trasporto (a piedi, auto, bici, moto e mezzi pubblici), le pause, l’ora di uscita da casa e quella di rientro. A fine giornata stampi il report completo, pronto da conservare. E se preferisci, le tratte puoi anche inserirle a mano.</p>
+        <p class="appx-desc">Dal file Spostamenti del telefono ricava tratte, chilometri, pause e orari della giornata.</p>
+        <a class="appx-btn" href="https://diario.gianlucabisesisocialmediamanager.space" target="_blank" rel="noopener">Apri l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
+      <article class="appx-card" style="--acc:#3d9be9">
+        <div class="appx-ico" aria-hidden="true">📝</div>
         <h3>App Genera CV di Gianluca Bisesi</h3>
-        <p><a class="btn btn-primary" href="scarica-app.html?app=cv" style="display:inline-block;font-size:1.15rem;padding:16px 30px">📲 App Genera CV di Gianluca Bisesi</a></p>
-        <p style="text-align:left">Con App Genera CV di Bisesi Gianluca il curriculum in formato europeo si compila in pochi minuti, con una guida passo passo: inserisci la tua foto, le esperienze di lavoro e la formazione, e per le lingue usi i livelli europei da A1 a C2, quelli richiesti dappertutto. Puoi scegliere tra 4 stili grafici diversi, ognuno con la sua impaginazione, e aggiungere le sezioni supplementari che ti servono, create da te come vuoi. Alla fine stampi il CV o lo salvi in PDF: i dati restano sul tuo telefono.</p>
+        <p class="appx-desc">Curriculum in formato europeo, guidato passo passo: 4 stili, pronto in PDF.</p>
+        <a class="appx-btn" href="scarica-app.html?app=cv">📲 Scarica l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
+      <article class="appx-card" style="--acc:#c9930a">
+        <div class="appx-ico" aria-hidden="true">💶</div>
         <h3>App Buste Paga di Gianluca Bisesi</h3>
-        <p><a class="btn btn-primary" href="scarica-app.html?app=buste-paga" style="display:inline-block;font-size:1.15rem;padding:16px 30px">📲 App Buste Paga di Gianluca Bisesi</a></p>
-        <p style="text-align:left">Con App Buste Paga di Bisesi Gianluca le buste paga si consultano e si gestiscono in pochi tocchi, direttamente dal telefono. Gratis per tutti, senza store: si installa dal telefono.</p>
+        <p class="appx-desc">Le buste paga da consultare e gestire in pochi tocchi, direttamente dal telefono.</p>
+        <a class="appx-btn" href="scarica-app.html?app=buste-paga">📲 Scarica l’app</a>
       </article>
-            <article class="chicca-card" style="text-align:center">
+      <article class="appx-card" style="--acc:#1b7f9e">
+        <div class="appx-ico" aria-hidden="true">🏋️</div>
         <h3>App Centri Sportivi di Gianluca Bisesi</h3>
-        <p><a class="btn btn-primary" href="scarica-app.html?app=centri-sportivi" style="display:inline-block;font-size:1.15rem;padding:16px 30px">📲 App Centri Sportivi di Gianluca Bisesi</a></p>
-        <p style="text-align:left">Con App Gestione Centri Sportivi di Bisesi Gianluca la palestra e i suoi iscritti hanno tutto sotto controllo: l’iscritto controlla da solo la validità del suo abbonamento, riceve il catalogo degli orari settimanali pubblicato dalla palestra, si iscrive ai corsi e prenota le lezioni, riceve la scheda di allenamento dall’amministrazione, annota i progressi con peso e misure e costruisce la sua dieta scegliendo gli alimenti da una finestra con le calorie di ogni prodotto. L’amministrazione gestisce iscritti, abbonamenti, corsi, orari, schede e avvisi. I dati restano sul dispositivo.</p>
+        <p class="appx-desc">Abbonamenti, orari, corsi, prenotazioni e schede per palestre e centri sportivi.</p>
+        <a class="appx-btn" href="scarica-app.html?app=centri-sportivi">📲 Scarica l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
+      <article class="appx-card" style="--acc:#2f8f83">
+        <div class="appx-ico" aria-hidden="true">🥗</div>
         <h3>App Dieta Personalizzata di Gianluca Bisesi</h3>
-        <p><a class="btn btn-primary" href="scarica-app.html?app=dieta" style="display:inline-block;font-size:1.15rem;padding:16px 30px">📲 App Dieta Personalizzata di Gianluca Bisesi</a></p>
-        <p style="text-align:left">La Mia Dieta Personalizzata di Bisesi Gianluca crea piani alimentari personalizzati sulle calorie che vuoi assumere, con attenzione a celiachia e diabete: gli alimenti pericolosi per la patologia dichiarata vengono segnalati. Piani giornalieri e settimanali stampabili in PDF.</p>
+        <p class="appx-desc">Piani alimentari sulle tue calorie, con attenzione a celiachia e diabete.</p>
+        <a class="appx-btn" href="scarica-app.html?app=dieta">📲 Scarica l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
+      <article class="appx-card" style="--acc:#d98e04">
+        <div class="appx-ico" aria-hidden="true">🛵</div>
         <h3>App Deliveroo di Gianluca Bisesi</h3>
-        <p><a class="btn btn-primary" href="scarica-app.html?app=deliveroo" style="display:inline-block;font-size:1.15rem;padding:16px 30px">📲 App Deliveroo di Gianluca Bisesi</a></p>
-        <p style="text-align:left">App per ristoranti e locali che usano Deliveroo: bacheca ordini con stati in tempo reale e stampa comande, spunta degli articoli prima del ritiro, menu con prezzi delivery ed «esaurito» rapido, controllo dei picchi, gestione rider ed eccezioni, allarmi e chiusura cassa con report. Gratis, senza registrazione, i dati restano sul telefono.</p>
+        <p class="appx-desc">Bacheca ordini, comande, menu e chiusura cassa per ristoranti e locali su Deliveroo.</p>
+        <a class="appx-btn" href="scarica-app.html?app=deliveroo">📲 Scarica l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
+      <article class="appx-card" style="--acc:#4456c4">
+        <div class="appx-ico" aria-hidden="true">🧮</div>
         <h3>App Risolvi di Gianluca Bisesi</h3>
-        <p><a class="btn btn-primary" href="scarica-app.html?app=risolvi" style="display:inline-block;font-size:1.15rem;padding:16px 30px">📲 App Risolvi di Gianluca Bisesi</a></p>
-        <p style="text-align:left">Palestra mentale di matematica per ragazzi dalle elementari alle superiori: risolve algebra e geometria con svolgimenti passo-passo spiegati e metodi diversi, grafici interattivi, modalità sfida con salto di livello fino ai problemi olimpici, «trova l'errore», dimostrazioni guidate e tutor che aiuta con indizi senza dare la soluzione. Gratis, senza registrazione, i dati restano sul telefono.</p>
+        <p class="appx-desc">Palestra mentale di matematica: algebra e geometria con svolgimenti passo-passo.</p>
+        <a class="appx-btn" href="scarica-app.html?app=risolvi">📲 Scarica l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
-        <h3>🎓 App Accademia di Gianluca Bisesi</h3>
-        <p><a class="btn btn-primary" href="https://vetrinaoccasioni.site/accademia/" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">🎓 APRI L'ACCADEMIA</a></p>
-        <p style="text-align:left">Corsi online gratuiti con lezioni semplici ed esami finali: i primi 12 sono già attivi (computer, smartphone, social per la tua attività, patente, SPID e sicurezza online) e tanti altri sono in arrivo. Se manca il corso che cerchi, chiedilo dal modulo: lo prepariamo in un paio di giorni. L'attestato di frequenza, per chi lo vuole, costa 9,99€ a corso.</p>
+      <article class="appx-card" style="--acc:#1f4e79">
+        <div class="appx-ico" aria-hidden="true">🎓</div>
+        <h3>App Accademia di Gianluca Bisesi</h3>
+        <p class="appx-desc">Corsi online gratuiti con esami finali; attestato a 9,99€ a corso, per chi lo vuole.</p>
+        <a class="appx-btn" href="https://vetrinaoccasioni.site/accademia/" target="_blank" rel="noopener">Apri l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
-        <h3>🚗 App quiz per tutte le patenti di Bisesi Gianluca</h3>
-        <p><a class="btn btn-primary" href="https://vetrinaoccasioni.site/quiz-patente/" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">🚗 APRI IL QUIZ PATENTE</a></p>
-        <p style="text-align:left">Allenati gratis alla teoria della patente B: 541 domande create da noi, allenamento per argomento con le spiegazioni, simulazione d'esame con 30 domande e il tempo vero, ripasso degli errori e progressi sempre sotto controllo.</p>
+      <article class="appx-card" style="--acc:#2e75b6">
+        <div class="appx-ico" aria-hidden="true">🚦</div>
+        <h3>App quiz per tutte le patenti di Bisesi Gianluca</h3>
+        <p class="appx-desc">541 domande per la patente B, simulazione d’esame vera e ripasso degli errori.</p>
+        <a class="appx-btn" href="https://vetrinaoccasioni.site/quiz-patente/" target="_blank" rel="noopener">Apri l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
-        <h3>🚙 App Vetrina Auto di Gianluca Bisesi</h3>
-        <p><a class="btn btn-primary" href="https://vetrinaauto.space/" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">🚙 APRI VETRINA AUTO</a></p>
-        <p style="text-align:left">La vetrina degli annunci auto per tutta Italia: sfoglia le auto per categoria e città, con ricerca e filtri completi. Pubblicare il tuo annuncio è gratuito, con registrazione verificata.</p>
+      <article class="appx-card" style="--acc:#3d9be9">
+        <div class="appx-ico" aria-hidden="true">🚙</div>
+        <h3>App Vetrina Auto di Gianluca Bisesi</h3>
+        <p class="appx-desc">Annunci auto per tutta Italia: sfoglia per categoria e città, pubblica gratis.</p>
+        <a class="appx-btn" href="https://vetrinaauto.space/" target="_blank" rel="noopener">Apri l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
-        <h3>💼 App Vetrina Lavoro di Gianluca Bisesi</h3>
-        <p><a class="btn btn-primary" href="https://vetrinaoccasioni.site/vetrina-lavoro/" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">💼 APRI VETRINA LAVORO</a></p>
-        <p style="text-align:left">Offerte di lavoro e candidature in un unico posto: le aziende pubblicano le offerte (visibili dopo la nostra approvazione) e i candidati si propongono con il loro CV dall'area personale.</p>
+      <article class="appx-card" style="--acc:#1b7f9e">
+        <div class="appx-ico" aria-hidden="true">💼</div>
+        <h3>App Vetrina Lavoro di Gianluca Bisesi</h3>
+        <p class="appx-desc">Offerte di lavoro e candidature con CV in un unico posto.</p>
+        <a class="appx-btn" href="https://vetrinaoccasioni.site/vetrina-lavoro/" target="_blank" rel="noopener">Apri l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
-        <h3>🔄 Convertitore File</h3>
-        <p><a class="btn btn-primary" href="https://vetrinaoccasioni.site/convertitore-file/" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">🔄 APRI IL CONVERTITORE</a></p>
-        <p style="text-align:left">Converti i file direttamente nel browser, senza caricarli su server esterni: immagini, PDF e foto, documenti, CSV e JSON, audio e video, archivi ZIP. I risultati si scaricano dall'area privata, con registrazione gratuita verificata.</p>
+      <article class="appx-card" style="--acc:#c9930a">
+        <div class="appx-ico" aria-hidden="true">🔄</div>
+        <h3>Convertitore File</h3>
+        <p class="appx-desc">Converti immagini, PDF, documenti, audio e video nel browser, senza server esterni.</p>
+        <a class="appx-btn" href="https://vetrinaoccasioni.site/convertitore-file/" target="_blank" rel="noopener">Apri l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
-        <h3>📄 Editor PDF</h3>
-        <p><a class="btn btn-primary" href="https://vetrinaoccasioni.site/editor-pdf/" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">📄 APRI L'EDITOR PDF</a></p>
-        <p style="text-align:left">Lavora sui PDF dal browser: unisci, dividi, ruota ed estrai le pagine, converti da e verso le immagini e modifica il testo riga per riga. Gratuito, con registrazione verificata.</p>
+      <article class="appx-card" style="--acc:#4456c4">
+        <div class="appx-ico" aria-hidden="true">📄</div>
+        <h3>Editor PDF</h3>
+        <p class="appx-desc">Unisci, dividi, ruota e modifica i PDF dal browser, gratis.</p>
+        <a class="appx-btn" href="https://vetrinaoccasioni.site/editor-pdf/" target="_blank" rel="noopener">Apri l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
-        <h3>🖥️ Assistenza Remota</h3>
-        <p><a class="btn btn-primary" href="https://vetrinaoccasioni.site/assistenza-remota/" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">🖥️ APRI ASSISTENZA REMOTA</a></p>
-        <p style="text-align:left">Ricevi aiuto sul computer a distanza: con un codice di 6 cifre condividi il tuo schermo con chi ti assiste e segui tutto in diretta, in sicurezza.</p>
+      <article class="appx-card" style="--acc:#1f4e79">
+        <div class="appx-ico" aria-hidden="true">🖥️</div>
+        <h3>Assistenza Remota</h3>
+        <p class="appx-desc">Aiuto sul computer a distanza: condividi lo schermo con un codice di 6 cifre.</p>
+        <a class="appx-btn" href="https://vetrinaoccasioni.site/assistenza-remota/" target="_blank" rel="noopener">Apri l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
-        <h3>⬇️ Download</h3>
-        <p><a class="btn btn-primary" href="https://vetrinaoccasioni.site/download/" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">⬇️ APRI I DOWNLOAD</a></p>
-        <p style="text-align:left">Il catalogo dei programmi gratuiti per il computer, divisi per categorie e con le guide per usarli: i file si scaricano dall'area privata, con registrazione gratuita verificata.</p>
+      <article class="appx-card" style="--acc:#2e75b6">
+        <div class="appx-ico" aria-hidden="true">⬇️</div>
+        <h3>Download</h3>
+        <p class="appx-desc">Il catalogo dei programmi gratuiti per il computer, con le guide per usarli.</p>
+        <a class="appx-btn" href="https://vetrinaoccasioni.site/download/" target="_blank" rel="noopener">Apri l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
-        <h3>💻 PC Facile</h3>
-        <p><a class="btn btn-primary" href="https://vetrinaoccasioni.site/pc-facile/" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">💻 APRI PC FACILE</a></p>
-        <p style="text-align:left">Centinaia di guide semplici e a caratteri grandi per usare meglio computer e telefono: dal primo passo ai trucchi per risparmiare tempo, tutto spiegato con parole chiare.</p>
+      <article class="appx-card" style="--acc:#3d9be9">
+        <div class="appx-ico" aria-hidden="true">💻</div>
+        <h3>PC Facile</h3>
+        <p class="appx-desc">Guide semplici e a caratteri grandi per usare meglio computer e telefono.</p>
+        <a class="appx-btn" href="https://vetrinaoccasioni.site/pc-facile/" target="_blank" rel="noopener">Apri l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
-        <h3>🎬 Video Organizer</h3>
-        <p><a class="btn btn-primary" href="https://vetrinaoccasioni.site/video-organizer/" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">🎬 APRI VIDEO ORGANIZER</a></p>
-        <p style="text-align:left">Organizza i tuoi video dal browser: li ordini, li rinomini e ricavi la traccia audio (per esempio la sola musica o la voce), senza installare nulla.</p>
+      <article class="appx-card" style="--acc:#1b7f9e">
+        <div class="appx-ico" aria-hidden="true">🎬</div>
+        <h3>Video Organizer</h3>
+        <p class="appx-desc">Ordina e rinomina i tuoi video dal browser e ricava la traccia audio.</p>
+        <a class="appx-btn" href="https://vetrinaoccasioni.site/video-organizer/" target="_blank" rel="noopener">Apri l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
-        <h3>🎨 Fumetti</h3>
-        <p><a class="btn btn-primary" href="https://vetrinaoccasioni.site/fumetti/" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">🎨 APRI I FUMETTI</a></p>
-        <p style="text-align:left">Crea le tue strisce a fumetti: vignette, personaggi, nuvolette e testi, con i tuoi disegni o le tue foto. Alla fine salvi e stampi la tua storia.</p>
+      <article class="appx-card" style="--acc:#c9930a">
+        <div class="appx-ico" aria-hidden="true">🎨</div>
+        <h3>Fumetti</h3>
+        <p class="appx-desc">Crea le tue strisce a fumetti con disegni o foto, poi salvi e stampi la storia.</p>
+        <a class="appx-btn" href="https://vetrinaoccasioni.site/fumetti/" target="_blank" rel="noopener">Apri l’app</a>
       </article>
-      <article class="chicca-card" style="text-align:center">
-        <h3>🎟️ Vetrina Duo</h3>
-        <p><a class="btn btn-primary" href="vetrina-duo.html" target="_blank" rel="noopener" style="display:inline-block;font-size:1.15rem;padding:16px 30px">🎟️ SCOPRI VETRINA DUO</a></p>
-        <p style="text-align:left">La card sconti che conviene a clienti e negozi: 4,99€ all'anno per chi la usa, accredito gratuito per i commercianti. Parte a febbraio 2027: scopri come funziona e come aderire.</p>       </article>                  </div>
+      <article class="appx-card" style="--acc:#2f8f83">
+        <div class="appx-ico" aria-hidden="true">🗣️</div>
+        <h3>App Traduttore Vocale di Bisesi Gianluca</h3>
+        <p class="appx-desc">Parli e traduce la tua voce in tempo reale, pronunciando la traduzione ad alta voce.</p>
+        <a class="appx-btn" href="https://vetrinaoccasioni.site/traduttore" target="_blank" rel="noopener">Apri l’app</a>
+      </article>
+      <article class="appx-card" style="--acc:#4456c4">
+        <div class="appx-ico" aria-hidden="true">🤝</div>
+        <h3>App Associazione Novello di Gianluca Bisesi</h3>
+        <p class="appx-desc">Il gestionale dell’Associazione Beato Agostino Novello ODV: iscritti, volontari, eventi e banco alimentare.</p>
+        <a class="appx-btn" href="scarica-app.html?app=associazione-novello">📲 Scarica l’app</a>
+      </article>
+      <article class="appx-card" style="--acc:#e0a800">
+        <div class="appx-ico" aria-hidden="true">🎟️</div>
+        <h3>Vetrina Duo</h3>
+        <p class="appx-desc">La card sconti: 4,99€ all’anno per i clienti, gratis per i commercianti. Da febbraio 2027.</p>
+        <a class="appx-btn" href="vetrina-duo.html" target="_blank" rel="noopener">Scopri come funziona</a>
+      </article>
+    </div>
   </div>
 </section>
+<script>
+/* Comparsa dolce delle schede app allo scorrimento */
+(function(){
+  var grid=document.getElementById('appx-grid');
+  if(!grid||!('IntersectionObserver' in window))return;
+  var cards=grid.querySelectorAll('.appx-card');
+  grid.classList.add('rv-on');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var el=e.target;
+        var i=Array.prototype.indexOf.call(cards,el);
+        el.style.transitionDelay=((i%6)*50)+'ms';
+        el.classList.add('in');
+        setTimeout(function(){el.style.transitionDelay='';},750);
+        io.unobserve(el);
+      }
+    });
+  },{threshold:.12});
+  cards.forEach(function(c){io.observe(c);});
+})();
+</script>
 
 <section class="section section-alt">
   <div class="container">
