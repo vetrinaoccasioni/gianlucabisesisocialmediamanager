@@ -343,7 +343,7 @@ conteggio.textContent=n===1?'1 annuncio trovato':n+' annunci trovati';
 vuoto.style.display=n===0?'block':'none';}
 document.getElementById('modulo-ricerca').addEventListener('submit',function(e){e.preventDefault();filtra();document.getElementById('annunci').scrollIntoView({behavior:ridotto?'auto':'smooth'});});
 [selCat,txt,selProv].forEach(function(el){el.addEventListener('input',filtra);el.addEventListener('change',filtra);});
-var categorie=['Bar e caffetterie','Ristorazione','Bellezza e benessere','Negozi e botteghe','Turismo e accoglienza','Artigianato e laboratori','Servizi e uffici','Magazzini e capannoni'];
+var categorie=['Bar e caffetterie','Ristorazione','Bellezza e benessere','Negozi e botteghe','Turismo e accoglienza','Artigianato e laboratori','Servizi e uffici','Magazzini e capannoni','Alimentari e market','Officine e autoriparazioni','Palestre e sport','Farmacie e salute','Scuole e formazione','Uffici e studi professionali','Terreni e aziende agricole'];
 var corpo=document.getElementById('tabella-categorie');
 categorie.forEach(function(cat){
 var n=schede.filter(function(s){return s.dataset.categoria===cat;}).length;
