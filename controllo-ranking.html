@@ -28,6 +28,7 @@
 .rk-form{background:#fff;border:1px solid #dce6ef;border-radius:16px;padding:26px;box-shadow:0 4px 18px rgba(11,46,79,.07)}
 .rk-form label{display:block;font-weight:600;color:#0b2e4f;margin:0 0 6px;font-size:.95rem}
 .rk-form input[type=text]{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #c9d6e2;border-radius:10px;font:inherit;background:#fbfdff}
+.rk-form select{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #c9d6e2;border-radius:10px;font:inherit;background:#fbfdff}
 .rk-campo{margin-bottom:14px}
 .rk-btn{display:block;width:100%;background:#f5a300;color:#141414;font-weight:700;border:0;border-radius:999px;padding:15px 22px;font-size:1.05rem;cursor:pointer}
 .rk-btn:hover{background:#e09500}
@@ -113,11 +114,19 @@
           <input type="text" id="rk-sito" name="sito" inputmode="url" autocapitalize="none" autocorrect="off" placeholder="es. miosito.it" value="gianlucabisesisocialmediamanager.space">
         </div>
         <div class="rk-campo">
-          <label for="rk-parola">Parola o frase cercata su Google</label>
+          <label for="rk-motore">Motore di ricerca</label>
+          <select id="rk-motore" name="motore">
+            <option value="google" selected>Google</option>
+            <option value="bing">Bing</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+          </select>
+        </div>
+        <div class="rk-campo">
+          <label for="rk-parola">Parola o frase cercata</label>
           <input type="text" id="rk-parola" name="parola" placeholder="es. Gianluca Bisesi">
         </div>
         <button type="submit" class="rk-btn" id="rk-btn">Controlla la posizione</button>
-        <p class="rk-attesa" id="rk-attesa" hidden>Leggo i risultati di Google: pu&ograve; volerci qualche secondo&hellip;</p>
+        <p class="rk-attesa" id="rk-attesa" hidden>Leggo i risultati del motore scelto: pu&ograve; volerci qualche secondo&hellip;</p>
         <div class="rk-errore" id="rk-errore" role="alert" hidden></div>
       </form>
 
@@ -125,7 +134,7 @@
         <p class="rk-meta" id="rk-meta"></p>
         <p class="rk-pagina" id="rk-pagina"></p>
         <p class="rk-dettaglio" id="rk-dettaglio"></p>
-        <a class="rk-google" id="rk-google" href="#" target="_blank" rel="noopener" hidden>Apri questa ricerca su Google</a>
+        <a class="rk-google" id="rk-google" href="#" target="_blank" rel="noopener" hidden>Apri questa ricerca</a>
       </div>
     </div>
   </div>
@@ -303,13 +312,21 @@ if ("serviceWorker" in navigator) {
 
     var sito = document.getElementById("rk-sito").value.trim();
     var parola = document.getElementById("rk-parola").value.trim();
+    var motore = document.getElementById("rk-motore").value;
+    var NOMI = { google: "Google", bing: "Bing", duckduckgo: "DuckDuckGo" };
+    var LINK = {
+      google: "https://www.google.com/search?q=",
+      bing: "https://www.bing.com/search?q=",
+      duckduckgo: "https://duckduckgo.com/?q="
+    };
+    var nomeMotore = NOMI[motore] || "Google";
 
     if (sito.length < 3 || sito.replace(/^https?:\/\//i, "").indexOf(".") === -1) {
       mostraErrore("Scrivi l'indirizzo del sito da controllare, per esempio miosito.it");
       return;
     }
     if (!parola) {
-      mostraErrore("Scrivi la parola o la frase da cercare su Google.");
+      mostraErrore("Scrivi la parola o la frase da cercare.");
       return;
     }
 
@@ -317,7 +334,7 @@ if ("serviceWorker" in navigator) {
     btn.textContent = "Sto controllando…";
     attesa.hidden = false;
 
-    var url = ENDPOINT + "?sito=" + encodeURIComponent(sito) + "&parola=" + encodeURIComponent(parola) + "&motore=google";
+    var url = ENDPOINT + "?sito=" + encodeURIComponent(sito) + "&parola=" + encodeURIComponent(parola) + "&motore=" + encodeURIComponent(motore);
     var controller = ("AbortController" in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function () { controller.abort(); }, 90000) : null;
 
@@ -332,17 +349,18 @@ if ("serviceWorker" in navigator) {
           mostraErrore((data && data.errore) ? data.errore : "Il controllo non è riuscito. Riprova tra poco.");
           return;
         }
-        meta.textContent = "Google · «" + parola + "» · " + sito.replace(/^https?:\/\//i, "").replace(/\/$/, "");
-        google.href = "https://www.google.com/search?q=" + encodeURIComponent(parola) + "&hl=it";
+        meta.textContent = nomeMotore + " · «" + parola + "» · " + sito.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+        google.href = (LINK[motore] || LINK.google) + encodeURIComponent(parola) + (motore === "google" ? "&hl=it" : "");
+        google.textContent = "Apri questa ricerca su " + nomeMotore;
         google.hidden = false;
         if (data.posizione !== null && data.posizione !== undefined) {
           box.className = "rk-risultato trovato";
           pagina.textContent = "Pagina " + data.pagina;
-          dettaglio.textContent = "Posizione " + data.posizione + " in assoluto tra i risultati di Google. Risultati controllati: " + data.trovati + ".";
+          dettaglio.textContent = "Posizione " + data.posizione + " in assoluto tra i risultati di " + nomeMotore + ". Risultati controllati: " + data.trovati + ".";
         } else {
           box.className = "rk-risultato nontrovato";
           pagina.textContent = "Non compare tra i primi 100 risultati";
-          dettaglio.textContent = "Ho letto " + data.trovati + " risultati su Google e il sito non c'è. Ricontrolla tra qualche giorno: con contenuti nuovi e costanti la posizione può salire.";
+          dettaglio.textContent = "Ho letto " + data.trovati + " risultati su " + nomeMotore + " e il sito non c'è. Ricontrolla tra qualche giorno: con contenuti nuovi e costanti la posizione può salire.";
         }
         box.scrollIntoView({ behavior: "smooth", block: "center" });
       })
