@@ -42,17 +42,17 @@ img{max-width:100%}
 @keyframes va-fade{from{opacity:0}to{opacity:1}}
 @keyframes va-gold-shine{from{background-position:0% center}to{background-position:200% center}}
 @keyframes va-part-rise{0%{transform:translateY(0);opacity:0}12%{opacity:.75}80%{opacity:.5}100%{transform:translateY(-220px);opacity:0}}
-@media(max-width:560px){.va-header{padding:28px 16px 24px}.va-header .va-logo-wrap,.va-header .va-logo{width:76px;height:76px}.va-header .va-part:nth-child(5),.va-header .va-part:nth-child(6){display:none}}
+.va-cat-lista{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;text-align:left}.va-cat-gruppo{background:#fff;border:1px solid #dbe7f5;border-radius:16px;padding:16px 18px;box-shadow:0 6px 18px rgba(10,37,71,.06)}.va-cat-gruppo h3{margin:0 0 10px;font-size:1.05rem;color:#0a2547}.va-cat-gruppo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.va-cat-voce{display:inline-flex;align-items:center;gap:6px;background:#f4f8fb;border:1px solid #dbe7f5;border-radius:999px;padding:7px 12px;font-size:.92rem;font-weight:700;color:#0a2547;cursor:pointer;font-family:inherit;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}.va-cat-voce:hover,.va-cat-voce:focus-visible{transform:translateY(-2px);box-shadow:0 6px 14px rgba(10,37,71,.14);background:#fff8d6;border-color:#f5c542;outline:none}.va-cat-voce .va-cat-num{background:#0a2547;color:#ffd94d;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;padding:0 5px}.va-cat-voce.va-cat-attiva{background:#0a2547;color:#fff;border-color:#0a2547}.va-cat-voce.va-cat-attiva .va-cat-num{background:#f5c542;color:#0a2547}.va-cat-riepilogo{grid-column:1/-1;color:#4a5a68;font-weight:700;text-align:center;margin:0}.va-conteggio{max-width:960px;margin:12px auto 0;color:#0a2547;font-weight:700;text-align:left}.va-campo{display:flex;flex-direction:column;min-width:0}@media(max-width:700px){.va-cat-lista{grid-template-columns:1fr}}html.js .va-hero .va-gift{display:inline-block;animation:va-fade-up .8s ease both,va-gift-galleggia 3.2s ease-in-out .9s infinite;transform-origin:50% 80%}@keyframes va-gift-galleggia{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(-3deg)}}html.js .va-hero h2,html.js .va-hero p{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.va-hero.va-in-vista h2,.va-hero.va-in-vista p{opacity:1;transform:none}.va-hero.va-in-vista p{transition-delay:.12s}html.js .va-hero .va-punti span{position:relative;overflow:hidden;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease,box-shadow .2s ease}.va-hero.va-in-vista .va-punti span{opacity:1;transform:none}.va-hero.va-in-vista .va-punti span:nth-child(1){transition-delay:.25s}.va-hero.va-in-vista .va-punti span:nth-child(2){transition-delay:.38s}.va-hero.va-in-vista .va-punti span:nth-child(3){transition-delay:.51s}.va-hero.va-in-vista .va-punti span:nth-child(4){transition-delay:.64s}.va-hero.va-in-vista .va-punti span:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(10,37,71,.16);transition-delay:0s}.va-hero .va-punti span::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}.va-hero .va-punti span:hover::after{transform:translateX(120%)}@media(prefers-reduced-motion:reduce){.va-hero .va-gift{animation:none!important}html.js .va-hero h2,html.js .va-hero p,html.js .va-hero .va-punti span{opacity:1!important;transform:none!important;transition:none!important}.va-hero .va-punti span::after{display:none}}@media(max-width:560px){.va-header{padding:28px 16px 24px}.va-header .va-logo-wrap,.va-header .va-logo{width:76px;height:76px}.va-header .va-part:nth-child(5),.va-header .va-part:nth-child(6){display:none}}
 @media(prefers-reduced-motion:reduce){.va-header,.va-header::before,.va-header::after,.va-header .va-logo,.va-header .va-logo-wrap::after,.va-header h1,.va-header h1 em,.va-header p,.va-header .va-part{animation:none!important}}
 /* Ricerca e filtri: barra unica, categorie a sinistra, lente a destra */
 .va-ricerca{background:#fff;border-bottom:2px solid #e3edf5;padding:18px 0}
-.va-ricerca-bar{display:flex;align-items:stretch;max-width:960px;margin:0 auto;background:#fff;border:2px solid #cfdde9;border-radius:999px;overflow:hidden;box-shadow:0 8px 22px rgba(10,37,71,.10)}
+.va-ricerca-bar{display:grid;grid-template-columns:200px 1fr 190px auto;gap:14px;align-items:end;max-width:960px;margin:0 auto;background:#fff;border:2px solid #cfdde9;border-radius:16px;padding:18px;box-shadow:0 8px 22px rgba(10,37,71,.10)}
 .va-ricerca-bar:focus-within{border-color:#1f4e79}
 .va-ricerca select#va-categoria{flex:0 0 auto;width:auto;background:#0a2547;color:#fff;border:none;border-radius:0;padding:14px 16px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;max-width:210px;cursor:pointer}
 .va-ricerca-campo{flex:1;display:flex;align-items:center;gap:8px;padding:0 6px 0 18px;min-width:0}
 .va-ricerca-campo input{flex:1;border:none;background:transparent;padding:14px 8px;font-family:'Nunito',sans-serif;font-size:1.05rem;min-width:0}
 .va-ricerca-campo input:focus{outline:none}
-.va-ricerca label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.va-ricerca label{display:block;font-family:'Poppins',sans-serif;font-size:.8rem;font-weight:700;color:#0a2547;margin-bottom:6px;text-align:left}
 .va-ricerca select#va-provincia{flex:0 0 auto;width:auto;border:none;border-left:2px solid #e3edf5;border-radius:0;background:#fbfdff;padding:14px 14px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;color:#0a2547;max-width:230px;cursor:pointer}
 .va-ricerca select:focus{outline:none}
 .va-ricerca-btn{flex:0 0 auto;background:linear-gradient(135deg,#ffb400,#f5a300);border:none;color:#141414;font-size:1.3rem;font-weight:800;padding:0 24px;cursor:pointer}
@@ -130,7 +130,7 @@ textarea{resize:vertical;min-height:84px}
 .va-footer{text-align:center;padding:30px 18px 36px;color:#42586c}
 .va-footer img{width:64px;height:64px;object-fit:contain}
 .va-footer p{margin:8px 0 0;font-size:.95rem}
-@media(max-width:560px){.va-grid{grid-template-columns:1fr}.va-formbox{padding:22px 16px}.va-ricerca-bar{flex-direction:column;border-radius:18px}.va-ricerca select#va-categoria,.va-ricerca select#va-provincia{max-width:none;width:100%;border-left:none;border-top:2px solid #e3edf5}.va-ricerca select#va-categoria{border-top:none}.va-ricerca-campo{padding:4px 6px 4px 18px}.va-ricerca-btn{width:100%;padding:14px}.va-tabella th,.va-tabella td{padding:11px 14px}}
+.va-cat-lista{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;text-align:left}.va-cat-gruppo{background:#fff;border:1px solid #dbe7f5;border-radius:16px;padding:16px 18px;box-shadow:0 6px 18px rgba(10,37,71,.06)}.va-cat-gruppo h3{margin:0 0 10px;font-size:1.05rem;color:#0a2547}.va-cat-gruppo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.va-cat-voce{display:inline-flex;align-items:center;gap:6px;background:#f4f8fb;border:1px solid #dbe7f5;border-radius:999px;padding:7px 12px;font-size:.92rem;font-weight:700;color:#0a2547;cursor:pointer;font-family:inherit;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}.va-cat-voce:hover,.va-cat-voce:focus-visible{transform:translateY(-2px);box-shadow:0 6px 14px rgba(10,37,71,.14);background:#fff8d6;border-color:#f5c542;outline:none}.va-cat-voce .va-cat-num{background:#0a2547;color:#ffd94d;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;padding:0 5px}.va-cat-voce.va-cat-attiva{background:#0a2547;color:#fff;border-color:#0a2547}.va-cat-voce.va-cat-attiva .va-cat-num{background:#f5c542;color:#0a2547}.va-cat-riepilogo{grid-column:1/-1;color:#4a5a68;font-weight:700;text-align:center;margin:0}.va-conteggio{max-width:960px;margin:12px auto 0;color:#0a2547;font-weight:700;text-align:left}.va-campo{display:flex;flex-direction:column;min-width:0}@media(max-width:700px){.va-cat-lista{grid-template-columns:1fr}}html.js .va-hero .va-gift{display:inline-block;animation:va-fade-up .8s ease both,va-gift-galleggia 3.2s ease-in-out .9s infinite;transform-origin:50% 80%}@keyframes va-gift-galleggia{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(-3deg)}}html.js .va-hero h2,html.js .va-hero p{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.va-hero.va-in-vista h2,.va-hero.va-in-vista p{opacity:1;transform:none}.va-hero.va-in-vista p{transition-delay:.12s}html.js .va-hero .va-punti span{position:relative;overflow:hidden;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease,box-shadow .2s ease}.va-hero.va-in-vista .va-punti span{opacity:1;transform:none}.va-hero.va-in-vista .va-punti span:nth-child(1){transition-delay:.25s}.va-hero.va-in-vista .va-punti span:nth-child(2){transition-delay:.38s}.va-hero.va-in-vista .va-punti span:nth-child(3){transition-delay:.51s}.va-hero.va-in-vista .va-punti span:nth-child(4){transition-delay:.64s}.va-hero.va-in-vista .va-punti span:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(10,37,71,.16);transition-delay:0s}.va-hero .va-punti span::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}.va-hero .va-punti span:hover::after{transform:translateX(120%)}@media(prefers-reduced-motion:reduce){.va-hero .va-gift{animation:none!important}html.js .va-hero h2,html.js .va-hero p,html.js .va-hero .va-punti span{opacity:1!important;transform:none!important;transition:none!important}.va-hero .va-punti span::after{display:none}}@media(max-width:560px){.va-grid{grid-template-columns:1fr}.va-formbox{padding:22px 16px}.va-ricerca-bar{flex-direction:column;border-radius:18px}.va-ricerca select#va-categoria,.va-ricerca select#va-provincia{max-width:none;width:100%;border-left:none;border-top:2px solid #e3edf5}.va-ricerca select#va-categoria{border-top:none}.va-ricerca-campo{padding:4px 6px 4px 18px}.va-ricerca-btn{width:100%;padding:14px}.va-tabella th,.va-tabella td{padding:11px 14px}}
 @media(prefers-reduced-motion:reduce){.va-reveal{opacity:1!important;transform:none!important;transition:none!important}.va-card,.va-card .va-vai{transition:none!important}.va-card:hover,.va-card .va-vai:hover{transform:none!important}.va-badge-ev{animation:none!important}}
 </style>
 </head>
@@ -145,21 +145,7 @@ textarea{resize:vertical;min-height:84px}
 
 <div class="va-ricerca">
   <div class="wrap">
-    <form class="va-ricerca-bar" id="va-ricerca-form" role="search">
-      <label for="va-categoria">Categorie</label>
-      <select id="va-categoria" aria-label="Categorie">
-        <option value="">Categorie</option>
-      </select>
-      <div class="va-ricerca-campo">
-        <label for="va-cerca">Cerca un'attività</label>
-        <input type="search" id="va-cerca" placeholder="Cosa stai cercando?" autocomplete="off">
-      </div>
-      <label for="va-provincia">Provincia</label>
-      <select id="va-provincia" aria-label="Provincia">
-        <option value="">Provincia</option>
-      </select>
-      <button class="va-ricerca-btn" id="va-cerca-btn" type="submit" aria-label="Cerca">🔍</button>
-    </form>
+    <form class="va-ricerca-bar" id="va-ricerca-form" role="search"><div class="va-campo"><label for="va-categoria">Categorie</label><select id="va-categoria" aria-label="Categorie"><option value="">Categorie</option></select></div><div class="va-campo"><label for="va-cerca">Cosa stai cercando?</label><input type="search" id="va-cerca" placeholder="Cosa stai cercando?" autocomplete="off"></div><div class="va-campo"><label for="va-provincia">Provincia</label><select id="va-provincia" aria-label="Provincia"><option value="">Tutte le province</option></select></div><button class="va-ricerca-btn" id="va-cerca-btn" type="submit">🔍 Cerca</button></form><p class="va-conteggio" id="va-conteggio" role="status">4 schede trovate</p>
   </div>
 </div>
 
@@ -193,34 +179,34 @@ textarea{resize:vertical;min-height:84px}
 <section class="va-schede wrap va-reveal">
   <h2>Le attività in vetrina</h2>
   <p class="va-sub">Ecco come appare una scheda pubblicata. <strong>Le schede qui sotto sono di esempio</strong>, con nomi inventati, per farti vedere il risultato finale.</p>
-  <p class="va-risultati" id="va-risultati" role="status">4 attività in vetrina</p>
+  <p class="va-risultati" id="va-risultati" role="status">4 schede trovate</p>
   <div class="va-cards">
-    <article class="va-card evidenza" data-nome="Pizzeria d'esempio Da Mario" data-categoria="Ristorazione e bar" data-provincia="Città d'esempio e dintorni">
+    <article class="va-card evidenza" data-nome="Pizzeria d'esempio Da Mario" data-categoria="Ristorazione e bar" data-provincia="Napoli">
       <span class="va-badge-ev">⭐ IN EVIDENZA</span>
       <h3>Pizzeria d'esempio «Da Mario»</h3>
       <div class="va-sett">Ristorazione e bar</div>
-      <div class="va-zona">📍 Città d'esempio e dintorni</div>
+      <div class="va-zona">📍 Napoli e dintorni</div>
       <p>Pizza napoletana con forno a legna, impasto a lunga lievitazione e ingredienti del territorio. Anche da asporto e a domicilio.</p>
       <a class="va-vai" href="#" onclick="return false">Visita la scheda →</a>
     </article>
-    <article class="va-card" data-nome="Parrucchiera d'esempio Belli Capelli" data-categoria="Bellezza e cura della persona" data-provincia="Città d'esempio">
+    <article class="va-card" data-nome="Parrucchiera d'esempio Belli Capelli" data-categoria="Bellezza e cura della persona" data-provincia="Milano">
       <h3>Parrucchiera d'esempio «Belli Capelli»</h3>
       <div class="va-sett">Bellezza e cura della persona</div>
-      <div class="va-zona">📍 Città d'esempio</div>
+      <div class="va-zona">📍 Milano</div>
       <p>Taglio, colore e trattamenti su appuntamento. Prima consulenza gratuita per le nuove clienti.</p>
       <a class="va-vai" href="#" onclick="return false">Visita la scheda →</a>
     </article>
-    <article class="va-card" data-nome="Idraulico d'esempio Pronto Intervento" data-categoria="Artigiani e impianti" data-provincia="Città d'esempio e provincia">
+    <article class="va-card" data-nome="Idraulico d'esempio Pronto Intervento" data-categoria="Artigiani e impianti" data-provincia="Roma">
       <h3>Idraulico d'esempio «Pronto Intervento»</h3>
       <div class="va-sett">Artigiani e impianti</div>
-      <div class="va-zona">📍 Città d'esempio e provincia</div>
+      <div class="va-zona">📍 Roma e provincia</div>
       <p>Riparazioni urgenti, caldaie e bagni completi. Preventivo gratuito e intervento rapido in zona.</p>
       <a class="va-vai" href="#" onclick="return false">Visita la scheda →</a>
     </article>
-    <article class="va-card" data-nome="B&amp;B d'esempio Casa Vacanze" data-categoria="Turismo e ospitalità" data-provincia="Città d'esempio">
+    <article class="va-card" data-nome="B&amp;B d'esempio Casa Vacanze" data-categoria="Turismo e ospitalità" data-provincia="Palermo">
       <h3>B&amp;B d'esempio «Casa Vacanze»</h3>
       <div class="va-sett">Turismo e ospitalità</div>
-      <div class="va-zona">📍 Città d'esempio</div>
+      <div class="va-zona">📍 Palermo</div>
       <p>Appartamento accogliente per famiglie e lavoratori, a pochi minuti dal centro. Soggiorni brevi e lunghi.</p>
       <a class="va-vai" href="#" onclick="return false">Visita la scheda →</a>
     </article>
@@ -231,12 +217,7 @@ textarea{resize:vertical;min-height:84px}
 <section class="va-categorie wrap va-reveal" aria-labelledby="va-cat-titolo">
   <h2 id="va-cat-titolo">Categorie in vetrina</h2>
   <p class="va-sub">Quante aziende ci sono in ogni categoria della Vetrina. I conteggi sono calcolati automaticamente dalle schede presenti in questa pagina.</p>
-  <table class="va-tabella">
-    <caption>Numero di aziende per categoria</caption>
-    <thead><tr><th scope="col">Categoria</th><th scope="col">Aziende</th></tr></thead>
-    <tbody id="va-cat-corpo"><tr><td colspan="2">Caricamento conteggi…</td></tr></tbody>
-    <tfoot><tr><th scope="row">Totale</th><td id="va-cat-totale">—</td></tr></tfoot>
-  </table>
+  <div class="va-cat-lista" id="va-cat-lista"></div>
 </section>
 
 <section class="va-servizi va-reveal">
@@ -279,7 +260,7 @@ textarea{resize:vertical;min-height:84px}
 </footer>
 
 <script>
-(function(){
+(function(){document.documentElement.className+=' js';
   var norm=function(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
   var schede=Array.prototype.slice.call(document.querySelectorAll('.va-card'));
   /* Comparsa delle sezioni allo scorrimento */
@@ -288,31 +269,11 @@ textarea{resize:vertical;min-height:84px}
     var io=new IntersectionObserver(function(voci){voci.forEach(function(v){if(v.isIntersecting){v.target.classList.add('va-visibile');io.unobserve(v.target);}});},{threshold:0.15});
     sezioni.forEach(function(s){io.observe(s);});
   }else{sezioni.forEach(function(s){s.classList.add('va-visibile');});}
-  /* Categorie: opzioni ricavate dalle schede presenti */
-  var selCat=document.getElementById('va-categoria');
-  var categorie=[];
-  schede.forEach(function(c){var k=c.getAttribute('data-categoria');if(k&&categorie.indexOf(k)<0){categorie.push(k);}});
-  categorie.sort(function(a,b){return a.localeCompare(b,'it');});
-  categorie.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;selCat.appendChild(o);});
-  /* Provincia: opzioni ricavate dalle schede presenti */
-  var sel=document.getElementById('va-provincia');
-  var province=[];
-  schede.forEach(function(c){var p=c.getAttribute('data-provincia');if(p&&province.indexOf(p)<0){province.push(p);}});
-  province.sort(function(a,b){return a.localeCompare(b,'it');});
-  province.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p;sel.appendChild(o);});
-  /* Tabella categorie: conteggi calcolati dalle schede presenti */
-  var conteggi={};
-  schede.forEach(function(c){var cat=c.getAttribute('data-categoria')||'Altro';conteggi[cat]=(conteggi[cat]||0)+1;});
-  var corpo=document.getElementById('va-cat-corpo');
-  var totale=document.getElementById('va-cat-totale');
-  var righe=Object.keys(conteggi).sort(function(a,b){return a.localeCompare(b,'it');});
-  corpo.innerHTML='';
-  righe.forEach(function(cat){var tr=document.createElement('tr');var th=document.createElement('th');th.scope='row';th.textContent=cat;var td=document.createElement('td');td.textContent=conteggi[cat];tr.appendChild(th);tr.appendChild(td);corpo.appendChild(tr);});
-  if(totale){totale.textContent=schede.length;}
+  /* Elenco completo categorie per macro-aree: i conteggi restano quelli reali delle schede presenti */ var CATEGORIE=[{m:'Alimentari e bevande',c:['Alimentari','Panifici e forni','Macellerie','Pescherie','Frutta e verdura','Enoteche','Birrifici artigianali','Torrefazioni e caffè','Alimentari bio','Gastronomie e rosticcerie','Salumerie','Caseifici e latticini','Mercati e ambulanti','Alimentari etnici','Prodotti tipici']},{m:'Artigiani e impianti',c:['Idraulici','Elettricisti','Falegnami','Fabbri','Imbianchini','Muratori','Giardinieri','Traslochi','Antennisti','Caldaisti e termotecnici','Parquet e pavimenti','Tende e infissi','Carpentieri','Vetrai','Spurghi']},{m:'Auto e moto',c:['Officine meccaniche','Carrozzerie','Gommisti','Concessionarie auto','Concessionarie moto','Autolavaggi','Ricambi auto','Noleggio auto','Autoscuole','Revisioni auto','Soccorso stradale','Rimessaggio e depositi']},{m:'Bellezza e cura della persona',c:['Parrucchieri','Barbieri','Estetiste','Centri unghie','Centri abbronzatura','Tatuaggi e piercing','Truccatori','Massaggi estetici','Profumerie','Centri dimagrimento','Parrucchieri per bambini','Make-up artist']},{m:'Casa e ristrutturazioni',c:['Imprese edili','Ristrutturazioni','Arredamento e mobili','Cucine','Bagni e sanitari','Porte e finestre','Climatizzazione e riscaldamento','Sicurezza e allarmi','Pulizie domestiche','Sgomberi e depositi','Cartongesso e controsoffitti','Scale e ringhiere']},{m:'Commercio e negozi',c:['Abbigliamento','Calzature','Gioiellerie','Ottici','Librerie','Cartolerie','Fiorai','Ferramenta','Elettronica di consumo','Giocattoli','Mercerie','Tabaccherie','Articoli usati e vintage','Articoli sportivi','Edicole']},{m:'Professionisti e consulenti',c:['Commercialisti','Avvocati','Notai','Consulenti del lavoro','Architetti','Ingegneri','Geometri','Agenzie immobiliari','Assicurazioni','Consulenti finanziari','Traduttori e interpreti','Consulenti marketing','Amministratori di condominio','Consulenti privacy']},{m:'Ristorazione e bar',c:['Ristoranti','Pizzerie','Bar e caffetterie','Pasticcerie','Gelaterie','Catering','Pub e birrerie','Sushi e cucina asiatica','Trattorie e osterie','Paninoteche','Rosticcerie','Ristoranti vegani e vegetariani','Street food','Enoteche con cucina']},{m:'Salute e benessere',c:['Farmacie','Fisioterapisti','Osteopati','Dentisti','Medici e studi medici','Psicologi','Nutrizionisti','Palestre','Yoga e pilates','Centri benessere e spa','Erboristerie','Podologi','Logopedisti','Centri di riabilitazione','Audioprotesisti']},{m:'Servizi per animali',c:['Veterinari','Toelettature','Pet shop','Pensioni per animali','Addestratori cinofili','Allevamenti','Alimentazione animale','Pensione per cani']},{m:'Servizi per eventi',c:['Organizzatori di eventi','Fotografi','Videomaker','DJ e musica dal vivo','Noleggio attrezzature','Allestimenti e fiori per eventi','Animazione per bambini','Sale ricevimenti','Noleggio auto d'epoca','Fuochi d'artificio']},{m:'Sport e tempo libero',c:['Palestre e fitness','Scuole di danza','Biliardo e bowling','Centri sportivi','Noleggio biciclette','Pesca sportiva','Equitazione','Escape room','Arti marziali','Nuoto e piscine']},{m:'Tecnologia e informatica',c:['Assistenza computer','Web designer','Sviluppatori software','Riparazioni smartphone','Negozi di informatica','Stampanti e copisterie','Agenzie digitali','Recupero dati','Assistenza stampanti','Riparazione elettrodomestici']},{m:'Turismo e ospitalità',c:['Hotel','Bed and breakfast','Agriturismi','Case vacanza','Campeggi','Agenzie di viaggio','Guide turistiche','Noleggio barche','Ostelli','Villaggi turistici']},{m:'Formazione e corsi',c:['Scuole di lingue','Corsi di informatica','Corsi di cucina','Scuole di musica','Corsi professionali','Tutor e ripetizioni','Scuole guida','Corsi di fotografia','Corsi di teatro']},{m:'Trasporti e logistica',c:['Trasporti e spedizioni','Corrieri','Noleggio con conducente','Taxi','Magazzini e logistica','Noleggio furgoni','Autotrasporti']},{m:'Agricoltura e giardinaggio',c:['Aziende agricole','Vivai','Giardinieri e manutenzione verde','Apicoltura','Cantine vinicole','Frantoi','Ortofrutta all'ingrosso','Manutenzione parchi']},{m:'Altri servizi',c:['Lavanderie','Sartorie','Calzolai','Chiavi e serrature','Agenzie funebri','Servizi di pulizia','Riparazioni varie','Servizi a domicilio','Portineria e guardiania','Guardie giurate']}]; CATEGORIE.forEach(function(g){var og=document.createElement('optgroup');og.label=g.m;var om=document.createElement('option');om.value=g.m;om.textContent=g.m;og.appendChild(om);g.c.forEach(function(cat){var o=document.createElement('option');o.value=cat;o.textContent=cat;og.appendChild(o);});selCat.appendChild(og);}); var sel=document.getElementById('va-provincia'); var PROVINCE=['Agrigento','Alessandria','Ancona','Aosta','Arezzo','Ascoli Piceno','Asti','Avellino','Bari','Barletta-Andria-Trani','Belluno','Benevento','Bergamo','Biella','Bologna','Bolzano','Brescia','Brindisi','Cagliari','Caltanissetta','Campobasso','Caserta','Catania','Catanzaro','Chieti','Como','Cosenza','Cremona','Crotone','Cuneo','Enna','Fermo','Ferrara','Firenze','Foggia','Forlì-Cesena','Frosinone','Genova','Gorizia','Grosseto','Imperia','Isernia','La Spezia',"L'Aquila",'Latina','Lecce','Lecco','Livorno','Lodi','Lucca','Macerata','Mantova','Massa-Carrara','Matera','Messina','Milano','Modena','Monza e della Brianza','Napoli','Novara','Nuoro','Oristano','Padova','Palermo','Parma','Pavia','Perugia','Pesaro e Urbino','Pescara','Piacenza','Pisa','Pistoia','Pordenone','Potenza','Prato','Ragusa','Ravenna','Reggio Calabria','Reggio Emilia','Rieti','Rimini','Roma','Rovigo','Salerno','Sassari','Savona','Siena','Siracusa','Sondrio','Sud Sardegna','Taranto','Teramo','Terni','Torino','Trapani','Trento','Treviso','Trieste','Udine','Varese','Venezia','Verbano-Cusio-Ossola','Vercelli','Verona','Vibo Valentia','Vicenza','Viterbo']; PROVINCE.forEach(function(prov){var o=document.createElement('option');o.value=prov;o.textContent=prov;sel.appendChild(o);}); var conteggi={};schede.forEach(function(c){var cat=c.getAttribute('data-categoria');if(cat){conteggi[cat]=(conteggi[cat]||0)+1;}}); var lista=document.getElementById('va-cat-lista');var totaleCat=0;CATEGORIE.forEach(function(g){totaleCat+=g.c.length;});if(lista){var riepilogo=document.createElement('p');riepilogo.className='va-cat-riepilogo';riepilogo.textContent=totaleCat+' categorie in '+CATEGORIE.length+' macro-aree · '+schede.length+' schede pubblicate';lista.appendChild(riepilogo);CATEGORIE.forEach(function(g){var gruppo=document.createElement('div');gruppo.className='va-cat-gruppo';var titolo=document.createElement('h3');titolo.textContent=g.m;gruppo.appendChild(titolo);var ul=document.createElement('ul');g.c.forEach(function(cat){var li=document.createElement('li');var b=document.createElement('button');b.type='button';b.className='va-cat-voce';b.setAttribute('data-categoria',cat);var nome=document.createElement('span');nome.textContent=cat;b.appendChild(nome);var num=document.createElement('span');num.className='va-cat-num';num.textContent=conteggi[cat]||0;b.appendChild(num);b.addEventListener('click',function(){selCat.value=cat;filtra();var target=document.getElementById('va-risultati');if(target){target.scrollIntoView({behavior:'smooth',block:'start'});}});li.appendChild(b);ul.appendChild(li);});gruppo.appendChild(ul);lista.appendChild(gruppo);});}
   /* Ricerca + filtri categoria e provincia, in tempo reale e combinati */
   var campo=document.getElementById('va-cerca');
   var nessuna=document.getElementById('va-nessuna');
-  var risultati=document.getElementById('va-risultati');
+  var risultati=document.getElementById('va-risultati');var conteggio=document.getElementById('va-conteggio');
   var form=document.getElementById('va-ricerca-form');
   function filtra(){
     var q=norm(campo.value.trim());
@@ -320,7 +281,7 @@ textarea{resize:vertical;min-height:84px}
     var cat=selCat.value;
     var visibili=0;
     schede.forEach(function(c){
-      var testo=norm(c.getAttribute('data-nome')+' '+c.getAttribute('data-categoria')+' '+c.textContent);
+      var macro=c.getAttribute('data-categoria');var sottocategorie='';CATEGORIE.forEach(function(g){if(g.m===macro){sottocategorie=g.c.join(' ');}});var testo=norm(c.getAttribute('data-nome')+' '+macro+' '+sottocategorie+' '+c.textContent);
       var okTesto=!q||testo.indexOf(q)>=0;
       var okProv=!prov||c.getAttribute('data-provincia')===prov;
       var okCat=!cat||c.getAttribute('data-categoria')===cat;
@@ -328,13 +289,13 @@ textarea{resize:vertical;min-height:84px}
       c.style.display=mostra?'':'none';
       if(mostra){visibili++;}
     });
-    if(nessuna){nessuna.hidden=visibili!==0;}
-    if(risultati){risultati.textContent=(q||prov||cat)?visibili+' attività trovate':schede.length+' attività in vetrina';}
+    if(nessuna){nessuna.hidden=visibili!==0;if(visibili===0&&cat){nessuna.innerHTML="Nessuna attività ancora in questa categoria: la tua può essere la prima. L'iscrizione è gratuita. <a style=\"display:inline-block;margin-left:8px;background:#f5c542;color:#0a2547;font-weight:700;padding:8px 14px;border-radius:999px;text-decoration:none\" href=\"https://docs.google.com/forms/d/e/1FAIpQLSfahxEJ8u9aKueBIIuoHVBye4Ws7jGQd3Id0VYu7B40CBy1-Q/viewform\">Iscrivi gratis la tua attività</a>";}else if(visibili===0){nessuna.textContent="Nessuna attività corrisponde alla ricerca. Prova con un'altra parola o scegli un'altra provincia.";}}
+    if(risultati){risultati.textContent=visibili+' schede trovate';}if(conteggio){conteggio.textContent=visibili+' schede trovate';}var listaCat=document.getElementById('va-cat-lista');if(listaCat){var vociCat=listaCat.querySelectorAll('.va-cat-voce');vociCat.forEach(function(v){var gruppoCat=v.closest('.va-cat-gruppo');var nomeGruppo=gruppoCat?norm(gruppoCat.querySelector('h3').textContent):'';var nomeCat=norm(v.getAttribute('data-categoria'));var mostraCat=!q||nomeCat.indexOf(q)>=0||nomeGruppo.indexOf(q)>=0;v.closest('li').style.display=mostraCat?'':'none';});listaCat.querySelectorAll('.va-cat-gruppo').forEach(function(g){var visibiliGruppo=0;g.querySelectorAll('li').forEach(function(li){if(li.style.display!=='none'){visibiliGruppo++;}});g.style.display=!q||visibiliGruppo>0?'':'none';});}
   }
   campo.addEventListener('input',filtra);
   sel.addEventListener('change',filtra);
   selCat.addEventListener('change',filtra);
-  if(form){form.addEventListener('submit',function(e){e.preventDefault();filtra();});}
+  if(form){form.addEventListener('submit',function(e){e.preventDefault();filtra();});}var hero=document.querySelector('.va-hero');if(hero){if('IntersectionObserver' in window){var osservaHero=new IntersectionObserver(function(voci){voci.forEach(function(voce){if(voce.isIntersecting){hero.classList.add('va-in-vista');osservaHero.disconnect();}});},{threshold:.15});osservaHero.observe(hero);}else{hero.classList.add('va-in-vista');}}
 })();
 </script>
 
