@@ -189,6 +189,42 @@ section h2{ background:linear-gradient(90deg,#2471a3,#7d3c98 55%,#e67e22); -webk
 .gbt-card,.gbp-tile,.gl-item,.gbl-step{ transition:transform .35s ease, box-shadow .35s ease; }
 .gbt-card:hover,.gbp-tile:hover,.gl-item:hover,.gbl-step:hover{ transform:translateY(-6px) scale(1.015); box-shadow:0 20px 40px rgba(18,54,90,.22), 0 0 0 3px rgba(245,163,0,.30); }
 </style>
+<style id="testata-video-fix">
+/* ===== TESTATA VIDEO — CORREZIONE 02/01/2027 (richiesta Gianluca) =====
+   Il video (1280x720, 16:9) prima veniva ingrandito e TAGLIATO sopra/sotto
+   (object-fit:cover su testata bassa). Ora la fascia video sta dentro
+   l'altezza dello schermo e il video si vede INTERO, senza tagli:
+   niente cover, il personaggio resta completo da testa a piedi. */
+.site-header{
+  position:relative; overflow:hidden;
+  background:linear-gradient(135deg,#071426 0%,#0d2b4c 55%,#14508c 100%);
+}
+.hero-bg-video{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:contain; object-position:left center; z-index:0;
+}
+.site-header::before{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(7,20,38,.58) 0%, rgba(7,20,38,.32) 34%, rgba(7,20,38,.08) 62%, rgba(7,20,38,.30) 100%);
+}
+.site-header>*{ position:relative; z-index:2; }
+@media (min-width:861px){
+  /* Altezza fascia = rapporto reale del video (16:9), mai oltre l'80% dello schermo:
+     cosi' il video resta abbastanza contenuto da non finire sotto il logo centrale */
+  .site-header{ min-height:min(56.25vw, 80vh); }
+}
+@media (min-width:861px) and (max-width:1750px){
+  /* Sugli schermi medi il logo centrale viene ridotto un po', cosi' non copre il volto del personaggio nel video */
+  .site-header>a>img{ max-width:480px !important; }
+}
+@media (max-width:860px){
+  /* Su mobile il video diventa una striscia intera in cima, testi sotto su fondo navy */
+  .site-header{ padding-top:56.25vw; }
+  .hero-bg-video{ inset:0 0 auto 0; height:56.25vw; object-position:center center; }
+  .site-header::before{ background:linear-gradient(180deg, rgba(7,20,38,.22), rgba(7,20,38,.22)); }
+}
+@media (prefers-reduced-motion: reduce){ .hero-bg-video{ display:none; } }
+</style>
 </head>
 <body>
 
@@ -386,6 +422,144 @@ section h2{ background:linear-gradient(90deg,#2471a3,#7d3c98 55%,#e67e22); -webk
     <p style="margin:14px 0 0"><a href="le-mie-app.html" class="gb-cloud"><span class="l" style="color:#e53935">S</span><span class="l" style="color:#fb8c00">C</span><span class="l" style="color:#f9a825">O</span><span class="l" style="color:#43a047">P</span><span class="l" style="color:#1e88e5">R</span><span class="l" style="color:#8e24aa">I</span><span class="w"></span><span class="l" style="color:#ec407a">L</span><span class="l" style="color:#e53935">E</span><span class="w"></span><span class="l" style="color:#fb8c00">A</span><span class="l" style="color:#f9a825">L</span><span class="l" style="color:#43a047">T</span><span class="l" style="color:#1e88e5">R</span><span class="l" style="color:#8e24aa">E</span><span class="w"></span><span class="l" style="color:#ec407a">A</span><span class="l" style="color:#e53935">P</span><span class="l" style="color:#fb8c00">P</span><span class="w"></span><span class="l" style="color:#f9a825">G</span><span class="l" style="color:#43a047">R</span><span class="l" style="color:#1e88e5">A</span><span class="l" style="color:#8e24aa">T</span><span class="l" style="color:#ec407a">U</span><span class="l" style="color:#e53935">I</span><span class="l" style="color:#fb8c00">T</span><span class="l" style="color:#f9a825">E</span></a></p><p style="text-align:center;margin:16px 0 0"><a href="le-mie-app.html" style="display:inline-block;background:#f5a623;color:#14243e;font-weight:800;text-decoration:none;padding:14px 30px;border-radius:999px;font-size:1.08rem;box-shadow:0 6px 18px rgba(0,0,0,.25)">📲 SCARICA L&rsquo;APP</a></p>
   </div>
 </section>
+
+<style id="tst-stile">
+/* Blocco «Diventa tester» — solo pagina Scelta App (Fase 1, 02/01/2027) */
+.tst-card{background:linear-gradient(160deg,#14243e,#1f4e79);color:#fff;border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 10px 28px rgba(20,36,62,.28);border-top:5px solid #f5c542;max-width:760px;margin:0 auto}
+.tst-badge{display:inline-block;background:#f5c542;color:#14243e;font-weight:800;font-size:.82rem;padding:5px 14px;border-radius:999px;letter-spacing:.02em;animation:tstFloat 3s ease-in-out infinite}
+@keyframes tstFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.tst-card h2{color:#fff;margin:14px 0 8px;font-size:1.55rem;line-height:1.25}
+.tst-card p{color:#dbe7f5;line-height:1.55;margin:0 auto 14px;max-width:620px}
+.tst-card p strong{color:#f5c542}
+.tst-form{display:flex;flex-direction:column;gap:12px;max-width:520px;margin:16px auto 0;text-align:left}
+.tst-form label{font-size:.92rem;font-weight:600;color:#fff}
+.tst-form input[type="email"],.tst-form input[type="text"],.tst-form select{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:2px solid transparent;font-size:1rem;background:#fff;color:#14243e}
+.tst-form input:focus,.tst-form select:focus{outline:none;border-color:#f5c542}
+.tst-consenso{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px}
+.tst-consenso input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#f5c542}
+.tst-consenso span{font-size:.88rem;line-height:1.45;color:#eaf2fb;font-weight:400}
+.tst-btn{background:#f5c542;color:#14243e;font-weight:800;font-size:1.02rem;padding:13px 22px;border:none;border-radius:999px;cursor:pointer;transition:filter .2s ease,transform .2s ease;width:100%}
+.tst-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.tst-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.tst-msg{max-width:520px;margin:14px auto 0;font-size:.95rem;line-height:1.5;min-height:1.2em}
+.tst-msg.ok{color:#9fe8b1;font-weight:700}
+.tst-msg.err{color:#ffb3b3;font-weight:700}
+.tst-nota{font-size:.82rem;color:#b9cde4;margin-top:10px}
+@media(max-width:480px){.tst-card{padding:22px 14px}.tst-card h2{font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){.tst-badge{animation:none}.tst-btn{transition:none}}
+</style>
+<section class="section" id="diventa-tester">
+  <div class="container">
+    <div class="tst-card">
+      <span class="tst-badge">IN ARRIVO SU GOOGLE PLAY</span>
+      <h2>Diventa tester: usa le app gratis per sempre</h2>
+      <p>Per pubblicare le app su <strong>Google Play</strong>, Google chiede una prova chiusa con <strong>tester veri</strong>: persone vere, con un telefono Android, che installano l&rsquo;app e la tengono sul telefono. Chi diventa tester usa <strong>tutte le app gratis per sempre</strong>, senza limiti.</p>
+      <p>Ti iscrivi in un minuto: lasci la tua email, metti la spunta e confermi col <strong>codice che ti arriva via email</strong> (gratuito, nessun SMS).</p>
+      <form class="tst-form" id="tst-form1" autocomplete="on">
+        <div>
+          <label for="tst-email">La tua email (quella Google del tuo telefono Android)</label>
+          <input type="email" id="tst-email" name="email" required placeholder="nome@esempio.it" autocomplete="email">
+        </div>
+        <div>
+          <label for="tst-app">Quale app vuoi provare per prima? (facoltativo)</label>
+          <select id="tst-app" name="app">
+            <option value="Tutte le app">Tutte le app</option>
+            <option value="App Accademia di Gianluca Bisesi">App Accademia di Gianluca Bisesi</option>
+            <option value="App Assistenza Remota di Gianluca Bisesi">App Assistenza Remota di Gianluca Bisesi</option>
+            <option value="App Associazione Novello di Gianluca Bisesi">App Associazione Novello di Gianluca Bisesi</option>
+            <option value="App Buste Paga di Gianluca Bisesi">App Buste Paga di Gianluca Bisesi</option>
+            <option value="App Centri Sportivi di Gianluca Bisesi">App Centri Sportivi di Gianluca Bisesi</option>
+            <option value="App Convertitore File di Gianluca Bisesi">App Convertitore File di Gianluca Bisesi</option>
+            <option value="App Genera CV di Gianluca Bisesi">App Genera CV di Gianluca Bisesi</option>
+            <option value="App Deliveroo di Gianluca Bisesi">App Deliveroo di Gianluca Bisesi</option>
+            <option value="App Diario Tratte di Gianluca Bisesi">App Diario Tratte di Gianluca Bisesi</option>
+            <option value="App Dieta Personalizzata di Gianluca Bisesi">App Dieta Personalizzata di Gianluca Bisesi</option>
+            <option value="App Download di Gianluca Bisesi">App Download di Gianluca Bisesi</option>
+            <option value="App Editor PDF di Gianluca Bisesi">App Editor PDF di Gianluca Bisesi</option>
+            <option value="App Fatture di Gianluca Bisesi">App Fatture di Gianluca Bisesi</option>
+            <option value="App Fumetti di Gianluca Bisesi">App Fumetti di Gianluca Bisesi</option>
+            <option value="App PC Facile di Gianluca Bisesi">App PC Facile di Gianluca Bisesi</option>
+            <option value="App quiz per tutte le patenti di Bisesi Gianluca">App quiz per tutte le patenti di Bisesi Gianluca</option>
+            <option value="App Risolvi di Gianluca Bisesi">App Risolvi di Gianluca Bisesi</option>
+            <option value="App Vetrina Auto di Gianluca Bisesi">App Vetrina Auto di Gianluca Bisesi</option>
+            <option value="App Vetrina Duo di Gianluca Bisesi">App Vetrina Duo di Gianluca Bisesi</option>
+            <option value="App Vetrina Lavoro di Gianluca Bisesi">App Vetrina Lavoro di Gianluca Bisesi</option>
+            <option value="App Video Organizer di Gianluca Bisesi">App Video Organizer di Gianluca Bisesi</option>
+          </select>
+        </div>
+        <label class="tst-consenso">
+          <input type="checkbox" id="tst-consenso" required>
+          <span>Autorizzo Gianluca Bisesi a ricontattarmi e a inviarmi email informative e promozionali sui suoi servizi. <em>(Spunta obbligatoria: senza, niente iscrizione.)</em></span>
+        </label>
+        <button class="tst-btn" type="submit" id="tst-btn1">Ricevi il codice via email</button>
+      </form>
+      <form class="tst-form" id="tst-form2" hidden>
+        <div>
+          <label for="tst-codice">Codice di conferma (6 cifre, arrivato via email)</label>
+          <input type="text" id="tst-codice" name="codice" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Es. 123456" autocomplete="one-time-code">
+        </div>
+        <button class="tst-btn" type="submit" id="tst-btn2">Conferma e diventa tester</button>
+      </form>
+      <p class="tst-msg" id="tst-msg" role="status" aria-live="polite"></p>
+      <p class="tst-nota">Quando l&rsquo;app che hai scelto entra in prova chiusa, ti mandiamo via email il collegamento per installarla dal Play Store.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var API='https://anteprime.gianlucabisesisocialmediamanager.space/tester-api';
+  var f1=document.getElementById('tst-form1'), f2=document.getElementById('tst-form2'),
+      msg=document.getElementById('tst-msg'), b1=document.getElementById('tst-btn1'),
+      b2=document.getElementById('tst-btn2');
+  function mostra(testo, ok){
+    msg.textContent=testo;
+    msg.className='tst-msg '+(ok===true?'ok':ok===false?'err':'');
+  }
+  function invia(percorso, dati){
+    return fetch(API+percorso,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dati)})
+      .then(function(r){ return r.json().then(function(j){ return {http:r.status, j:j}; }); });
+  }
+  f1.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email=document.getElementById('tst-email').value.trim(),
+        app=document.getElementById('tst-app').value,
+        consenso=document.getElementById('tst-consenso').checked;
+    if(!consenso){ mostra('Devi mettere la spunta di autorizzazione: senza, niente iscrizione.', false); return; }
+    b1.disabled=true; mostra('Invio il codice…', null);
+    invia('/richiedi', {email:email, consenso:consenso, app:app})
+      .then(function(es){
+        b1.disabled=false;
+        if(es.j && es.j.ok){
+          mostra('Codice inviato a '+email+': controlla la tua email (anche lo spam) e scrivilo qui sotto entro 15 minuti.', true);
+          f2.hidden=false;
+          document.getElementById('tst-codice').focus();
+        } else {
+          mostra((es.j && es.j.errore) || 'Qualcosa non ha funzionato: riprova tra poco.', false);
+        }
+      })
+      .catch(function(){ b1.disabled=false; mostra('Collegamento non riuscito: riprova tra poco.', false); });
+  });
+  f2.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email=document.getElementById('tst-email').value.trim(),
+        codice=document.getElementById('tst-codice').value.trim();
+    b2.disabled=true; mostra('Controllo il codice…', null);
+    invia('/verifica', {email:email, codice:codice})
+      .then(function(es){
+        b2.disabled=false;
+        if(es.j && es.j.ok){
+          f1.hidden=true; f2.hidden=true;
+          mostra('Fatto! Sei dei nostri: sei un tester registrato. Quando l\u2019app entra in prova chiusa ti mandiamo il collegamento per installarla. Grazie!', true);
+        } else {
+          mostra((es.j && es.j.errore) || 'Codice non accettato: riprova.', false);
+        }
+      })
+      .catch(function(){ b2.disabled=false; mostra('Collegamento non riuscito: riprova tra poco.', false); });
+  });
+})();
+</script>
+
+
 
 <!-- BLOCCO «I SERVIZI» V2 — le 6 carte servizi riunite in un'unica sezione: immagine che si ingrandisce al passaggio, riflesso luminoso, barra dorata sulle carte, comparsa in sequenza allo scorrimento. Testi e immagini invariati. Prefisso gbs-. -->
 <style>
